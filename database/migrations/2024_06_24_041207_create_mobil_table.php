@@ -13,15 +13,9 @@ return new class extends Migration
     {
         Schema::create('mobil', function (Blueprint $table) {
             $table->id();
-            $table->string('Merk');
-            $table->timestamps();
-        });
-        Schema::create('detailmobil', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('idmobil'); // Definisikan kolom terlebih dahulu
-            $table->foreign('idmobil')->references('id')->on('mobil');
-            $table->string('Model')->nullable();
-            $table->string('Tahun')->nullable();
+            $table->string('merk');
+            $table->string('model')->nullable();
+            $table->string('tahun')->nullable();
             $table->timestamps();
         });
     }

@@ -1876,3 +1876,88 @@ section,
   font-size: 20px;
 }
 
+/*--------------------------------------------------------------
+# Searchresult
+--------------------------------------------------------------*/
+
+#search-results {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.search-item {
+  background-color: #f0f8ff; /* Warna biru muda */
+  padding: 15px;
+  border: 2px solid #add8e6; /* Outline berwarna biru muda */
+  border-radius: 8px;
+  width: calc(33.33% - 20px); /* Lebar item, bisa disesuaikan */
+  text-decoration: none; /* Hapus underline pada link */
+  color: #000; /* Warna teks */
+  transition: all 0.3s ease; /* Transisi efek hover */
+  font-size: 14px; 
+}
+
+.search-item:hover {
+  background-color: #add8e6; /* Warna latar hover */
+  border-color: #87ceeb; /* Warna outline hover */
+}
+
+/*--------------------------------------------------------------
+# detail formula table
+--------------------------------------------------------------*/
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f2f2f2;
+  margin: 0;
+  padding: 0;
+}
+
+.containertable {
+  width: 80%;
+  margin: 50px auto;
+  background-color: #fff;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+h1table {
+  text-align: center;
+  color: #333;
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 25px 0;
+  font-size: 18px;
+  text-align: left;
+}
+
+.styled-table thead tr {
+  background-color: #009879;
+  color: #ffffff;
+  text-align: left;
+  font-weight: bold;
+}
+
+.styled-table th, .styled-table td {
+  padding: 12px 15px;
+}
+
+.styled-table tbody tr {
+  border-bottom: 1px solid #dddddd;
+}
+
+.styled-table tbody tr:nth-of-type(even) {
+  background-color: #f3f3f3;
+}
+
+.styled-table tbody tr:last-of-type {
+  border-bottom: 2px solid #009879;
+}
+
+.styled-table tbody tr.active-row {
+  font-weight: bold;
+  color: #009879;
+}

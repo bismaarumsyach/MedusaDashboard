@@ -85,50 +85,44 @@
 
   <main class="main">
 
-    <!-- About Section -->
-    <section id="about" class="about section">
-
-      <div class="container">
-
-        <div class="row gy-4">
-
-          <div class="container">
-            <h2>Search Formulas</h2>
-            <form action="/search" method="GET" class="search01">
-                <input type="text" name="query" class="searchTerm01" placeholder="What are you looking for?">
-                <button type="submit" class="searchButton01">
-                    <img src="{{ asset('import/assets/img/searchicon.png') }}" alt="Search Icon" class="icon">
-                </button>
-            </form>
-
-            
-            <h2>Search Results for Formulas</h2>
-            @if(isset($formulas))
-            @if ($formulas->isEmpty())
-                <p>No formulas found.</p>
-            @else
-                <ul>
-                  @foreach ($formulas as $formula)
-                    <li>
-                      User: {{ $formula->user->name }} <br>
-                      Warna: {{ $formula->warna->kode_warna }} <br>
-                      Mobil: {{ $formula->mobil->Merk }} <br>
-                      Model: {{ $formula->model->Model }} <br>
-                      Varian: {{ $formula->varian }}
-                    </li>
-                  @endforeach
-                </ul>
-            @endif
-            @endif
-
-
+      <!-- About Section -->
+<section id="about" class="about section">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-12">
+        <h2>Search Formulas</h2>
+        <form action="/search" method="GET" class="search01" autocomplete="off">
+          <input type="text" name="query" class="searchTerm01" placeholder="What are you looking for?">
+          <button type="submit" class="searchButton01">
+            <img src="{{ asset('import/assets/img/searchicon.png') }}" alt="Search Icon" class="icon">
+          </button>
+        </form>
+        @if(request()->has('query') && !empty(request()->input('query')))
+          <h2>Search Results for Formulas</h2>
+          @if ($formulas->isEmpty())
+            <p>No formulas found.</p>
+          @else
+            <div class="row gy-4" id="search-results">
+              @foreach($formulas as $formula)
+                <a class="search-item" href="{{ route('formula.open', ['id' => $formula->id]) }}">
+                    <!--<p>Pembuat: {{ $formula->user->name }}</p>-->
+                    <p>{{ $formula->warna->kode_warna }}/{{ $formula->warna->nama_warna }}</p>
+                    <p>{{ $formula->mobil->Merk }}</p>
+                    <p>{{ $formula->varian }}</p>
+                </a>
+              @endforeach
           </div>
-
-        </div>
-
+          @endif
+    @endif
       </div>
+    </div>
 
-    </section><!-- /About Section -->
+    
+  </div>
+</section>
+
+
+
 
 
   </main>

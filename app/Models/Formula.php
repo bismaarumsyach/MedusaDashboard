@@ -40,9 +40,9 @@ class Formula extends Model
         return $this->belongsTo(Mobil::class, 'idmobil', 'id');
     }
 
-    public function model()
+    public function formulas()
     {
-        return $this->belongsTo(DetailMobil::class, 'idmodel', 'id');
+        return $this->hasMany(DetailFormula::class, 'idformula', 'id');
     }
 
 }

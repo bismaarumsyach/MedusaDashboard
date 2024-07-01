@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DetailFormula;
 use App\Models\Formula;
 use Illuminate\Http\Request;
 
@@ -16,17 +17,30 @@ class SearchController extends Controller
                            ->orWhereHas('user', function($q) use ($query) {
                                $q->where('name', 'like', "%$query%");
                            })
+                           ->orWhereHas('warna', function($q) use ($query) {
+                            $q->where('nama_warna', 'like', "%$query%");
+                            })
                            ->orWhereHas('mobil', function($q) use ($query) {
                                $q->where('merk', 'like', "%$query%");
-                           })
-                           ->orWhereHas('model', function($q) use ($query) { // menggunakan 'detailmobil' untuk relasi model
-                               $q->where('model', 'like', "%$query%"); // sesuaikan dengan kolom yang diinginkan di model DetailMobil
                            })
                            ->get();
 
         return view('search', compact('formulas'));
     }
 
+    public function Detailformula($id)
+{
+    // Mencari detail formula berdasarkan idformula yang cocok dengan $id
+    $detailFormula = DetailFormula::where('idformula', $id)->get();
+
+    // Memeriksa apakah detail formula ditemukan
+    if (!$detailFormula) {
+        abort(404, 'Detail formula not found');
+    }
+
     
 
+    // Tampilkan halaman formulaSA.blade.php dengan data yang diperlukan
+    return view('superadmin.formulaSA', compact('detailFormula'));
+}
 }

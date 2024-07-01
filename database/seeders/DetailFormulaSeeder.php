@@ -9,7 +9,7 @@ use Illuminate\Database\Seeder;
 class DetailFormulaSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
+     * 1-5
      */
     public function run(): void
     {
@@ -20,12 +20,25 @@ class DetailFormulaSeeder extends Seeder
             ],
             [
                 'idformula' => '1',
-                'idproduk' => '50',
+                'idproduk' => '1',
             ],
             [
                 'idformula' => '1',
-                'idproduk' => '64',
+                'idproduk' => '1',
             ],
+            [
+                'idformula' => '1',
+                'idproduk' => '1',
+            ],
+            [
+                'idformula' => '1',
+                'idproduk' => '1',
+            ],
+            [
+                'idformula' => '1',
+                'idproduk' => '1',
+            ],
+         
         ];
 
         foreach ($detailformula as $df) {

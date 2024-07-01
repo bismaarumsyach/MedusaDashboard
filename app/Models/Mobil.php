@@ -14,5 +14,6 @@ class Mobil extends Model
     {
         return $this->hasMany(Formula::class, 'idmobil', 'id');
     }
+    
 }
 

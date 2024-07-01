@@ -46,4 +46,7 @@ Route::middleware(['auth'])->group(function(){
 
 
     Route::get('/search', [SearchController::class, 'search'])->name('search');
+    Route::get('/formula/{id}', [SearchController::class, 'Detailformula'])->name('formula.open');
+
+
 

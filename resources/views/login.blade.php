@@ -49,7 +49,7 @@
 
 					
 					<div class="wrap-input100 validate-input" data-validate="please">
-						<input class="input100" value="{{old('username')}}" type="text" name="username" placeholder="Username">
+						<input class="input100" type="text" name="username" placeholder="Username" autocomplete="off">
 						{{--@error('username')
 							<div style="color: red;">{{ $message }}</div>
 						@enderror--}}

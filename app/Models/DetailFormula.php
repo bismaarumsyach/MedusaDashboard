@@ -12,4 +12,14 @@ class DetailFormula extends Model
 
     public $incrementing = false;
     protected $primaryKey = null;
+
+    public function formula()
+    {
+        return $this->belongsTo(Formula::class, 'idformula', 'id');
+    }
+
+    public function produk()
+    {
+        return $this->belongsTo(Produk::class, 'idproduk', 'id');
+    }
 }

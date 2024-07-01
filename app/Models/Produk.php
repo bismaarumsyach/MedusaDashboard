@@ -9,4 +9,9 @@ class Produk extends Model
 {
     use HasFactory;
     protected $table = 'produk'; // Pastikan nama tabel sudah benar
+
+    public function formulas()
+    {
+        return $this->hasMany(DetailFormula::class, 'idproduk', 'id');
+    }
 }
