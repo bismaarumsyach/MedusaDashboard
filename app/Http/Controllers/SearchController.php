@@ -12,7 +12,9 @@ class SearchController extends Controller
     {
         $query = $request->input('query');
 
-        $formulas = Formula::where('kode_warna', 'like', "%$query%")
+        $formulas = Formula::whereHas('warna', function($q) use ($query){
+                               $q->where('kode_warna', 'like', "%$query%");
+                            })
                            ->orWhere('varian', 'like', "%$query%")
                            ->orWhereHas('user', function($q) use ($query) {
                                $q->where('name', 'like', "%$query%");
@@ -21,11 +23,11 @@ class SearchController extends Controller
                             $q->where('nama_warna', 'like', "%$query%");
                             })
                            ->orWhereHas('mobil', function($q) use ($query) {
-                               $q->where('merk', 'like', "%$query%");
+                               $q->where('merek', 'like', "%$query%");
                            })
                            ->get();
 
-        return view('search', compact('formulas'));
+        return view('superadmin.search', compact('formulas'));
     }
 
     public function Detailformula($id)

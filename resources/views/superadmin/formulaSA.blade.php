@@ -96,18 +96,32 @@
             <thead>
                 <tr>
                     <th>Komponen</th>
-                    <th>Massa Jenis</th>
+                    
+                    <th>jumlah</th>
                 </tr>
             </thead>
             <tbody>
               @foreach($detailFormula as $detailFormula)
                 <tr>
-                  <td>{{ $detailFormula->produk->kode_produk }}</td>
-                  <td>{{ $detailFormula->produk->berat_jenis }}</td>
+                  <td>{{ $detailFormula->produk->kode_produk }} ({{ $detailFormula->coat->jeniscoat }})</td>
+                  
+                  <td>  gr</td>
               @endforeach    
                 </tr> 
             </tbody>
         </table>
+        <form>
+          <div class="input-group">
+              <label for="amount">Masukkan jumlah yang di inginkan</label>
+              <input type="number" id="amount" name="amount" placeholder="Masukkan jumlah" required>
+              <select id="unit" name="unit" required>
+                  <option value="" disabled selected>Pilih satuan</option>
+                  <option value="liter">Liter</option>
+                  <option value="gram">Gram</option>
+              </select>
+              <button type="submit">Go</button>
+          </div>
+      </form>
     </div>
 </body>
 </section>

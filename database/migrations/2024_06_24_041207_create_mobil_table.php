@@ -13,8 +13,10 @@ return new class extends Migration
     {
         Schema::create('mobil', function (Blueprint $table) {
             $table->id();
-            $table->string('merk');
-            $table->string('model')->nullable();
+            $table->string('merek',20);
+            $table->foreign('merek')->references('merek')->on('merekmobil');
+            $table->string('model',20)->nullable();
+            $table->foreign('model')->references('model')->on('modelmobil');
             $table->string('tahun')->nullable();
             $table->timestamps();
         });

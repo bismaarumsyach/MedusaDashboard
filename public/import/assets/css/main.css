@@ -1903,61 +1903,129 @@ section,
   border-color: #87ceeb; /* Warna outline hover */
 }
 
+/* Media Queries for Responsive Design */
+@media (max-width: 768px) {
+  .search-item {
+    width: calc(50% - 20px); /* Lebar 50% pada layar medium */
+  }
+}
+
+@media (max-width: 480px) {
+  .search-item {
+    width: calc(100% - 20px); /* Lebar 100% pada layar kecil */
+    margin: 0 auto; /* Tengah-tengahkan elemen */
+  }
+}
+
 /*--------------------------------------------------------------
 # detail formula table
 --------------------------------------------------------------*/
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f2f2f2;
-  margin: 0;
-  padding: 0;
+  font-family: Arial, sans-serif; /* Mengatur jenis font untuk seluruh body */
+  background-color: #f2f2f2; /* Memberi latar belakang abu-abu muda */
+  margin: 0; /* Menghilangkan margin default dari body */
+  padding: 0; /* Menghilangkan padding default dari body */
 }
 
 .containertable {
-  width: 80%;
-  margin: 50px auto;
-  background-color: #fff;
-  padding: 20px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  width: 70%; /* Lebar kontainer tabel 80% dari lebar layar */
+  margin: 50px auto; /* Posisi tengah kontainer tabel dengan margin atas 50px */
+  background-color: #fff; /* Memberi latar belakang putih pada kontainer tabel */
+  padding: 20px; /* Memberi ruang padding di dalam kontainer tabel */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Menambahkan bayangan pada kontainer tabel */
 }
 
 h1table {
-  text-align: center;
-  color: #333;
+  text-align: center; /* Posisi teks judul tabel di tengah */
+  color: #333; /* Warna teks judul tabel */
 }
 
 .styled-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 25px 0;
-  font-size: 18px;
-  text-align: left;
+  width: 100%; /* Mengatur lebar tabel menjadi 100% dari kontainer */
+  border-collapse: collapse; /* Menggabungkan garis batas antar sel */
+  margin: 25px 0; /* Memberi margin atas dan bawah 25px */
+  font-size: 16px; /* Ukuran font teks di dalam tabel */
+  text-align: left; /* Posisi teks di dalam sel tabel ke kiri */
 }
 
 .styled-table thead tr {
-  background-color: #009879;
-  color: #ffffff;
-  text-align: left;
-  font-weight: bold;
+  background-color: #007acc; /* Memberi latar belakang hijau muda pada header tabel */
+  color: #ffffff; /* Warna teks putih pada header tabel */
+  font-weight: bold; /* Membuat teks header tabel menjadi tebal */
+  text-align: center; /* Posisikan teks di tengah untuk nama kolom */
 }
 
-.styled-table th, .styled-table td {
-  padding: 12px 15px;
+.styled-table th,
+.styled-table td {
+  padding: 10px; /* Memberi padding 10px pada sel header dan data */
+  border: 1px solid #dddddd; /* Memberi garis batas tipis di sekitar sel */
+}
+
+/* Mengatur lebar kolom secara langsung */
+.styled-table th:nth-child(1),
+.styled-table td:nth-child(1) {
+  width: 400px;
+}
+
+.styled-table tbody td:nth-child(2) {
+  text-align: right; /* Posisikan teks di tengah untuk kolom kedua */
+  padding-right: 50px; /* Memberikan padding kanan 20px untuk kolom kedua */
 }
 
 .styled-table tbody tr {
-  border-bottom: 1px solid #dddddd;
+  border-bottom: 1px solid #dddddd; /* Memberi garis batas bawah tipis pada setiap baris */
 }
 
 .styled-table tbody tr:nth-of-type(even) {
-  background-color: #f3f3f3;
+  background-color: #f3f3f3; /* Memberi latar belakang abu-abu muda pada baris genap */
 }
 
 .styled-table tbody tr:last-of-type {
-  border-bottom: 2px solid #009879;
+  border-bottom: 2px solid #009879; /* Memberi garis batas bawah tebal pada baris terakhir */
 }
 
 .styled-table tbody tr.active-row {
-  font-weight: bold;
-  color: #009879;
+  font-weight: bold; /* Membuat teks pada baris aktif menjadi tebal */
+  color: #009879; /* Memberi warna teks hijau muda pada baris aktif */
+}
+
+/* input perhitungan konversi */
+
+.input-group {
+  background-color: #e6f7ff; /* Warna latar belakang form */
+  border: 1px solid #b3e0ff; /* Warna border form */
+  border-radius: 10px; /* Membuat sudut form melengkung */
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Menambahkan jarak antar elemen */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Menambahkan bayangan */
+}
+.input-group label {
+  margin-right: auto; /* Membuat label menempel ke kiri */
+  color: #007acc; /* Warna teks label */
+}
+.input-group input, 
+.input-group select, 
+.input-group button {
+  padding: 10px;
+  border-radius: 5px; /* Membuat sudut input, select, dan button melengkung */
+  border: 1px solid #b3e0ff; /* Warna border */
+  text-align: right; /* Mengatur teks input menjadi rata kanan */
+}
+.input-group input:focus, 
+.input-group select:focus {
+  outline: none;
+  border-color: #007acc; /* Warna border saat fokus */
+  box-shadow: 0 0 5px rgba(0, 122, 204, 0.5); /* Menambahkan efek bayangan saat fokus */
+}
+.input-group button {
+  background-color: #007acc; /* Warna latar belakang button */
+  color: white; /* Warna teks button */
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease; /* Transisi warna background saat di-hover */
+}
+.input-group button:hover {
+  background-color: #005fa3; /* Warna latar belakang button saat di-hover */
 }

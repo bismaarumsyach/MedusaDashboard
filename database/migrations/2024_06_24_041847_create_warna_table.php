@@ -12,7 +12,8 @@ return new class extends Migration
     public function up(): void
     {
     Schema::create('warna', function (Blueprint $table) {
-        $table->string('kode_warna',20)->primary();
+        $table->id();
+        $table->string('kode_warna');
         $table->string('nama_warna');
         $table->timestamps();
     });

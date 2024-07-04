@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('idusers'); // Definisikan kolom terlebih dahulu
             $table->foreign('idusers')->references('id')->on('users');
-            $table->string('kode_warna',20); // Definisikan kolom terlebih dahulu
-            $table->foreign('kode_warna')->references('kode_warna')->on('warna');
+            $table->unsignedBigInteger('idwarna'); // Definisikan kolom terlebih dahulu
+            $table->foreign('idwarna')->references('id')->on('warna');
             $table->unsignedBigInteger('idmobil')->nullable(); // Definisikan kolom terlebih dahulu
             $table->foreign('idmobil')->references('id')->on('mobil');
             $table->integer('varian');

@@ -11,19 +11,29 @@ class Formula extends Model
     protected $table = 'formula';
 
     protected $fillable = [
-        'idusers', 'kode_warna', 'idmobil', 'varian',
+        'idusers', 'idwarna', 'idmobil', 'varian',
     ];
 
     // Event untuk mengatur nilai varian
     protected static function boot()
-    {
-        parent::boot();
+{
+    parent::boot();
 
-        static::creating(function ($formula) {
-            $latestVarian = Formula::where('kode_warna', $formula->kode_warna)->max('varian');
-            $formula->varian = $latestVarian ? $latestVarian + 1 : 1;
-        });
-    }
+    static::creating(function ($formula) {
+        // Asumsikan tabel 'formula' memiliki foreign key 'warna_id' yang mereferensi ke 'warna.id'
+        if (isset($formula->kode_warna) && !empty($formula->kode_warna)) {
+            $warna = Warna::where('kode_warna', $formula->kode_warna)->first();
+            if ($warna) {
+                $formula->idwarna = $warna->id;
+            } 
+        } 
+
+        $latestVarian = Formula::whereHas('warna', function ($query) use ($formula) {
+            $query->where('kode_warna', $formula->warna->kode_warna);
+        })->max('varian');
+        $formula->varian = $latestVarian ? $latestVarian + 1 : 1;
+    });
+}
 
     public function user()
     {
@@ -32,7 +42,7 @@ class Formula extends Model
 
     public function warna()
     {
-        return $this->belongsTo(Warna::class, 'kode_warna', 'kode_warna');
+        return $this->belongsTo(Warna::class, 'idwarna', 'id');
     }
 
     public function mobil()

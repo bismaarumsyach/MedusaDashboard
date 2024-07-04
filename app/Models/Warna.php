@@ -13,7 +13,7 @@ class Warna extends Model
 
     public function formulas()
     {
-        return $this->hasMany(Formula::class, 'kode_warna', 'kode_warna');
+        return $this->hasMany(Formula::class, 'idwarna', 'id');
     }
     public $timestamps = true;
 }

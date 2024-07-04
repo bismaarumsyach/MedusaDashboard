@@ -15,5 +15,14 @@ class Mobil extends Model
         return $this->hasMany(Formula::class, 'idmobil', 'id');
     }
     
+    public function merek()
+    {
+        return $this->belongsTo(Merek::class, 'merek', 'merek');
+    }
+
+    public function model()
+    {
+        return $this->belongsTo(ModelMobil::class, 'model', 'model');
+    }
 }
 

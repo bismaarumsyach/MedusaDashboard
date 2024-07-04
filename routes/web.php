@@ -38,14 +38,13 @@ Route::middleware(['auth'])->group(function(){
         return view('superadmin.homeA');
     })->middleware('userAkses:admin');
     Route::get('/search', function () {
-        return view('search');
-    });
+        return view('superadmin.search');
+    })->middleware('userAkses:super_admin');;
     
     Route::get('logout', [SesiController::class, 'logout']); // Rute untuk logout
 });
 
 
-    Route::get('/search', [SearchController::class, 'search'])->name('search');
     Route::get('/formula/{id}', [SearchController::class, 'Detailformula'])->name('formula.open');
 
 

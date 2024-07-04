@@ -14,8 +14,11 @@ return new class extends Migration
         Schema::create('detailformula', function (Blueprint $table) {
             $table->unsignedBigInteger('idformula'); // Definisikan kolom terlebih dahulu
             $table->foreign('idformula')->references('id')->on('formula');
-            $table->unsignedBigInteger('idproduk'); // Definisikan kolom jenis_produk terlebih dahulu
-            $table->foreign('idproduk')->references('id')->on('produk');
+            $table->string('kode_produk',10); // Definisikan kolom jenis_produk terlebih dahulu
+            $table->foreign('kode_produk')->references('kode_produk')->on('produk');
+            $table->unsignedBigInteger('idcoat')->nullable(); // Definisikan kolom terlebih dahulu
+            $table->foreign('idcoat')->references('id')->on('coat');
+            $table->decimal('jumlahdlmgr', 8, 2);
             $table->timestamps();
         });
     }

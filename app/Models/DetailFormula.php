@@ -20,6 +20,11 @@ class DetailFormula extends Model
 
     public function produk()
     {
-        return $this->belongsTo(Produk::class, 'idproduk', 'id');
+        return $this->belongsTo(Produk::class, 'kode_produk', 'kode_produk');
+    }
+
+    public function coat()
+    {
+        return $this->belongsTo(Coat::class, 'idcoat', 'id');
     }
 }

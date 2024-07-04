@@ -12,6 +12,6 @@ class Produk extends Model
 
     public function formulas()
     {
-        return $this->hasMany(DetailFormula::class, 'idproduk', 'id');
+        return $this->hasMany(DetailFormula::class, 'kode_produk', 'kode_Produk');
     }
 }

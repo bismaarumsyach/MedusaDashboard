@@ -16,213 +16,213 @@ class MobilSeeder extends Seeder
     {
         $mobil = [
             [
-                'merk' => 'CHEVROLET',
-                'model' => '',
+                'merek' => 'CHEVROLET',
+                'model' => null,
             ],
             [
-                'merk' => 'DAIHATSU',
+                'merek' => 'DAIHATSU',
                 'model' => 'Sirion',
             ],
             [
-                'merk' => 'DAIHATSU',
+                'merek' => 'DAIHATSU',
                 'model' => 'Xenia',
             ],
             [
-                'merk' => 'DAIHATSU',
-                'model' => '',
+                'merek' => 'DAIHATSU',
+                'model' => null,
             ],
             [
-                'merk' => 'DAIHATSU',
+                'merek' => 'DAIHATSU',
                 'model' => 'Ayla',
             ],
             [
-                'merk' => 'DAIHATSU',
+                'merek' => 'DAIHATSU',
                 'model' => 'Terios',
             ],
             [
-                'merk' => 'DAIHATSU',
+                'merek' => 'DAIHATSU',
                 'model' => 'Sigra',
             ],
             [
-                'merk' => 'DAIHATSU',
+                'merek' => 'DAIHATSU',
                 'model' => 'Luxio',
             ],
             [
-                'merk' => 'DAIHATSU',
+                'merek' => 'DAIHATSU',
                 'model' => 'New Xenia',
             ],
             [
-                'merk' => 'FERRARI',
-                'model' => '',
+                'merek' => 'FERRARI',
+                'model' => null,
             ],
 
             /* 11-20*/
             [
-                'merk' => 'FORD',
+                'merek' => 'FORD',
                 'model' => 'Fiesta',
             ],
             [
-                'merk' => 'HONDA',
+                'merek' => 'HONDA',
                 'model' => 'Mobilio',
             ],
             [
-                'merk' => 'HONDA',
+                'merek' => 'HONDA',
                 'model' => 'HR-V',
             ],
             [
-                'merk' => 'HONDA',
-                'model' => '',
+                'merek' => 'HONDA',
+                'model' => null,
             ],
             [
-                'merk' => 'HONDA',
+                'merek' => 'HONDA',
                 'model' => 'CR-V',
             ],
             [
-                'merk' => 'HONDA',
+                'merek' => 'HONDA',
                 'model' => 'JAZZ',
             ],
             [
-                'merk' => 'HONDA',
+                'merek' => 'HONDA',
                 'model' => 'JAZZ RS',
             ],
             [
-                'merk' => 'HONDA',
+                'merek' => 'HONDA',
                 'model' => 'Brio',
             ],
             [
-                'merk' => 'HYUNDAI',
-                'model' => '',
+                'merek' => 'HYUNDAI',
+                'model' => null,
             ],
             [
-                'merk' => 'ISUZU',
+                'merek' => 'ISUZU',
                 'model' => 'MU-X',
             ],
 
 
             /* 2*/
             [
-                'merk' => 'ISUZU',
+                'merek' => 'ISUZU',
                 'model' => 'ELF',
             ],
             [
-                'merk' => 'ISUZU',
+                'merek' => 'ISUZU',
                 'model' => 'Panther',
             ],
             [
-                'merk' => 'ISUZU',
+                'merek' => 'ISUZU',
                 'model' => 'TRAGA',
             ],
             [
-                'merk' => 'ISUZU',
+                'merek' => 'ISUZU',
                 'model' => 'Truck Giga',
             ],
             [
-                'merk' => 'MAZDA',
-                'model' => '',
+                'merek' => 'MAZDA',
+                'model' => null,
             ],
             [
-                'merk' => 'MITSUBISHI',
+                'merek' => 'MITSUBISHI',
                 'model' => 'Mirage',
             ],
             [
-                'merk' => 'MITSUBISHI',
+                'merek' => 'MITSUBISHI',
                 'model' => 'Pajero Sport',
             ],
             [
-                'merk' => 'MITSUBISHI',
+                'merek' => 'MITSUBISHI',
                 'model' => 'Xpander',
             ],
             [
-                'merk' => 'MITSUBISHI',
-                'model' => '',
+                'merek' => 'MITSUBISHI',
+                'model' => null,
             ],
             [
-                'merk' => 'NISSAN',
+                'merek' => 'NISSAN',
                 'model' => 'Terrano',
             ],
             [
-                'merk' => 'NISSAN',
+                'merek' => 'NISSAN',
                 'model' => 'Livina',
             ],
 
             /* 3*/
             [
-                'merk' => 'NISSAN',
+                'merek' => 'NISSAN',
                 'model' => 'X-Trail',
             ],
             [
-                'merk' => 'NISSAN',
+                'merek' => 'NISSAN',
                 'model' => 'Juke',
             ],
             [
-                'merk' => 'SUZUKI',
+                'merek' => 'SUZUKI',
                 'model' => 'APV',
             ],
             [
-                'merk' => 'SUZUKI',
+                'merek' => 'SUZUKI',
                 'model' => 'Ertiga',
             ],
             [
-                'merk' => 'SUZUKI',
-                'model' => '',
+                'merek' => 'SUZUKI',
+                'model' => null,
             ],
             [
-                'merk' => 'TOYOTA',
+                'merek' => 'TOYOTA',
                 'model' => 'Innova',
             ],
             [
-                'merk' => 'TOYOTA',
+                'merek' => 'TOYOTA',
                 'model' => 'Vellfire',
             ],
             [
-                'merk' => 'TOYOTA',
+                'merek' => 'TOYOTA',
                 'model' => 'Alphard',
             ],
             [
-                'merk' => 'TOYOTA',
-                'model' => '',
+                'merek' => 'TOYOTA',
+                'model' => null,
             ],
             [
-                'merk' => 'TOYOTA',
+                'merek' => 'TOYOTA',
                 'model' => 'Vios',
             ],
 
 
             /* 4*/
             [
-                'merk' => 'TOYOTA',
+                'merek' => 'TOYOTA',
                 'model' => 'Avanza',
             ],
             [
-                'merk' => 'TOYOTA',
+                'merek' => 'TOYOTA',
                 'model' => 'Calya',
             ],
             [
-                'merk' => 'TOYOTA',
+                'merek' => 'TOYOTA',
                 'model' => 'Etios',
             ],
             [
-                'merk' => 'TOYOTA',
+                'merek' => 'TOYOTA',
                 'model' => 'Fortuner',
             ],
             [
-                'merk' => 'TOYOTA',
+                'merek' => 'TOYOTA',
                 'model' => 'Rush',
             ],
             [
-                'merk' => 'TOYOTA',
+                'merek' => 'TOYOTA',
                 'model' => 'Yaris',
             ],
             [
-                'merk' => 'TOYOTA',
+                'merek' => 'TOYOTA',
                 'model' => 'Sienta',
             ],
             [
-                'merk' => 'TOYOTA',
+                'merek' => 'TOYOTA',
                 'model' => 'Kijang',
             ],
             [
-                'merk' => 'TOYOTA',
+                'merek' => 'TOYOTA',
                 'model' => 'Dyna',
             ],
         ];

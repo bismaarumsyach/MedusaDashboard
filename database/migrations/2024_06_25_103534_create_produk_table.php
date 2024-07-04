@@ -12,8 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('produk', function (Blueprint $table) {
-            $table->id();
-            $table->string('kode_produk');
+            $table->string('kode_produk',10)->primary();
             $table->unsignedBigInteger('jenis_produk'); // Definisikan kolom jenis_produk terlebih dahulu
             $table->foreign('jenis_produk')->references('id')->on('jenis_produk');
             $table->decimal('massa_jenis', 4, 3);

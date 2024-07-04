@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\DetailFormula;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -13,7 +14,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $this->call([
+            DummyUsersSeeder::class,
+            MerkMobilSeeder::class,
+            ModelMobilSeeder::class,
+            MobilSeeder::class,
+            WarnaSeeder::class,
+            JenisProdukSeeder::class,
+            ProdukSeeder::class,
+            CoatSeeder::class,
+            FormulaSeeder::class,
+            DetailFormulaSeeder::class,
+            
+            // Tambahkan seeder lainnya di sini
+        ]);
 
        
     }
