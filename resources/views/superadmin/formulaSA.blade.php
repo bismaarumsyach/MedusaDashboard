@@ -103,7 +103,7 @@
             <tbody>
               @foreach($detailFormula as $detailFormula)
                 <tr>
-                  <td>{{ $detailFormula->produk->kode_produk }} ({{ $detailFormula->coat->jeniscoat }})</td>
+                  <td>{{ $detailFormula->produk->kode_produk }} ({{ optional($detailFormula->coat)->jeniscoat }})</td>
                   
                   <td>  gr</td>
               @endforeach    

@@ -108,7 +108,7 @@
                 <a class="search-item" href="{{ route('formula.open', ['id' => $formula->id]) }}">
                     <!--<p>Pembuat: {{ $formula->user->name }}</p>-->
                     <p>{{ $formula->warna->kode_warna }} / {{ $formula->warna->nama_warna }}</p>
-                    <p>{{ $formula->mobil->merk }} {{ $formula->mobil->model }}</p>
+                    <p>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</p>
                     <p>{{ $formula->varian }}</p>
                 </a>
               @endforeach
