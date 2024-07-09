@@ -93,26 +93,25 @@
         <h1>Data Detail Formula</h1>
         
         <table class="styled-table">
-            <thead>
-                <tr>
-                    <th>Komponen</th>
-                    
-                    <th>jumlah</th>
-                </tr>
-            </thead>
-            <tbody>
-              @foreach($detailFormula as $detailFormula)
-                <tr>
-                  <td>{{ $detailFormula->produk->kode_produk }} ({{ optional($detailFormula->coat)->jeniscoat }})</td>
-                  
-                  <td>  gr</td>
-              @endforeach    
-                </tr> 
-            </tbody>
-        </table>
-        <form>
+          <thead>
+              <tr>
+                  <th>Komponen</th>
+                  <th>Jumlah</th>
+              </tr>
+          </thead>
+          <tbody>
+              @foreach($detailFormula as $detail)
+                  <tr>
+                      <td>{{ $detail->produk->kode_produk }} ({{ optional($detail->coat)->jeniscoat }})</td>
+                      <td>{{ $detail->jumlahdlmgr }} gr</td>
+                  </tr>
+              @endforeach
+          </tbody>
+      </table>
+  
+      <form action="{{ url('/formula', $id) }}" method="GET">
           <div class="input-group">
-              <label for="amount">Masukkan jumlah yang di inginkan</label>
+              <label for="amount">Masukkan jumlah yang diinginkan</label>
               <input type="number" id="amount" name="amount" placeholder="Masukkan jumlah" required>
               <select id="unit" name="unit" required>
                   <option value="" disabled selected>Pilih satuan</option>

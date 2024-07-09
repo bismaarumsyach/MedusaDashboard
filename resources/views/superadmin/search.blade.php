@@ -91,7 +91,7 @@
     <div class="row gy-4">
       <div class="col-lg-12">
         <h2>Search Formulas</h2>
-        <form action="/search" method="GET" class="search01" autocomplete="off">
+        <form action="{{ route('formula.search.results') }}" method="GET" class="search01" autocomplete="off">
           <input type="text" name="query" class="searchTerm01" placeholder="What are you looking for?">
           <button type="submit" class="searchButton01">
             <img src="{{ asset('import/assets/img/searchicon.png') }}" alt="Search Icon" class="icon">
@@ -106,7 +106,6 @@
             <div class="row gy-4" id="search-results">
               @foreach($formulas as $formula)
                 <a class="search-item" href="{{ route('formula.open', ['id' => $formula->id]) }}">
-                    <!--<p>Pembuat: {{ $formula->user->name }}</p>-->
                     <p>{{ $formula->warna->kode_warna }} / {{ $formula->warna->nama_warna }}</p>
                     <p>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</p>
                     <p>{{ $formula->varian }}</p>

@@ -4,45 +4,92 @@ namespace App\Http\Controllers;
 
 use App\Models\DetailFormula;
 use App\Models\Formula;
+use App\Models\Produk;
 use Illuminate\Http\Request;
 
 class SearchController extends Controller
 {
     public function search(Request $request)
     {
-        $query = $request->input('query');
+    $query = $request->input('query');
 
-        $formulas = Formula::whereHas('warna', function($q) use ($query){
-                               $q->where('kode_warna', 'like', "%$query%");
-                            })
-                           ->orWhere('varian', 'like', "%$query%")
-                           ->orWhereHas('user', function($q) use ($query) {
-                               $q->where('name', 'like', "%$query%");
-                           })
-                           ->orWhereHas('warna', function($q) use ($query) {
+    // Simpan query dalam session
+    $request->session()->put('search_query', $query);
+
+    // Lakukan pencarian seperti sebelumnya
+    $formulas = Formula::whereHas('warna', function($q) use ($query) {
+                            $q->where('kode_warna', 'like', "%$query%");
+                        })
+                        ->orWhere('varian', 'like', "%$query%")
+                        ->orWhereHas('user', function($q) use ($query) {
+                            $q->where('name', 'like', "%$query%");
+                        })
+                        ->orWhereHas('warna', function($q) use ($query) {
                             $q->where('nama_warna', 'like', "%$query%");
-                            })
-                           ->orWhereHas('mobil', function($q) use ($query) {
-                               $q->where('merek', 'like', "%$query%");
-                           })
-                           ->get();
+                        })
+                        ->orWhereHas('mobil', function($q) use ($query) {
+                            $q->where('merek', 'like', "%$query%");
+                        })
+                        ->get();
 
-        return view('superadmin.search', compact('formulas'));
+    return view('superadmin.search', compact('formulas'));
     }
 
-    public function Detailformula($id)
-{
-    // Mencari detail formula berdasarkan idformula yang cocok dengan $id
-    $detailFormula = DetailFormula::where('idformula', $id)->get();
+    public function handleFormula(Request $request, $id = null)
+    {
+        // Jika $id tidak disediakan, kita set default menjadi null
+        if (!$id) {
+            return redirect()->route('formula.open')->with('error', 'ID formula tidak valid');
+        }
 
-    // Memeriksa apakah detail formula ditemukan
-    if (!$detailFormula) {
-        abort(404, 'Detail formula not found');
+        // Ambil data detail formula berdasarkan idFormula
+        $detailFormula = DetailFormula::where('idformula', $id)->get();
+
+        if ($detailFormula->isEmpty()) {
+            abort(404, 'Detail formula not found');
+        }
+
+        // Periksa apakah ada input tambahan untuk perhitungan
+        $amount = $request->input('amount');
+        $unit = $request->input('unit');
+
+        if ($amount && $unit) {
+            if ($unit == 'gram') {
+                $totalJumlah = $detailFormula->sum('jumlahdlmgr');
+                $x = $amount / $totalJumlah;
+
+                foreach ($detailFormula as $detail) {
+                    $detail->jumlahdlmgr = $detail->jumlahdlmgr * $x;
+                }
+            } elseif ($unit == 'liter') {
+                $totalVolume = 0;
+                foreach ($detailFormula as $detail) {
+                    $produk = Produk::where('kode_produk', $detail->kode_produk)->first();
+                    if ($produk) {
+                        $volume = ($detail->jumlahdlmgr / 1000) / $produk->massa_jenis;
+                        $totalVolume += $volume;
+                    }
+                }
+
+                $x = $amount / $totalVolume;
+
+                foreach ($detailFormula as $detail) {
+                    $produk = Produk::where('kode_produk', $detail->kode_produk)->first();
+                    if ($produk) {
+                        $detail->jumlahdlmgr = ($detail->jumlahdlmgr * $x);
+                    }
+                }
+            }
+        }
+
+        // Tampilkan halaman formulaSA.blade.php dengan data yang diperlukan
+        return view('superadmin.formulaSA', compact('detailFormula', 'id'));
     }
 
-    
 
-    // Tampilkan halaman formulaSA.blade.php dengan data yang diperlukan
-    return view('superadmin.formulaSA', compact('detailFormula'));
-}
+    public function showSearchForm()
+    {
+        return view('superadmin.search');
+    }
+
 }
