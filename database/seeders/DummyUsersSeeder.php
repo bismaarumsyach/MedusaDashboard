@@ -17,8 +17,8 @@ class DummyUsersSeeder extends Seeder
     {
         $users = [
             [
-                'name' => 'Bisma',
-                'username' => 'superadmin',
+                'name' => 'Bisma Arumsyach',
+                'username' => 'Bisma',
                 'email' => 'superadmin@gmail.com',
                 'role' => 'super_admin',
                 'password' => bcrypt('superadmin')

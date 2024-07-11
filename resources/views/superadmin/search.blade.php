@@ -41,7 +41,7 @@
   <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
-      <a href="index.html" class="logo d-flex align-items-center me-auto">
+      <a href="/superadmin" class="logo d-flex align-items-center me-auto">
         <!-- Uncomment the line below if you also wish to use an image logo -->
         <img src="{{ asset('import/assets/img/mdsnobg.png') }}" alt="" style="width: 140px; height: auto;">
 
@@ -50,8 +50,8 @@
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="superadmin" class="active">Home<br></a></li>
-          <li><a href="about.html">About</a></li>
+          <li><a href="/superadmin" class="active">Home<br></a></li>
+          <li><a href="/data">Data</a></li>
           <li><a href="courses.html">Courses</a></li>
           <li><a href="trainers.html">Trainers</a></li>
           <li><a href="events.html">Events</a></li>
@@ -85,44 +85,64 @@
 
   <main class="main">
 
-      <!-- About Section -->
-<section id="about" class="about section">
-  <div class="container">
-    <div class="row gy-4">
-      <div class="col-lg-12">
-        <h2>Search Formulas</h2>
-        <form action="{{ route('formula.search.results') }}" method="GET" class="search01" autocomplete="off">
-          <input type="text" name="query" class="searchTerm01" placeholder="What are you looking for?">
-          <button type="submit" class="searchButton01">
+    <!-- About Section -->
+    <section id="about" class="about section">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-12">
+          <h2>Search Formulas</h2>
+          <!-- Form pencarian -->
+      <form action="{{ route('formula.search.results') }}" method="GET" class="search01" autocomplete="off">
+        <input type="text" name="query" id="searchTerm" class="searchTerm01" placeholder="What are you looking for?" value="{{ request('query') }}">
+        <button type="submit" class="searchButton01">
             <img src="{{ asset('import/assets/img/searchicon.png') }}" alt="Search Icon" class="icon">
-          </button>
-        </form>
-        @if(request()->has('query') && !empty(request()->input('query')))
-          <h2>Search Results for Formulas</h2>
-          <br></br>
-          @if ($formulas->isEmpty())
+        </button>
+    </form>
+
+    <!-- Tampilkan hasil pencarian jika ada -->
+    @if(request()->has('query') && !empty(request()->input('query')))
+        <h2>Search Results for Formulas</h2>
+        <br></br>
+        @if ($formulas->isEmpty())
             <p>No formulas found.</p>
-          @else
+        @else
             <div class="row gy-4" id="search-results">
-              @foreach($formulas as $formula)
-                <a class="search-item" href="{{ route('formula.open', ['id' => $formula->id]) }}">
-                    <p>{{ $formula->warna->kode_warna }} / {{ $formula->warna->nama_warna }}</p>
-                    <p>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</p>
-                    <p>{{ $formula->varian }}</p>
-                </a>
-              @endforeach
-          </div>
-          @endif
+                @foreach($formulas as $formula)
+                    <a class="search-item" href="{{ route('formula.open', ['id' => $formula->id, 'query' => request()->input('query')]) }}">
+                        <p>{{ $formula->warna->kode_warna }} / {{ $formula->warna->nama_warna }}</p>
+                        <p>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</p>
+                        <p>{{ $formula->varian }}</p>
+                    </a>
+                @endforeach
+            </div>
+        @endif
     @endif
+
+    <!-- JavaScript untuk mengisi kembali input pencarian dari LocalStorage -->
+        </div>
       </div>
     </div>
+    </section>
 
-    
-  </div>
-</section>
+</main>
 
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
+  <!-- Preloader -->
+  <div id="preloader"></div>
 
+  <!-- Vendor JS Files -->
+  <script src="{{ asset('import/assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('import/assets/vendor/php-email-form/validate.js') }}"></script>
+  <script src="{{ asset('import/assets/vendor/aos/aos.js') }}"></script>
+  <script src="{{ asset('import/assets/vendor/glightbox/js/glightbox.min.js') }}"></script>
+  <script src="{{ asset('import/assets/vendor/purecounter/purecounter_vanilla.js') }}"></script>
+  <script src="{{ asset('import/assets/vendor/swiper/swiper-bundle.min.js') }}"></script>
 
+  <!-- Main JS File -->
+  <script src="{{ asset('import/assets/js/main.js') }}"></script>
 
-  </main>
+</body>
+
+</html>

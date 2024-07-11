@@ -41,7 +41,7 @@
   <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
-      <a href="index.html" class="logo d-flex align-items-center me-auto">
+      <a href="/superadmin" class="logo d-flex align-items-center me-auto">
         <!-- Uncomment the line below if you also wish to use an image logo -->
         <img src="{{ asset('import/assets/img/mdsnobg.png') }}" alt="" style="width: 140px; height: auto;">
 
@@ -51,7 +51,7 @@
       <nav id="navmenu" class="navmenu">
         <ul>
           <li><a href="/superadmin" class="active">Home<br></a></li>
-          <li><a href="about.html">About</a></li>
+          <li><a href="/data">Data</a></li>
           <li><a href="courses.html">Courses</a></li>
           <li><a href="trainers.html">Trainers</a></li>
           <li><a href="events.html">Events</a></li>
@@ -91,7 +91,25 @@
   <body>
     <div class="containertable">
         <h1>Data Detail Formula</h1>
-        
+        <table>
+          <tbody>
+                  <tr>
+                    <td>Warna</td>
+                    <td>:</td>
+                    <td>{{ $formula->warna->nama_warna }} ({{ $formula->warna->kode_warna }})</td>
+                  </tr>
+                  <tr>
+                      <td>Mobil</td>
+                      <td>:</td>
+                      <td>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</td>
+                  </tr>
+                  <tr>
+                    <td>Varian</td>
+                    <td>:</td>
+                    <td>{{ $formula->varian }}</td>
+                </tr>
+          </tbody>
+      </table>
         <table class="styled-table">
           <thead>
               <tr>
@@ -103,25 +121,63 @@
               @foreach($detailFormula as $detail)
                   <tr>
                       <td>{{ $detail->produk->kode_produk }} ({{ optional($detail->coat)->jeniscoat }})</td>
-                      <td>{{ $detail->jumlahdlmgr }} gr</td>
+                      <td>{{ number_format($detail->jumlahdlmgr, 4, ',', '.') }} gr</td>
                   </tr>
               @endforeach
           </tbody>
       </table>
   
-      <form action="{{ url('/formula', $id) }}" method="GET">
-          <div class="input-group">
-              <label for="amount">Masukkan jumlah yang diinginkan</label>
-              <input type="number" id="amount" name="amount" placeholder="Masukkan jumlah" required>
-              <select id="unit" name="unit" required>
-                  <option value="" disabled selected>Pilih satuan</option>
-                  <option value="liter">Liter</option>
-                  <option value="gram">Gram</option>
-              </select>
-              <button type="submit">Go</button>
-          </div>
+      <form action="{{ url('/formula', $id) }}" method="GET" onsubmit="return formatInput()">
+        <div class="input-group">
+            <label for="amount">Masukkan jumlah yang diinginkan</label>
+            <input type="text" id="amount" name="amount" placeholder="Masukkan jumlah" autocomplete="off" required value="{{ request('amount') }}">
+            
+            <select id="unit" name="unit" required>
+                <option value="" disabled {{ request('unit') ? '' : 'selected' }}>Pilih satuan</option>
+                <option value="liter" {{ request('unit') == 'liter' ? 'selected' : '' }}>Liter</option>
+                <option value="gram" {{ request('unit') == 'gram' ? 'selected' : '' }}>Gram</option>
+            </select>
+            
+            <button type="submit">Go</button>
+        </div>
       </form>
+    
+    <script>
+      function formatInput() {
+          var amountInput = document.getElementById('amount');
+          amountInput.value = amountInput.value.replace(',', '.');
+          return true;
+      }
+    </script>
+    <script>
+      window.addEventListener('pageshow', function(event) {
+          if (event.persisted || (window.performance && window.performance.navigation.type === window.performance.navigation.TYPE_BACK_FORWARD)) {
+              // Redirect ke halaman pencarian dengan query dari session
+              window.location.href = "{{ route('formula.search.results') }}?query={{ session('search_query') }}";
+          }
+      });
+  </script>
+
     </div>
+  
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  
+    <!-- Preloader -->
+    <div id="preloader"></div>
+  
+    <!-- Vendor JS Files -->
+    <script src="{{ asset('import/assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('import/assets/vendor/php-email-form/validate.js') }}"></script>
+    <script src="{{ asset('import/assets/vendor/aos/aos.js') }}"></script>
+    <script src="{{ asset('import/assets/vendor/glightbox/js/glightbox.min.js') }}"></script>
+    <script src="{{ asset('import/assets/vendor/purecounter/purecounter_vanilla.js') }}"></script>
+    <script src="{{ asset('import/assets/vendor/swiper/swiper-bundle.min.js') }}"></script>
+  
+    <!-- Main JS File -->
+    <script src="{{ asset('import/assets/js/main.js') }}"></script>
+  
+  </body>
 </body>
 </section>
 

@@ -18,7 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
             //other middlewares..
             $middleware->alias([
                 'userAkses' => \App\Http\Middleware\UserAkses::class,
-
+                'store.search.query' => \App\Http\Middleware\StoreSearchQuery::class,
 
             ]);    
         })

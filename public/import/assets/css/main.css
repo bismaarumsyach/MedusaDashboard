@@ -1928,7 +1928,7 @@ body {
 }
 
 .containertable {
-  width: 70%; /* Lebar kontainer tabel 80% dari lebar layar */
+  width: 78%; /* Lebar kontainer tabel 80% dari lebar layar */
   margin: 50px auto; /* Posisi tengah kontainer tabel dengan margin atas 50px */
   background-color: #fff; /* Memberi latar belakang putih pada kontainer tabel */
   padding: 20px; /* Memberi ruang padding di dalam kontainer tabel */
@@ -1957,19 +1957,16 @@ h1table {
 
 .styled-table th,
 .styled-table td {
-  padding: 10px; /* Memberi padding 10px pada sel header dan data */
+  padding: 5px; /* Memberi padding 10px pada sel header dan data */
   border: 1px solid #dddddd; /* Memberi garis batas tipis di sekitar sel */
 }
 
 /* Mengatur lebar kolom secara langsung */
-.styled-table th:nth-child(1),
-.styled-table td:nth-child(1) {
-  width: 400px;
-}
+
 
 .styled-table tbody td:nth-child(2) {
-  text-align: right; /* Posisikan teks di tengah untuk kolom kedua */
-  padding-right: 50px; /* Memberikan padding kanan 20px untuk kolom kedua */
+  text-align: center; /* Posisikan teks di tengah untuk kolom kedua */
+  padding-right: 0px; /* Memberikan padding kanan 20px untuk kolom kedua */
 }
 
 .styled-table tbody tr {
@@ -1995,7 +1992,7 @@ h1table {
   background-color: #e6f7ff; /* Warna latar belakang form */
   border: 1px solid #b3e0ff; /* Warna border form */
   border-radius: 10px; /* Membuat sudut form melengkung */
-  padding: 20px;
+  padding: 10px;
   display: flex;
   align-items: center;
   gap: 15px; /* Menambahkan jarak antar elemen */

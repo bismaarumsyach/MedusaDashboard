@@ -41,7 +41,7 @@
   <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
-      <a href="index.html" class="logo d-flex align-items-center me-auto">
+      <a href="/superadmin" class="logo d-flex align-items-center me-auto">
         <!-- Uncomment the line below if you also wish to use an image logo -->
         <img src="{{ asset('import/assets/img/mdsnobg.png') }}" alt="" style="width: 140px; height: auto;">
 
@@ -50,8 +50,8 @@
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="superadmin" class="active">Home<br></a></li>
-          <li><a href="about.html">About</a></li>
+          <li><a href="/superadmin" class="active">Home<br></a></li>
+          <li><a href="/data">Data</a></li>
           <li><a href="courses.html">Courses</a></li>
           <li><a href="trainers.html">Trainers</a></li>
           <li><a href="events.html">Events</a></li>
@@ -94,7 +94,7 @@
         <h2 data-aos="fade-up" data-aos-delay="100">Medusa<br>Automotive Paint</h2>
         <p data-aos="fade-up" data-aos-delay="200">Pilihan sempurna untuk kendaraan anda</p>
         <div class="d-flex mt-4" data-aos="fade-up" data-aos-delay="300">
-          <a href="/search" class="btn-get-started">Get Started</a>
+          <a href="{{ url('/search') }}" class="btn-get-started">Search Formulas</a>
         </div>
       </div>
 

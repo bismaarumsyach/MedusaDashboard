@@ -10,7 +10,7 @@ use Illuminate\Http\Request;
 class SearchController extends Controller
 {
     public function search(Request $request)
-    {
+{
     $query = $request->input('query');
 
     // Simpan query dalam session
@@ -18,22 +18,22 @@ class SearchController extends Controller
 
     // Lakukan pencarian seperti sebelumnya
     $formulas = Formula::whereHas('warna', function($q) use ($query) {
-                            $q->where('kode_warna', 'like', "%$query%");
-                        })
-                        ->orWhere('varian', 'like', "%$query%")
-                        ->orWhereHas('user', function($q) use ($query) {
-                            $q->where('name', 'like', "%$query%");
-                        })
-                        ->orWhereHas('warna', function($q) use ($query) {
-                            $q->where('nama_warna', 'like', "%$query%");
-                        })
-                        ->orWhereHas('mobil', function($q) use ($query) {
-                            $q->where('merek', 'like', "%$query%");
-                        })
-                        ->get();
+                        $q->where('kode_warna', 'like', "%$query%");
+                    })
+                    ->orWhere('varian', 'like', "%$query%")
+                    ->orWhereHas('user', function($q) use ($query) {
+                        $q->where('name', 'like', "%$query%");
+                    })
+                    ->orWhereHas('warna', function($q) use ($query) {
+                        $q->where('nama_warna', 'like', "%$query%");
+                    })
+                    ->orWhereHas('mobil', function($q) use ($query) {
+                        $q->where('merek', 'like', "%$query%");
+                    })
+                    ->get();
 
-    return view('superadmin.search', compact('formulas'));
-    }
+    return view('superadmin.search', compact('formulas', 'query'));
+}
 
     public function handleFormula(Request $request, $id = null)
     {
@@ -81,15 +81,27 @@ class SearchController extends Controller
                 }
             }
         }
+        // Ambil query pencarian dari session
+         $query = session('search_query');
+
+        // Ambil data formula berdasarkan idFormula
+    $formula = Formula::where('id', $id)->first();
+
 
         // Tampilkan halaman formulaSA.blade.php dengan data yang diperlukan
-        return view('superadmin.formulaSA', compact('detailFormula', 'id'));
+        return view('superadmin.formulaSA', compact('detailFormula', 'id', 'formula'));
     }
 
 
-    public function showSearchForm()
+    public function showSearchForm(Request $request)
     {
-        return view('superadmin.search');
+    // Ambil query pencarian dari session
+    $query = $request->session()->get('search_query', '');
+
+    // Tampilkan halaman pencarian dengan query dari session
+    return view('superadmin.search', compact('query'));
     }
 
+
+    
 }
