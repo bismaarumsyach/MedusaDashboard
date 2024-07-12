@@ -9,6 +9,8 @@
   <meta content="" name="keywords">
 
   <!-- Favicons -->
+  <!--bawah ini icon tombol tambah hehe-->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link href="{{ asset('import/assets/img/mdsnobg.png') }}" rel="icon">
   <link href="{{ asset('import/assets/img/apple-touch-icon.png') }}" rel="apple-touch-icon">
 
@@ -107,6 +109,11 @@
             <h2>Data Formula</h2>
             <input class="search-container" type="text" id="searchInput" onkeyup="searchTable()" placeholder="Cari...">
         </div>
+        <div>
+          <a method="GET" href="{{ route('formula.create') }}" class="btn btn-success mb-0 btn-small">
+              <i class="fas fa-plus"></i> Tambah Formula
+          </a>
+      </div>
         <table class="styled-table">
             <thead>
                 <tr>
@@ -131,7 +138,8 @@
                     <td>{{ $formula->varian }}</td>
                     <td>{{ $formula->updated_at }}</td>
                     <td>
-
+                      <a href="{{ route('lihatdata', ['id' => $formula->id]) }}" class="btn btn-primary btn-small">Lihat</a>
+                      <button class="btn btn-danger btn-small" onclick="confirmDelete({{ $formula->id }})">Hapus</button>
                     </td>
                 </tr>
                 @endforeach
@@ -172,6 +180,14 @@
             }
         }
     }
+    </script>
+    <script>
+      function confirmDelete(id) {
+          if (confirm("Apakah anda yakin untuk menghapus ini?")) {
+              // Mengarahkan ke route untuk menghapus data
+              window.location.href = "/hapusdata/" + id;
+          }
+      }
     </script>
     <!-- Scroll Top -->
   <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>

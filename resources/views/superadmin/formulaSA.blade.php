@@ -121,7 +121,7 @@
               @foreach($detailFormula as $detail)
                   <tr>
                       <td>{{ $detail->produk->kode_produk }} ({{ optional($detail->coat)->jeniscoat }})</td>
-                      <td>{{ number_format($detail->jumlahdlmgr, 4, ',', '.') }} gr</td>
+                      <td>{{ number_format($detail->jumlahdlmgr, 2, ',', '.') }} gr</td>
                   </tr>
               @endforeach
           </tbody>

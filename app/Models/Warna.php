@@ -10,6 +10,9 @@ class Warna extends Model
     use HasFactory;
 
     protected $table = 'warna'; // Pastikan nama tabel sudah benar
+    protected $fillable = [
+        'kode_warna', 'nama_warna',
+    ];
 
     public function formulas()
     {

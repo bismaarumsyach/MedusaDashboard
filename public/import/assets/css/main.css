@@ -2026,3 +2026,9 @@ h1table {
 .input-group button:hover {
   background-color: #005fa3; /* Warna latar belakang button saat di-hover */
 }
+
+/* button di halaman "data" */
+.btn-small {
+  padding: 0.2rem 0.5rem;
+  font-size: 0.875rem;
+}

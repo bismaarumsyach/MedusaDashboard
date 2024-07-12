@@ -9,6 +9,9 @@ class ModelMobil extends Model
 {
     use HasFactory;
     protected $table = 'modelmobil'; // Pastikan nama tabel sudah benar
+    protected $fillable = [
+        'model',
+    ];
 
     public function mobil()
     {

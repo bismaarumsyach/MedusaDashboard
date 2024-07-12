@@ -5,6 +5,9 @@ use App\Http\Controllers\FormulaController;
 use App\Http\Controllers\Search2Controller;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SesiController;
+use App\Http\Controllers\TambahFormulaController;
+use App\Http\Controllers\TambahMobilController;
+use App\Http\Controllers\TambahWarnaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -41,7 +44,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/search', function () {
             return view('superadmin.search');
         });
-        Route::get('/data', [FormulaController::class, 'index']); // Route for FormulaController
+        Route::get('/data', [FormulaController::class, 'index'])->name('data');; // Route for FormulaController
     });
     
     // Routes for Admin
@@ -62,10 +65,31 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/formula/search', [SearchController::class, 'search'])->name('formula.search.results');
     Route::get('/formula/{id}', [SearchController::class, 'handleFormula'])->name('formula.open');
 
+    // Route untuk menampilkan data berdasarkan ID formula
+    Route::get('/lihatdata/{id}', [FormulaController::class, 'lihatData'])->name('lihatdata');
+
+    // Route untuk menghapus data berdasarkan ID formula
+    Route::get('/hapusdata/{id}', [FormulaController::class, 'hapusData'])->name('hapusdata');
+
+    Route::post('/hapusdetailformula', [FormulaController::class, 'hapusDetailFormula'])->name('hapusdetailformula');
+
+    Route::get('/tambahformula', [TambahFormulaController::class, 'create'])->name('formula.create');
+    Route::post('/formula/store', [TambahFormulaController::class, 'store'])->name('formula.store');
+
+    Route::get('/tambahwarna', [TambahWarnaController::class, 'create'])->name('warna.create');
+    Route::post('/warna', [TambahWarnaController::class, 'store'])->name('warna.store');
+
+    Route::get('/tambahmobil', [TambahMobilController::class, 'create'])->name('mobil.create');
+    Route::post('/mobil', [TambahMobilController::class, 'store'])->name('mobil.store');
+
+
+
     // Formula Routes for Search2Controller (use different routes to avoid conflicts)
     Route::get('/formula2', [Search2Controller::class, 'showSearchForm'])->name('formula2.search');
     Route::get('/formula2/search', [Search2Controller::class, 'search'])->name('formula2.search.results');
     Route::get('/formula2/{id}', [Search2Controller::class, 'handleFormula'])->name('formula2.open');
+
+
 });
 
 
