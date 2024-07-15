@@ -9,6 +9,9 @@ class DetailFormula extends Model
 {
     use HasFactory;
     protected $table = 'detailformula'; // Pastikan nama tabel sudah benar
+    protected $fillable = [
+        'idformula', 'kode_produk', 'idcoat', 'jumlahdlmgr',
+    ];
 
     public $incrementing = false;
     protected $primaryKey = null;

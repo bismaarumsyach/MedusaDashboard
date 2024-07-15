@@ -6,6 +6,7 @@ use App\Http\Controllers\Search2Controller;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SesiController;
 use App\Http\Controllers\TambahFormulaController;
+use App\Http\Controllers\TambahKomponenController;
 use App\Http\Controllers\TambahMobilController;
 use App\Http\Controllers\TambahWarnaController;
 use Illuminate\Support\Facades\Route;
@@ -81,6 +82,10 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/tambahmobil', [TambahMobilController::class, 'create'])->name('mobil.create');
     Route::post('/mobil', [TambahMobilController::class, 'store'])->name('mobil.store');
+
+    Route::post('/tambahkomponen', [TambahKomponenController::class, 'store'])->name('tambahkomponen');
+
+
 
 
 

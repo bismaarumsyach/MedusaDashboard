@@ -24,16 +24,17 @@ class FormulaController extends Controller
     }
 
     public function lihatData($id)
-    {
-    // Ambil data formula berdasarkan ID
+{
     $formula = Formula::find($id);
     
-    // Lakukan logika yang diperlukan, misalnya:
+    // Ambil semua produk
+    $produk = Produk::all();
+    $coats = Coat::all();
+    
     $detailFormula = DetailFormula::where('idformula', $id)->get();
     
-    // Kirim data ke view
-    return view('superadmin.lihatdata', compact('formula', 'detailFormula'));
-    }
+    return view('superadmin.lihatdata', compact('formula', 'detailFormula', 'produk', 'coats'));
+}
 
 public function hapusData($id)
     {

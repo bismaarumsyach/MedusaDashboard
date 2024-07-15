@@ -4,11 +4,15 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Index - Mentor Bootstrap Template</title>
+  <title>Color Guidance</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
 
   <!-- Favicons -->
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.11.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
   <link href="{{ asset('import/assets/img/mdsnobg.png') }}" rel="icon">
@@ -112,9 +116,9 @@
                   </tr>
                   <tr>
                     <td>
-                        <a href="" class="btn btn-success mt-2 btn-small">
-                            <i class="fas fa-plus"></i> Tambah Komponen
-                        </a>
+                      <button type="button" class="btn btn-success mt-2 btn-small" data-toggle="modal" data-target="#addDetailModal" data-idformula="{{ $formula->id }}">
+                        <i class="fas fa-plus"></i> Tambah Komponen
+                    </button>
                     </td>
                   </tr>
                   
@@ -142,8 +146,51 @@
               @endforeach
           </tbody>
       </table>  
-
     </div>
+
+    <!-- Modal -->
+<div class="modal fade" id="addDetailModal" tabindex="-1" aria-labelledby="addDetailModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addDetailModalLabel">Tambah Komponen</h5>
+        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="addDetailForm" action="{{ route('tambahkomponen') }}" method="POST">
+        @csrf
+        <div class="modal-body">
+          <input type="hidden" name="idformula" value="{{ $formula->id }}">
+          <div class="mb-3">
+            <label for="kode_produk" class="form-label">Kode Produk</label>
+            <select class="form-select" id="kode_produk" name="kode_produk" required>
+                <option selected disabled>Pilih Kode Produk</option>
+                @foreach ($produk as $produkItem)
+                    <option value="{{ $produkItem->kode_produk }}">{{ $produkItem->kode_produk }}</option>
+                @endforeach
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="idcoat" class="form-label">ID Coat</label>
+            <select class="form-select" id="idcoat" name="idcoat">
+                <option selected disabled>Under/Top Coat (boleh kosong)</option>
+                @foreach ($coats as $coat)
+                    <option value="{{ $coat->id }}">{{ $coat->jeniscoat }}</option>
+                @endforeach
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="jumlahdlmgr" class="form-label">Jumlah (gram)</label>
+            <input type="text" class="form-control" id="jumlahdlmgr" name="jumlahdlmgr" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="submit" class="btn btn-primary">Tambah</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
 
     <script>
         function confirmDelete(idformula, kode_produk) {
