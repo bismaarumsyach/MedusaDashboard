@@ -11,7 +11,7 @@ class Formula extends Model
     protected $table = 'formula';
 
     protected $fillable = [
-        'idusers', 'idwarna', 'idmobil', 'varian',
+        'idusers', 'idwarna', 'idmobil', 'varian','tahunformula'
     ];
 
     // Event untuk mengatur nilai varian

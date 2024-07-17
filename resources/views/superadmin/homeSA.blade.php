@@ -43,7 +43,7 @@
 
       <a href="/superadmin" class="logo d-flex align-items-center me-auto">
         <!-- Uncomment the line below if you also wish to use an image logo -->
-        <img src="{{ asset('import/assets/img/mdsnobg.png') }}" alt="" style="width: 140px; height: auto;">
+        <img src="{{ asset('import/assets/img/mdsnobg.png') }}" alt="" style="width: 135px; height: auto;">
 
         <!--<h1 class="sitename">Mentor</h1> > -->
       </a>
@@ -52,7 +52,7 @@
         <ul>
           <li><a href="/superadmin" class="active">Home<br></a></li>
           <li><a href="/data">Data</a></li>
-          <li><a href="courses.html">Courses</a></li>
+          <li><a href="/produk">Product</a></li>
           <li><a href="trainers.html">Trainers</a></li>
           <li><a href="events.html">Events</a></li>
           <li><a href="pricing.html">Pricing</a></li>
@@ -88,7 +88,7 @@
     <!-- Hero Section -->
     <section id="hero" class="hero section">
 
-      <img src="{{ asset('import/assets/img/mds2.jpg') }}" alt="" data-aos="fade-in">
+      <img src="{{ asset('import/assets/img/cnvlogo.jpg') }}" alt="" data-aos="fade-in">
 
       <div class="container">
         <h2 data-aos="fade-up" data-aos-delay="100">Medusa<br>Automotive Paint</h2>

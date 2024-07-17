@@ -9,6 +9,7 @@ use App\Http\Controllers\TambahFormulaController;
 use App\Http\Controllers\TambahKomponenController;
 use App\Http\Controllers\TambahMobilController;
 use App\Http\Controllers\TambahWarnaController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -85,7 +86,13 @@ Route::middleware(['auth'])->group(function () {
 
     Route::post('/tambahkomponen', [TambahKomponenController::class, 'store'])->name('tambahkomponen');
 
+    Route::get('/produk', function () {return view('produk');}
+    );
 
+    Route::get('/detailproduk', function (Request $request) {
+        $param = $request->query('param');
+        return view('detailproduk', ['param' => $param]);
+    });
 
 
 

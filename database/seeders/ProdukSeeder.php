@@ -384,7 +384,7 @@ class ProdukSeeder extends Seeder
             ],
             [
                 'kode_produk' => 'MD51',
-                'massa_jenis' => 0.955,
+                'massa_jenis' => 0.971,
                 'jenis_produk' => 8,
             ],
 

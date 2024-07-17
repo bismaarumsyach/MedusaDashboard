@@ -30,6 +30,9 @@ class SearchController extends Controller
                     ->orWhereHas('mobil', function($q) use ($query) {
                         $q->where('merek', 'like', "%$query%");
                     })
+                    ->orWhereHas('mobil', function($q) use ($query) {
+                        $q->where('model', 'like', "%$query%");
+                    })
                     ->get();
 
     return view('superadmin.search', compact('formulas', 'query'));

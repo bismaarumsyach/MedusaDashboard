@@ -20,6 +20,8 @@ return new class extends Migration
             $table->unsignedBigInteger('idmobil')->nullable(); // Definisikan kolom terlebih dahulu
             $table->foreign('idmobil')->references('id')->on('mobil');
             $table->integer('varian');
+            $table->year('tahunformula')->nullable;
+            $table->string('hex')->nullable;
             $table->timestamps();
         });
     }

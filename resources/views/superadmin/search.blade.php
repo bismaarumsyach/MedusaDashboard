@@ -109,9 +109,8 @@
             <div class="row gy-4" id="search-results">
                 @foreach($formulas as $formula)
                     <a class="search-item" href="{{ route('formula.open', ['id' => $formula->id, 'query' => request()->input('query')]) }}">
-                        <p>{{ $formula->warna->kode_warna }} / {{ $formula->warna->nama_warna }}</p>
+                        <p>{{ $formula->warna->kode_warna }} / {{ $formula->warna->nama_warna }} / {{ $formula->varian }}</p>
                         <p>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</p>
-                        <p>{{ $formula->varian }}</p>
                     </a>
                 @endforeach
             </div>

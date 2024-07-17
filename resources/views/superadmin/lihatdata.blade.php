@@ -172,7 +172,7 @@
           <div class="mb-3">
             <label for="idcoat" class="form-label">ID Coat</label>
             <select class="form-select" id="idcoat" name="idcoat">
-                <option selected disabled>Under/Top Coat (boleh kosong)</option>
+                <option selected disabled>Pilih ID Coat (Opsional)</option>
                 @foreach ($coats as $coat)
                     <option value="{{ $coat->id }}">{{ $coat->jeniscoat }}</option>
                 @endforeach
@@ -180,7 +180,7 @@
           </div>
           <div class="mb-3">
             <label for="jumlahdlmgr" class="form-label">Jumlah (gram)</label>
-            <input type="text" class="form-control" id="jumlahdlmgr" name="jumlahdlmgr" required>
+            <input type="text" class="form-control" id="jumlahdlmgr" name="jumlahdlmgr" required pattern="\d+([.,]\d{1,2})?" title="Gunakan angka desimal dengan tanda koma atau titik">
           </div>
         </div>
         <div class="modal-footer">
@@ -191,6 +191,13 @@
     </div>
   </div>
 </div>
+
+<script>
+document.getElementById('jumlahdlmgr').addEventListener('input', function (event) {
+    let value = event.target.value.replace(',', '.'); // Gantikan koma dengan titik
+    event.target.value = value;
+});
+</script>
 
     <script>
         function confirmDelete(idformula, kode_produk) {
