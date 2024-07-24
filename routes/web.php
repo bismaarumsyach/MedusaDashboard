@@ -9,6 +9,8 @@ use App\Http\Controllers\TambahFormulaController;
 use App\Http\Controllers\TambahKomponenController;
 use App\Http\Controllers\TambahMobilController;
 use App\Http\Controllers\TambahWarnaController;
+use App\Models\Mobil;
+use App\Models\ModelMobil;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -63,9 +65,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get('logout', [SesiController::class, 'logout']);
     
     // Formula Routes for SearchController
-    Route::get('/formula', [SearchController::class, 'showSearchForm'])->name('formula.search');
-    Route::get('/formula/search', [SearchController::class, 'search'])->name('formula.search.results');
-    Route::get('/formula/{id}', [SearchController::class, 'handleFormula'])->name('formula.open');
+    // Formula Routes for SearchController
+Route::get('/formula', [SearchController::class, 'showSearchForm'])->name('formula.search');
+Route::get('/formula/search', [SearchController::class, 'search'])->name('formula.search.results');
+Route::get('/formula/{id}', [SearchController::class, 'handleFormula'])->name('formula.open');
+Route::get('/get-models', [SearchController::class, 'getModels'])->name('get.models');
+    
 
     // Route untuk menampilkan data berdasarkan ID formula
     Route::get('/lihatdata/{id}', [FormulaController::class, 'lihatData'])->name('lihatdata');

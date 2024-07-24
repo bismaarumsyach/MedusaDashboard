@@ -4,55 +4,93 @@ namespace App\Http\Controllers;
 
 use App\Models\DetailFormula;
 use App\Models\Formula;
+use App\Models\Merek;
+use App\Models\Mobil;
+use App\Models\ModelMobil;
 use App\Models\Produk;
+use App\Models\Warna;
 use Illuminate\Http\Request;
 
 class SearchController extends Controller
 {
-    public function search(Request $request)
-    {
-    $query = $request->input('query');
+    public function showSearchForm(Request $request)
+{
+    $query = $request->session()->get('search_query', '');
 
-    // Simpan query dalam session
+    $mereks = Merek::all();
+    $kelompokwarnas = Warna::select('kelompokwarna')->whereNotNull('kelompokwarna')->distinct()->get();
+    $tahunformulas = Formula::select('tahunformula')->whereNotNull('tahunformula')->distinct()->get();
+
+    return view('superadmin.search', compact('query', 'mereks', 'kelompokwarnas', 'tahunformulas'));
+}
+
+public function search(Request $request)
+{
+    $query = $request->input('query');
+    $merek = $request->input('merek');
+    $model = $request->input('model');
+    $kelompokwarna = $request->input('kelompokwarna');
+    $tahun = $request->input('tahun');
+
     $request->session()->put('search_query', $query);
 
-    // Pisahkan query menjadi array kata
-    $keywords = explode(' ', $query);
-
-    // Lakukan pencarian dengan kata kunci terpisah
-    $formulas = Formula::where(function($query) use ($keywords) {
-                        foreach ($keywords as $keyword) {
-                            $query->where(function($q) use ($keyword) {
-                                $q->whereHas('warna', function($subQuery) use ($keyword) {
-                                        $subQuery->where('kode_warna', 'like', "%$keyword%");
-                                    })
-                                    ->orWhere('varian', 'like', "%$keyword%")
-                                    ->orWhereHas('warna', function($subQuery) use ($keyword) {
-                                        $subQuery->where('nama_warna', 'like', "%$keyword%");
-                                    })
-                                    ->orWhereHas('mobil', function($subQuery) use ($keyword) {
-                                        $subQuery->where('merek', 'like', "%$keyword%");
-                                    })
-                                    ->orWhereHas('mobil', function($subQuery) use ($keyword) {
-                                        $subQuery->where('model', 'like', "%$keyword%");
-                                    });
-                            });
-                        }
+    $formulas = Formula::with(['warna', 'mobil'])
+                    ->when($query, function($queryBuilder) use ($query) {
+                        $keywords = explode(' ', $query);
+                        $queryBuilder->where(function($query) use ($keywords) {
+                            foreach ($keywords as $keyword) {
+                                $query->where(function($q) use ($keyword) {
+                                    $q->whereHas('warna', function($subQuery) use ($keyword) {
+                                            $subQuery->where('kode_warna', 'like', "%$keyword%");
+                                        })
+                                        ->orWhere('varian', 'like', "%$keyword%")
+                                        ->orWhereHas('warna', function($subQuery) use ($keyword) {
+                                            $subQuery->where('nama_warna', 'like', "%$keyword%");
+                                        })
+                                        ->orWhereHas('mobil', function($subQuery) use ($keyword) {
+                                            $subQuery->where('merek', 'like', "%$keyword%");
+                                        })
+                                        ->orWhereHas('mobil', function($subQuery) use ($keyword) {
+                                            $subQuery->where('model', 'like', "%$keyword%");
+                                        });
+                                });
+                            }
+                        });
+                    })
+                    ->when($merek, function($queryBuilder) use ($merek) {
+                        $queryBuilder->whereHas('mobil', function($query) use ($merek) {
+                            $query->where('merek', $merek);
+                        });
+                    })
+                    ->when($model, function($queryBuilder) use ($model) {
+                        $queryBuilder->whereHas('mobil', function($query) use ($model) {
+                            $query->where('model', $model);
+                        });
+                    })
+                    ->when($kelompokwarna, function($queryBuilder) use ($kelompokwarna) {
+                        $queryBuilder->whereHas('warna', function($query) use ($kelompokwarna) {
+                            $query->where('kelompokwarna', $kelompokwarna);
+                        });
+                    })
+                    ->when($tahun, function($queryBuilder) use ($tahun) {
+                        $queryBuilder->where('tahunformula', $tahun);
                     })
                     ->get();
 
-    return view('superadmin.search', compact('formulas', 'query'));
-    }
+    $mereks = Merek::all();
+    $kelompokwarnas = Warna::select('kelompokwarna')->whereNotNull('kelompokwarna')->distinct()->get();
+    $tahunformulas = Formula::select('tahunformula')->whereNotNull('tahunformula')->distinct()->get();
 
+    return view('superadmin.search', compact('formulas', 'query', 'mereks', 'kelompokwarnas', 'tahunformulas', 'merek', 'model', 'kelompokwarna', 'tahun'));
+}
 
-    public function showSearchForm(Request $request)
-    {
-    // Ambil query pencarian dari session
-    $query = $request->session()->get('search_query', '');
+public function getModels(Request $request)
+{
+    $merek = $request->input('merek');
+    $models = Mobil::where('merek', $merek)->whereNotNull('model')->pluck('model');
 
-    // Tampilkan halaman pencarian dengan query dari session
-    return view('superadmin.search', compact('query'));
-    }
+    return response()->json($models);
+}
 
 
     public function handleFormula(Request $request, $id = null)

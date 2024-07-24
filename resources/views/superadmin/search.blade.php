@@ -36,6 +36,7 @@
   ======================================================== -->
 </head>
 
+
 <body class="index-page">
 
   <header id="header" class="header d-flex align-items-center sticky-top">
@@ -73,31 +74,62 @@
       <div class="row gy-4">
         <div class="col-lg-12">
           <h2>Search Formulas</h2>
-          <!-- Form pencarian -->
-      <form action="{{ route('formula.search.results') }}" method="GET" class="search01" autocomplete="off">
-        <input type="text" name="query" id="searchTerm" class="searchTerm01" placeholder="Masukkan yang anda cari" value="{{ request('query') }}">
-        <button type="submit" class="searchButton01">
-            <img src="{{ asset('import/assets/img/searchicon.png') }}" alt="Search Icon" class="icon">
-        </button>
-    </form>
+          <!-- Form pencarian menggunakan input teks -->
+<form action="{{ route('formula.search.results') }}" method="GET" class="search01" autocomplete="off">
+  <input type="text" name="query" id="searchTerm" class="searchTerm01" placeholder="Masukkan yang anda cari" value="{{ request('query') }}">
+  <button type="submit" class="searchButton01">
+      <img src="{{ asset('import/assets/img/searchicon.png') }}" alt="Search Icon" class="icon">
+  </button>
+</form>
 
-    <!-- Tampilkan hasil pencarian jika ada -->
-    @if(request()->has('query') && !empty(request()->input('query')))
-        <h2>Search Results for Formulas</h2>
-        <br></br>
-        @if ($formulas->isEmpty())
-            <p>No formulas found.</p>
-        @else
-            <div class="row gy-4" id="search-results">
-                @foreach($formulas as $formula)
-                    <a class="search-item" href="{{ route('formula.open', ['id' => $formula->id, 'query' => request()->input('query')]) }}">
-                        <p>{{ $formula->warna->kode_warna }} / {{ $formula->warna->nama_warna }} / {{ $formula->varian }}</p>
-                        <p>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</p>
-                    </a>
-                @endforeach
-            </div>
-        @endif
-    @endif
+<!-- Form pencarian menggunakan dropdown -->
+<form action="{{ route('formula.search.results') }}" method="GET" class="search02 mt-3" autocomplete="off">
+  <select name="merek" id="merek">
+      <option value="">Pilih Merek</option>
+      @foreach($mereks as $merek)
+          <option value="{{ $merek->merek }}" {{ (request('merek') == $merek->merek) ? 'selected' : '' }}>{{ $merek->merek }}</option>
+      @endforeach
+  </select>
+  
+  <select name="model" id="model">
+      <option value="">Pilih Model</option>
+      <!-- Options akan diisi oleh JavaScript -->
+  </select>
+
+  <select name="kelompokwarna" id="kelompokwarna">
+      <option value="">Pilih Kelompok Warna</option>
+      @foreach($kelompokwarnas as $kelompokwarna)
+          <option value="{{ $kelompokwarna->kelompokwarna }}" {{ (request('kelompokwarna') == $kelompokwarna->kelompokwarna) ? 'selected' : '' }}>{{ $kelompokwarna->kelompokwarna }}</option>
+      @endforeach
+  </select>
+  
+  <select name="tahun" id="tahun">
+      <option value="">Pilih Tahun</option>
+      @foreach($tahunformulas as $tahun)
+          <option value="{{ $tahun->tahunformula }}" {{ (request('tahun') == $tahun->tahunformula) ? 'selected' : '' }}>{{ $tahun->tahunformula }}</option>
+      @endforeach
+  </select>
+
+  <button type="submit" class="searchButton02">Cari</button>
+</form>
+
+<!-- Tampilkan hasil pencarian jika ada -->
+@if(request()->has('query') && !empty(request()->input('query')) || request()->has('merek') || request()->has('model') || request()->has('kelompokwarna') || request()->has('tahun'))
+  <h2>Search Results for Formulas</h2>
+  <br></br>
+  @if ($formulas->isEmpty())
+      <p>No formulas found.</p>
+  @else
+      <div class="row gy-4" id="search-results">
+          @foreach($formulas as $formula)
+              <a class="search-item" href="{{ route('formula.open', ['id' => $formula->id, 'query' => request()->input('query')]) }}">
+                  <p>{{ $formula->warna->kode_warna }} / {{ $formula->warna->nama_warna }} / {{ $formula->varian }}</p>
+                  <p>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</p>
+              </a>
+          @endforeach
+      </div>
+  @endif
+@endif
 
     <!-- JavaScript untuk mengisi kembali input pencarian dari LocalStorage -->
         </div>
@@ -123,6 +155,32 @@
 
   <!-- Main JS File -->
   <script src="{{ asset('import/assets/js/main.js') }}"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#merek').on('change', function() {
+            var merek = $(this).val();
+            if (merek) {
+                $.ajax({
+                    url: '{{ route('get.models') }}',
+                    type: 'GET',
+                    data: {merek: merek},
+                    dataType: 'json',
+                    success: function(data) {
+                        $('#model').empty();
+                        $('#model').append('<option value="">Pilih Model</option>');
+                        $.each(data, function(key, value) {
+                            $('#model').append('<option value="'+ value +'">'+ value +'</option>');
+                        });
+                    }
+                });
+            } else {
+                $('#model').empty();
+                $('#model').append('<option value="">Pilih Model</option>');
+            }
+        });
+    });
+</script>
 
 </body>
 

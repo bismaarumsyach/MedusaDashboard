@@ -156,13 +156,6 @@
             }
         </script>
 
-        <script>
-            window.addEventListener('pageshow', function(event) {
-                if (event.persisted || (window.performance && window.performance.navigation.type === window.performance.navigation.TYPE_BACK_FORWARD)) {
-                    window.location.href = "{{ route('formula.search.results') }}?query={{ session('search_query') }}";
-                }
-            });
-        </script>
 
     </section>
 </main>
