@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             MerkMobilSeeder::class,
             ModelMobilSeeder::class,
             MobilSeeder::class,
+            KelompokWarnaSeeder::class,
             WarnaSeeder::class,
             JenisProdukSeeder::class,
             ProdukSeeder::class,

@@ -19,4 +19,9 @@ class Warna extends Model
         return $this->hasMany(Formula::class, 'idwarna', 'id');
     }
     public $timestamps = true;
+
+    public function kelompokwarna()
+    {
+        return $this->belongsTo(KelompokWarna::class, 'kelompokwarna', 'kelompokwarna');
+    }
 }

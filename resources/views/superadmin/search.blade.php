@@ -52,27 +52,9 @@
         <ul>
           <li><a href="/superadmin" class="active">Home<br></a></li>
           <li><a href="/data">Data</a></li>
-          <li><a href="courses.html">Courses</a></li>
-          <li><a href="trainers.html">Trainers</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Dropdown 2</a></li>
-              <li><a href="#">Dropdown 3</a></li>
-              <li><a href="#">Dropdown 4</a></li>
-            </ul>
-          </li>
+          <li><a href="/produk">Product</a></li>
+          <li><a href="trainers.html">Anciliary Material</a></li>
+          <li><a href="events.html">My Own Formula</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
@@ -93,7 +75,7 @@
           <h2>Search Formulas</h2>
           <!-- Form pencarian -->
       <form action="{{ route('formula.search.results') }}" method="GET" class="search01" autocomplete="off">
-        <input type="text" name="query" id="searchTerm" class="searchTerm01" placeholder="What are you looking for?" value="{{ request('query') }}">
+        <input type="text" name="query" id="searchTerm" class="searchTerm01" placeholder="Masukkan yang anda cari" value="{{ request('query') }}">
         <button type="submit" class="searchButton01">
             <img src="{{ asset('import/assets/img/searchicon.png') }}" alt="Search Icon" class="icon">
         </button>

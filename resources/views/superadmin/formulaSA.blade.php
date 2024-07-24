@@ -52,27 +52,9 @@
         <ul>
           <li><a href="/superadmin" class="active">Home<br></a></li>
           <li><a href="/data">Data</a></li>
-          <li><a href="courses.html">Courses</a></li>
-          <li><a href="trainers.html">Trainers</a></li>
-          <li><a href="events.html">Events</a></li>
-          <li><a href="pricing.html">Pricing</a></li>
-          <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
-                </ul>
-              </li>
-              <li><a href="#">Dropdown 2</a></li>
-              <li><a href="#">Dropdown 3</a></li>
-              <li><a href="#">Dropdown 4</a></li>
-            </ul>
-          </li>
+          <li><a href="/produk">Product</a></li>
+          <li><a href="trainers.html">Anciliary Material</a></li>
+          <li><a href="events.html">My Own Formula</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
@@ -84,82 +66,107 @@
   </header>
 
   <main class="main">
-
-
-      <!-- About Section -->
-<section id="about" class="about section">
-  <body>
-    <div class="containertable">
-        <h1>Data Detail Formula</h1>
-        <table>
-          <tbody>
-                  <tr>
-                    <td>Warna</td>
-                    <td>:</td>
-                    <td>{{ $formula->warna->nama_warna }} ({{ $formula->warna->kode_warna }})</td>
-                  </tr>
-                  <tr>
-                      <td>Mobil</td>
+    <section id="about" class="about section">
+        <div class="containertable">
+            <h1>Data Detail Formula</h1>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>Warna</td>
+                        <td>:</td>
+                        <td>{{ $formula->warna->nama_warna }} ({{ $formula->warna->kode_warna }})</td>
+                    </tr>
+                    <tr>
+                        <td>Mobil</td>
+                        <td>:</td>
+                        <td>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</td>
+                    </tr>
+                    <tr>
+                        <td>Varian</td>
+                        <td>:</td>
+                        <td>{{ $formula->varian }}</td>
+                    </tr>
+                    <tr>
+                      <td>Tahun (formula)</td>
                       <td>:</td>
-                      <td>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</td>
+                      <td>{{ $formula->tahunformula }}</td>
                   </tr>
-                  <tr>
-                    <td>Varian</td>
-                    <td>:</td>
-                    <td>{{ $formula->varian }}</td>
-                </tr>
-          </tbody>
-      </table>
-        <table class="styled-table">
-          <thead>
-              <tr>
-                  <th>Komponen</th>
-                  <th>Jumlah</th>
-              </tr>
-          </thead>
-          <tbody>
-              @foreach($detailFormula as $detail)
-                  <tr>
-                      <td>{{ $detail->produk->kode_produk }} ({{ optional($detail->coat)->jeniscoat }})</td>
-                      <td>{{ number_format($detail->jumlahdlmgr, 2, ',', '.') }} gr</td>
-                  </tr>
-              @endforeach
-          </tbody>
-      </table>
-  
-      <form action="{{ url('/formula', $id) }}" method="GET" onsubmit="return formatInput()">
-        <div class="input-group">
-            <label for="amount">Masukkan jumlah yang diinginkan</label>
-            <input type="text" id="amount" name="amount" placeholder="Masukkan jumlah" autocomplete="off" required value="{{ request('amount') }}">
-            
-            <select id="unit" name="unit" required>
-                <option value="" disabled {{ request('unit') ? '' : 'selected' }}>Pilih satuan</option>
-                <option value="liter" {{ request('unit') == 'liter' ? 'selected' : '' }}>Liter</option>
-                <option value="gram" {{ request('unit') == 'gram' ? 'selected' : '' }}>Gram</option>
-            </select>
-            
-            <button type="submit">Go</button>
-        </div>
-      </form>
-    
-    <script>
-      function formatInput() {
-          var amountInput = document.getElementById('amount');
-          amountInput.value = amountInput.value.replace(',', '.');
-          return true;
-      }
-    </script>
-    <script>
-      window.addEventListener('pageshow', function(event) {
-          if (event.persisted || (window.performance && window.performance.navigation.type === window.performance.navigation.TYPE_BACK_FORWARD)) {
-              // Redirect ke halaman pencarian dengan query dari session
-              window.location.href = "{{ route('formula.search.results') }}?query={{ session('search_query') }}";
-          }
-      });
-  </script>
+                </tbody>
+            </table>
 
-    </div>
-  
+            <!-- Tab Navigation -->
+            <ul class="nav nav-tabs mt-2" id="myTab" role="tablist">
+                @foreach($groupedDetails as $idcoat => $details)
+                    <li class="nav-item" role="presentation">
+                        <a class="nav-link {{ $loop->first ? 'active' : '' }}" id="tab-{{ $idcoat ?? 'null' }}" data-bs-toggle="tab" href="#content-{{ $idcoat ?? 'null' }}" role="tab" aria-controls="content-{{ $idcoat ?? 'null' }}" aria-selected="true">
+                            @if(is_null($idcoat)) No Coat @elseif($idcoat == 1) Lapisan 1 @elseif($idcoat == 2) Lapisan 2 @endif
+                        </a>
+                    </li>
+                @endforeach
+            </ul>
+
+            <!-- Tab Content -->
+            <div class="tab-content" id="myTabContent">
+                @foreach($groupedDetails as $idcoat => $details)
+                    <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}" id="content-{{ $idcoat ?? 'null' }}" role="tabpanel" aria-labelledby="tab-{{ $idcoat ?? 'null' }}">
+                        <table class="styled-table">
+                            <thead>
+                                <tr>
+                                    <th>Komponen</th>
+                                    <th>Jumlah</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($details as $detail)
+                                    <tr>
+                                        <td>{{ $detail->produk->kode_produk }} ({{ optional($detail->coat)->jeniscoat }})</td>
+                                        <td>{{ number_format($detail->jumlahdlmgr, 2, ',', '.') }} gr</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                @endforeach
+            </div>
+
+            <form action="{{ url('/formula/' . $id) }}" method="GET" onsubmit="return formatInput()">
+              <div class="input-group">
+                  <label for="amount">Masukkan jumlah yang diinginkan</label>
+                  <input type="text" id="amount" name="amount" placeholder="Masukkan jumlah" autocomplete="off" required value="{{ request('amount') }}">
+                  
+                  <select id="unit" name="unit" required>
+                      <option value="" disabled {{ request('unit') ? '' : 'selected' }}>Pilih satuan</option>
+                      <option value="liter" {{ request('unit') == 'liter' ? 'selected' : '' }}>Liter</option>
+                      <option value="gram" {{ request('unit') == 'gram' ? 'selected' : '' }}>Gram</option>
+                  </select>
+                  
+                  <!-- Tambahkan input tersembunyi untuk layer -->
+                  <input type="hidden" name="layer" value="{{ request('layer') ?? 'undercoat' }}">
+                  
+                  <button type="submit">Go</button>
+              </div>
+          </form>
+        </div>
+
+        <script>
+            function formatInput() {
+                var amountInput = document.getElementById('amount');
+                amountInput.value = amountInput.value.replace(',', '.');
+                return true;
+            }
+        </script>
+
+        <script>
+            window.addEventListener('pageshow', function(event) {
+                if (event.persisted || (window.performance && window.performance.navigation.type === window.performance.navigation.TYPE_BACK_FORWARD)) {
+                    window.location.href = "{{ route('formula.search.results') }}?query={{ session('search_query') }}";
+                }
+            });
+        </script>
+
+    </section>
+</main>
+
     <!-- Scroll Top -->
     <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
   
@@ -179,10 +186,3 @@
   
   </body>
 </body>
-</section>
-
-
-
-
-
-  </main>
