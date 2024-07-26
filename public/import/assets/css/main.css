@@ -1889,7 +1889,7 @@ section,
 
 .search-item {
   background-color: #f0f8ff; /* Warna biru muda */
-  padding: 8px;
+  padding: 2px;
   border: 2px solid #add8e6; /* Outline berwarna biru muda */
   border-radius: 8px;
   width: calc(33.33% - 20px); /* Lebar item, bisa disesuaikan */
@@ -1913,7 +1913,7 @@ section,
 
 @media (max-width: 480px) {
   .search-item {
-    width: calc(80% - 80px); /* Lebar 100% pada layar kecil */
+    width: calc(100% - 80px); /* Lebar 100% pada layar kecil */
     margin: 0 auto; /* Tengah-tengahkan elemen */
   }
 }

@@ -156,10 +156,10 @@
   <!-- Main JS File -->
   <script src="{{ asset('import/assets/js/main.js') }}"></script>
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script>
+  <script>
     $(document).ready(function() {
-        $('#merek').on('change', function() {
-            var merek = $(this).val();
+        // Function to populate the model dropdown
+        function populateModels(merek, selectedModel = '') {
             if (merek) {
                 $.ajax({
                     url: '{{ route('get.models') }}',
@@ -170,7 +170,7 @@
                         $('#model').empty();
                         $('#model').append('<option value="">Pilih Model</option>');
                         $.each(data, function(key, value) {
-                            $('#model').append('<option value="'+ value +'">'+ value +'</option>');
+                            $('#model').append('<option value="'+ value +'"'+ (value === selectedModel ? ' selected' : '') +'>'+ value +'</option>');
                         });
                     }
                 });
@@ -178,7 +178,20 @@
                 $('#model').empty();
                 $('#model').append('<option value="">Pilih Model</option>');
             }
+        }
+
+        // On change event for the merek dropdown
+        $('#merek').on('change', function() {
+            var merek = $(this).val();
+            populateModels(merek);
         });
+
+        // On document ready, populate models if merek is already selected
+        var selectedMerek = $('#merek').val();
+        var selectedModel = '{{ request('model') }}'; // Get the selected model from the request (if available)
+        if (selectedMerek) {
+            populateModels(selectedMerek, selectedModel);
+        }
     });
 </script>
 
