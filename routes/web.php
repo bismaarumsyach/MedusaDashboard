@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AktorController;
 use App\Http\Controllers\FormulaController;
+use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\Search2Controller;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\SesiController;
@@ -91,14 +92,8 @@ Route::get('/get-models', [SearchController::class, 'getModels'])->name('get.mod
 
     Route::post('/tambahkomponen', [TambahKomponenController::class, 'store'])->name('tambahkomponen');
 
-    Route::get('/produk', function () {return view('produk');}
-    );
-
-    Route::get('/detailproduk', function (Request $request) {
-        $param = $request->query('param');
-        return view('detailproduk', ['param' => $param]);
-    });
-
+    Route::get('/produk', [ProdukController::class, 'create'])->name('produk.create');
+    Route::get('/produk/{param}', [ProdukController::class, 'createdetail'])->name('produk.detail');
 
 
     // Formula Routes for Search2Controller (use different routes to avoid conflicts)

@@ -19,7 +19,7 @@ class TambahFormulaController extends Controller
     }
 
     public function store(Request $request)
-{
+    {
     $request->validate([
         'idwarna' => 'required|exists:warna,id',
         'idmobil' => 'required|exists:mobil,id',
@@ -35,5 +35,5 @@ class TambahFormulaController extends Controller
 
     // Arahkan pengguna ke halaman detail formula berdasarkan id
     return redirect()->route('lihatdata', ['id' => $formula->id])->with('success', 'Formula berhasil ditambahkan');
-}
+    }
 }

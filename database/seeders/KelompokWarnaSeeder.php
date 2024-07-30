@@ -45,6 +45,12 @@ class KelompokWarnaSeeder extends Seeder
             [
                 'kelompokwarna' => 'Metalic Silver',
             ],
+            [
+                'kelompokwarna' => 'Brown (cokelat)',
+            ],
+            [
+                'kelompokwarna' => 'Bronze (perunggu)',
+            ],
 
             
          

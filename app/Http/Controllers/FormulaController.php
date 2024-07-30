@@ -24,17 +24,28 @@ class FormulaController extends Controller
     }
 
     public function lihatData($id)
-{
-    $formula = Formula::find($id);
-    
-    // Ambil semua produk
-    $produk = Produk::all();
-    $coats = Coat::all();
-    
-    $detailFormula = DetailFormula::where('idformula', $id)->get();
-    
-    return view('superadmin.lihatdata', compact('formula', 'detailFormula', 'produk', 'coats'));
-}
+    {
+        // Temukan formula berdasarkan ID
+        $formula = Formula::findOrFail($id);
+
+        // Ambil semua produk dan coat
+        $produk = Produk::all();
+        $coats = Coat::all();
+
+        // Ambil semua detail formula yang terkait dengan ID formula
+        // Kemudian kelompokkan berdasarkan idcoat
+        $detailFormula = DetailFormula::where('idformula', $id)
+            ->with('coat') // Pastikan relasi coat sudah didefinisikan dalam model DetailFormula
+            ->get()
+            ->groupBy('idcoat');
+
+        return view('superadmin.lihatdata', [
+            'formula' => $formula,
+            'detailFormula' => $detailFormula,
+            'produk' => $produk,
+            'coats' => $coats,
+        ]);
+    }
 
 public function hapusData($id)
     {
@@ -55,12 +66,20 @@ public function hapusDetailFormula(Request $request)
     {
     $idformula = $request->input('idformula');
     $kode_produk = $request->input('kode_produk');
+    $idcoat = $request->input('idcoat');
 
     // Hapus data dari tabel detailformula berdasarkan idformula dan kode_produk
-    DB::table('detailformula')
+    $query = DB::table('detailformula')
         ->where('idformula', $idformula)
-        ->where('kode_produk', $kode_produk)
-        ->delete();
+        ->where('kode_produk', $kode_produk);
+
+    if ($idcoat !== null) {
+        $query->where('idcoat', $idcoat);
+    } else {
+        $query->whereNull('idcoat');
+    }
+
+    $query->delete();
 
     return redirect()->back()->with('success', 'Data berhasil dihapus.');
     }

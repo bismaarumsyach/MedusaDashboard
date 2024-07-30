@@ -154,7 +154,7 @@ class WarnaSeeder extends Seeder
             [
                 'kode_warna' => 'NH797M',
                 'nama_warna' => 'Modern Steel',
-                'kelompokwarna' => null,
+                'kelompokwarna' => 'Grey (abu-abu)',
             ],
             [
                 'kode_warna' => 'NH830M',
@@ -204,7 +204,7 @@ class WarnaSeeder extends Seeder
             [
                 'kode_warna' => '560',
                 'nama_warna' => 'Havana Brown',
-                'kelompokwarna' => null,
+                'kelompokwarna' => 'Brown (cokelat)',
             ],
             [
                 'kode_warna' => '729',
@@ -269,7 +269,7 @@ class WarnaSeeder extends Seeder
             [
                 'kode_warna' => 'EAR',
                 'nama_warna' => 'Brown',
-                'kelompokwarna' => null,
+                'kelompokwarna' => 'Brown (cokelat)',
             ],
             [
                 'kode_warna' => 'D66',
@@ -284,7 +284,7 @@ class WarnaSeeder extends Seeder
             [
                 'kode_warna' => 'ZBM',
                 'nama_warna' => 'Bronze Brown',
-                'kelompokwarna' => null,
+                'kelompokwarna' => 'Brown (cokelat)',
             ],
 
         /**
@@ -298,7 +298,7 @@ class WarnaSeeder extends Seeder
             [
                 'kode_warna' => 'ZZA',
                 'nama_warna' => 'Pearl Glorious Brown',
-                'kelompokwarna' => null,
+                'kelompokwarna' => 'Brown (cokelat)',
             ],
             [
                 'kode_warna' => '040',
@@ -348,7 +348,7 @@ class WarnaSeeder extends Seeder
             [
                 'kode_warna' => '1H2',
                 'nama_warna' => 'Dark Steel Mica',
-                'kelompokwarna' => null,
+                'kelompokwarna' => 'Grey (abu-abu)',
             ],
             [
                 'kode_warna' => '1J3',
@@ -358,7 +358,7 @@ class WarnaSeeder extends Seeder
             [
                 'kode_warna' => '1K0',
                 'nama_warna' => 'Metal Stream',
-                'kelompokwarna' => null,
+                'kelompokwarna' => 'Grey (abu-abu)',
             ],
             [
                 'kode_warna' => '209',
@@ -393,7 +393,7 @@ class WarnaSeeder extends Seeder
             [
                 'kode_warna' => '4T3',
                 'nama_warna' => 'Bronze Mica',
-                'kelompokwarna' => null,
+                'kelompokwarna' => 'Bronze (perunggu)',
             ],
 
 
@@ -403,17 +403,17 @@ class WarnaSeeder extends Seeder
             [
                 'kode_warna' => '4U3',
                 'nama_warna' => 'Dark Brown Mica',
-                'kelompokwarna' => null,
+                'kelompokwarna' => 'Brown (cokelat)',
             ],
             [
                 'kode_warna' => '4W9',
                 'nama_warna' => 'Phantom Brown Mica',
-                'kelompokwarna' => null,
+                'kelompokwarna' => 'Brown (cokelat)',
             ],
             [
                 'kode_warna' => '6W4',
                 'nama_warna' => 'Alumina Jade',
-                'kelompokwarna' => null,
+                'kelompokwarna' => 'Grey (abu-abu)',
             ],
             [
                 'kode_warna' => '8P1',

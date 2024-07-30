@@ -11,7 +11,7 @@ class Warna extends Model
 
     protected $table = 'warna'; // Pastikan nama tabel sudah benar
     protected $fillable = [
-        'kode_warna', 'nama_warna',
+        'kode_warna', 'nama_warna', 'kelompokwarna'
     ];
 
     public function formulas()
