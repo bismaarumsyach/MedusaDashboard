@@ -9,10 +9,12 @@ use Illuminate\Http\Request;
 
 class TambahMobilController extends Controller
 {
-    public function create()
+    public function create(Request $request)
     {
         // dapat menambahkan logika lain yang dibutuhkan di sini, misalnya mengambil data merek dan model dari database
-        return view('superadmin.tambahmobil');
+        // Ambil parameter redirect jika ada
+        $redirectTo = $request->query('redirect', 'datawarna'); // Default ke 'datawarna' jika parameter tidak ada
+        return view('superadmin.tambahmobil', compact('redirectTo'));
     }
 
 
@@ -38,7 +40,15 @@ class TambahMobilController extends Controller
         $mobil->tahun = $request->tahun;
         $mobil->save();
 
-        // Redirect ke halaman atau route yang sesuai dengan pesan sukses
+        // Tentukan tujuan redirect berdasarkan parameter tersembunyi
+    $redirectTo = $request->input('redirect', 'datamobil'); // Default ke 'datawarna' jika parameter tidak ada
+
+    if ($redirectTo === 'tambahformula') {
         return redirect()->route('formula.create')->with('success', 'Data mobil berhasil ditambahkan');
     }
+
+    return redirect()->route('mobil.index')->with('success', 'Data mobil berhasil ditambahkan');
+}
+
+    
 }

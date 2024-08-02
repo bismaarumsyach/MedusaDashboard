@@ -1,6 +1,6 @@
 @extends('layouts.appSA')
 
-@section('title', 'Tambah Warna')
+@section('title')
 
 @section('content')
 <div class="containertable">
@@ -25,7 +25,7 @@
               @endforeach
           </select>
       </div>
-
+      <input type="hidden" name="redirect" value="{{ $redirectTo }}">
         <button type="submit" class="btn btn-primary">Submit</button>
     </form>
 </div>

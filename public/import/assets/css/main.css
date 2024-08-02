@@ -1093,22 +1093,11 @@ section,
   height: auto;
 }
 
-.testimonials .swiper-pagination {
-  margin-top: 20px;
-  position: relative;
-}
 
-.testimonials .swiper-pagination .swiper-pagination-bullet {
-  width: 12px;
-  height: 12px;
-  background-color: var(--background-color);
-  opacity: 1;
-  border: 1px solid var(--accent-color);
-}
 
-.testimonials .swiper-pagination .swiper-pagination-bullet-active {
-  background-color: var(--accent-color);
-}
+
+
+
 
 @media (max-width: 767px) {
   .testimonials .testimonial-wrap {
@@ -1689,6 +1678,7 @@ section,
   color: #000; /* Warna teks */
   transition: all 0.3s ease; /* Transisi efek hover */
   font-size: 14px; 
+  margin-bottom: 0px
 }
 
 .search-item:hover {
@@ -1714,70 +1704,104 @@ section,
 # detail formula table
 --------------------------------------------------------------*/
 body {
-  font-family: Arial, sans-serif; /* Mengatur jenis font untuk seluruh body */
-  background-color: #f2f2f2; /* Memberi latar belakang abu-abu muda */
-  margin: 0; /* Menghilangkan margin default dari body */
-  padding: 0; /* Menghilangkan padding default dari body */
+  font-family: Arial, sans-serif;
+  background-color: #f2f2f2;
+  margin: 0;
+  padding: 0;
 }
 
 .containertable {
-  width: 78%; /* Lebar kontainer tabel 80% dari lebar layar */
-  margin: 50px auto; /* Posisi tengah kontainer tabel dengan margin atas 50px */
-  background-color: #fff; /* Memberi latar belakang putih pada kontainer tabel */
-  padding: 20px; /* Memberi ruang padding di dalam kontainer tabel */
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Menambahkan bayangan pada kontainer tabel */
+  width: 80%;
+  margin: 50px auto;
+  background-color: #fff;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 h1table {
-  text-align: center; /* Posisi teks judul tabel di tengah */
-  color: #333; /* Warna teks judul tabel */
+  text-align: center;
+  color: #333;
 }
 
 .styled-table {
-  width: 100%; /* Mengatur lebar tabel menjadi 100% dari kontainer */
-  border-collapse: collapse; /* Menggabungkan garis batas antar sel */
-  margin: 25px 0; /* Memberi margin atas dan bawah 25px */
-  font-size: 16px; /* Ukuran font teks di dalam tabel */
-  text-align: left; /* Posisi teks di dalam sel tabel ke kiri */
+  width: 100%;
+  border-collapse: collapse;
+  margin: 25px 0;
+  font-size: 15px;
+  text-align: left;
 }
 
 .styled-table thead tr {
-  background-color: #007acc; /* Memberi latar belakang hijau muda pada header tabel */
-  color: #ffffff; /* Warna teks putih pada header tabel */
-  font-weight: bold; /* Membuat teks header tabel menjadi tebal */
-  text-align: center; /* Posisikan teks di tengah untuk nama kolom */
+  background-color: #007acc;
+  color: #ffffff;
+  font-weight: bold;
+  text-align: center;
 }
 
 .styled-table th,
 .styled-table td {
-  padding: 5px; /* Memberi padding 10px pada sel header dan data */
-  border: 1px solid #dddddd; /* Memberi garis batas tipis di sekitar sel */
+  padding: 8px;
+  border: 1px solid #dddddd;
 }
 
-/* Mengatur lebar kolom secara langsung */
-
-
 .styled-table tbody td:nth-child(2) {
-  text-align: center; /* Posisikan teks di tengah untuk kolom kedua */
-  padding-right: 0px; /* Memberikan padding kanan 20px untuk kolom kedua */
+  text-align: center;
+  padding-right: 20px;
 }
 
 .styled-table tbody tr {
-  border-bottom: 1px solid #dddddd; /* Memberi garis batas bawah tipis pada setiap baris */
+  border-bottom: 1px solid #dddddd;
 }
 
 .styled-table tbody tr:nth-of-type(even) {
-  background-color: #f3f3f3; /* Memberi latar belakang abu-abu muda pada baris genap */
+  background-color: #f3f3f3;
 }
 
 .styled-table tbody tr:last-of-type {
-  border-bottom: 2px solid #009879; /* Memberi garis batas bawah tebal pada baris terakhir */
+  border-bottom: 2px solid #009879;
 }
 
 .styled-table tbody tr.active-row {
-  font-weight: bold; /* Membuat teks pada baris aktif menjadi tebal */
-  color: #009879; /* Memberi warna teks hijau muda pada baris aktif */
+  font-weight: bold;
+  color: #009879;
 }
+
+.styled-table tbody tr:hover {
+  background-color: #d1e7fd; /* Ubah warna latar belakang saat hover */
+  color: #333; /* Ubah warna teks saat hover */
+  cursor: pointer;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); /* Tambahkan bayangan */
+}
+
+
+
+/* Responsivitas */
+@media (max-width: 768px) {
+  .containertable {
+    width: 95%;
+    margin: 20px auto;
+    padding: 10px;
+  }
+  
+  .header-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .header-container h2 {
+    margin-bottom: 10px;
+  }
+  
+  .search-container {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .styled-table th, .styled-table td {
+    padding: 4px;
+  }
+}
+
 
 /* input perhitungan konversi */
 

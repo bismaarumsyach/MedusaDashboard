@@ -1,6 +1,11 @@
 <?php
 
 use App\Http\Controllers\AktorController;
+use App\Http\Controllers\DataAkunController;
+use App\Http\Controllers\DataFormulaController;
+use App\Http\Controllers\DataMobilController;
+use App\Http\Controllers\DataProdukController;
+use App\Http\Controllers\DataWarnaController;
 use App\Http\Controllers\FormulaController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\Search2Controller;
@@ -10,6 +15,7 @@ use App\Http\Controllers\TambahFormulaController;
 use App\Http\Controllers\TambahKomponenController;
 use App\Http\Controllers\TambahMobilController;
 use App\Http\Controllers\TambahWarnaController;
+use App\Http\Controllers\WarnaController;
 use App\Models\Mobil;
 use App\Models\ModelMobil;
 use Illuminate\Http\Request;
@@ -67,10 +73,10 @@ Route::middleware(['auth'])->group(function () {
     
     // Formula Routes for SearchController
     // Formula Routes for SearchController
-Route::get('/formula', [SearchController::class, 'showSearchForm'])->name('formula.search');
-Route::get('/formula/search', [SearchController::class, 'search'])->name('formula.search.results');
-Route::get('/formula/{id}', [SearchController::class, 'handleFormula'])->name('formula.open');
-Route::get('/get-models', [SearchController::class, 'getModels'])->name('get.models');
+    Route::get('/formula', [SearchController::class, 'showSearchForm'])->name('formula.search');
+    Route::get('/formula/search', [SearchController::class, 'search'])->name('formula.search.results');
+    Route::get('/formula/{id}', [SearchController::class, 'handleFormula'])->name('formula.open');
+    Route::get('/get-models', [SearchController::class, 'getModels'])->name('get.models');
     
 
     // Route untuk menampilkan data berdasarkan ID formula
@@ -94,6 +100,27 @@ Route::get('/get-models', [SearchController::class, 'getModels'])->name('get.mod
 
     Route::get('/produk', [ProdukController::class, 'create'])->name('produk.create');
     Route::get('/produk/{param}', [ProdukController::class, 'createdetail'])->name('produk.detail');
+
+    Route::get('/datawarna', [DataWarnaController::class, 'index'])->name('warna.index');
+    Route::delete('/datawarna/{id}', [DataWarnaController::class, 'destroy'])->name('warna.destroy');
+
+    Route::get('/datamobil', [DataMobilController::class, 'index'])->name('mobil.index');
+    Route::delete('/datamobil/{id}', [DataMobilController::class, 'destroy'])->name('mobil.destroy');
+    Route::delete('/hapus-merek/{merek}', [DataMobilController::class, 'hapusMerek'])->name('merek.hapus');
+    Route::delete('/hapus-model/{model}', [DataMobilController::class, 'hapusModel'])->name('model.hapus');
+    
+
+
+    Route::get('/dataproduk', [DataProdukController::class, 'index'])->name('produks.index');
+    Route::delete('/dataproduk/{kode_produk}', [DataProdukController::class, 'destroy'])->name('produks.destroy');
+    Route::get('/tambahproduk', [DataProdukController::class, 'create'])->name('produks.create');
+    Route::post('/produks', [DataProdukController::class, 'store'])->name('produks.store');
+
+    Route::get('/dataakun', [DataAkunController::class, 'index'])->name('akun.index');
+    Route::delete('/dataakun/{id}', [DataakunController::class, 'destroy'])->name('akun.destroy');
+    Route::post('/akuns', [DataAkunController::class, 'store'])->name('akun.store');
+
+    Route::get('/dataformula', [DataFormulaController::class, 'index'])->name('dataformula.index');
 
 
     // Formula Routes for Search2Controller (use different routes to avoid conflicts)

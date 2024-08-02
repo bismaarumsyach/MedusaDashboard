@@ -1,6 +1,6 @@
 @extends('layouts.appSA')
 
-@section('title', 'Tambah Warna')
+@section('title')
 
 @section('content')
 <div class="containertable">

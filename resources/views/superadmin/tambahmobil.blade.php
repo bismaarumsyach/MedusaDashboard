@@ -1,6 +1,6 @@
 @extends('layouts.appSA')
 
-@section('title', 'Tambah Mobil')
+@section('title')
 
 @section('content')
 <div class="containertable">
@@ -19,7 +19,7 @@
             <label for="nama_model_baru">Model</label>
             <input type="text" id="nama_model_baru" name="nama_model_baru" class="form-control" placeholder="Masukkan nama model" required>
         </div>
-
+        <input type="hidden" name="redirect" value="{{ $redirectTo }}">
         <button type="submit" class="btn btn-primary">Submit</button>
     </form>
 </div>

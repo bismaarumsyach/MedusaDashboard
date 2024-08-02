@@ -1,6 +1,6 @@
 @extends('layouts.appSA')
 
-@section('title', 'Our Products')
+@section('title')
 
 @section('content')
 <main class="main">

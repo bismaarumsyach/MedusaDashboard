@@ -15,7 +15,7 @@ return new class extends Migration
         $table->id();
         $table->string('kode_warna');
         $table->string('nama_warna');
-        $table->string('kelompokwarna',20)->nullable();
+        $table->string('kelompokwarna',20);
         $table->foreign('kelompokwarna')->references('kelompokwarna')->on('kelompokwarna');
         $table->timestamps();
     });

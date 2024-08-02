@@ -1,6 +1,6 @@
 @extends('layouts.appSA')
 
-@section('title', 'Search Formulas - Mentor Bootstrap Template')
+@section('title')
 
 @section('content')
 <style>
@@ -63,7 +63,7 @@
             @if ($formulas->isEmpty())
                 <p>No formulas found.</p>
             @else
-                <div class="row gy-4 shift-right" id="search-results">
+                <div class="row gy-3 shift-right" id="search-results">
                     @foreach($formulas as $formula)
                         <a class="search-item" href="{{ route('formula.open', ['id' => $formula->id, 'query' => request()->input('query')]) }}">
                             <p>{{ $formula->warna->kode_warna }} / {{ $formula->warna->nama_warna }} / {{ $formula->varian }}</p>

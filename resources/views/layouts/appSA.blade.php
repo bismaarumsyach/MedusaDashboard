@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>@yield('title')</title>
+  <title>@yield('title', 'Colour Guidance')</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
 
@@ -48,7 +48,7 @@
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
       <a href="/superadmin" class="logo d-flex align-items-center me-auto">
-        <img src="{{ asset('import/assets/img/mds1nobg.png') }}" alt="" style="width: 130px; height: auto;">
+        <img src="{{ asset('import/assets/img/mds1nobg.png') }}" alt="" style="width: 100px; height: auto;">
       </a>
 
       <nav id="navmenu" class="navmenu">
@@ -58,14 +58,14 @@
           <li class="dropdown">
             <a><span>Data</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
-              <li><a href="/data">Data Formula</a></li>
-              <li><a href="#">Data Warna</a></li>
-              <li><a href="#">Data Mobil</a></li>
-              <li><a href="#">Database Produk</a></li>
-              <li><a href="#">Data Akun</a></li>
+              <li><a href="/dataformula">Data Formula</a></li>
+              <li><a href="/datawarna">Data Warna</a></li>
+              <li><a href="/datamobil">Data Mobil</a></li>
+              <li><a href="/dataproduk">Data Produk</a></li>
+              <li><a href="/dataakun">Data Akun</a></li>
             </ul>
           </li>
-          
+          <li><a href="#">Validation</a></li>
           <li><a href="/produk">Product</a></li>
           <li><a href="trainers.html">Anciliary Material</a></li>
           <li><a href="events.html">My Own Formula</a></li>

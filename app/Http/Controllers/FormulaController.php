@@ -17,7 +17,7 @@ class FormulaController extends Controller
     public function index()
     {
         // Ambil semua data dari tabel formula
-        $formulas = Formula::all();
+        $formulas = Formula::paginate(50);
         
         // Kirim data formula ke view
         return view('superadmin.dataformulaSA', compact('formulas'));

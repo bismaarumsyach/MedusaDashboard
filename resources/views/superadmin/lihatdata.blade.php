@@ -1,6 +1,6 @@
 @extends('layouts.appSA')
 
-@section('title', 'Data Detail Formula')
+@section('title')
 
 @section('content')
 <section id="about" class="about section">

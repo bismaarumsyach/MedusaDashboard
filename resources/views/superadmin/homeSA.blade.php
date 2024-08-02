@@ -1,6 +1,6 @@
 @extends('layouts.appSA')
 
-@section('title', 'Home - Mentor Bootstrap Template')
+@section('title')
 
 @section('content')
   <section id="hero" class="hero section">

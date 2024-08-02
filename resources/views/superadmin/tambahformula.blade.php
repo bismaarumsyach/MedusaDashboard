@@ -1,14 +1,14 @@
 @extends('layouts.appSA')
 
-@section('title', 'Tambah Formula')
+@section('title')
 
 @section('content')
 <div class="containertable">
     <h2>Tambah Formula</h2>
-    
+ 
     <form method="POST" action="{{ route('formula.store') }}">
         @csrf
-
+        
         <!-- Field untuk warna -->
         <div class="form-group">
             <label for="idwarna">Warna:</label>
@@ -38,12 +38,12 @@
         <h6>Warna atau mobil belum ada pada opsi pilihan?</h6>
     </div>
     <div style="margin-top: 10px;">
-        <a href="{{ route('warna.create') }}" class="btn btn-success mb-0 btn-small">
-            <i class="fas fa-plus"></i> Tambah Warna Baru
+        <a href="{{ route('warna.create', ['redirect' => 'tambahformula']) }}" class="btn btn-success mb-0 btn-small">
+            <i class="fas fa-plus"></i> Tambah Warna
         </a>
     </div>
     <div style="margin-top: 10px;">
-        <a href="{{ route('mobil.create') }}" class="btn btn-success mb-0 btn-small">
+        <a href="{{ route('mobil.create', ['redirect' => 'tambahformula']) }}" class="btn btn-success mb-0 btn-small">
             <i class="fas fa-plus"></i> Tambah Mobil
         </a>
     </div>
