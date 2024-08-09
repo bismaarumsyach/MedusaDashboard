@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Coat;
+use App\Models\DetailFormula;
+use App\Models\Formula;
+use App\Models\Produk;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class FormulaAController extends Controller
+{
+    public function index()
+    {
+        // Ambil semua data dari tabel formula
+        $formulas = Formula::paginate(50);
+        
+        // Kirim data formula ke view
+        return view('admin.dataformulaA', compact('formulas'));
+    }
+
+    public function lihatData($id)
+    {
+        // Temukan formula berdasarkan ID
+        $formula = Formula::findOrFail($id);
+
+        // Ambil semua produk dan coat
+        $produk = Produk::where('jenis_produk', 8)->get();
+        $coats = Coat::all();
+
+        // Ambil semua detail formula yang terkait dengan ID formula
+        // Kemudian kelompokkan berdasarkan idcoat
+        $detailFormula = DetailFormula::where('idformula', $id)
+            ->with('coat') // Pastikan relasi coat sudah didefinisikan dalam model DetailFormula
+            ->get()
+            ->groupBy('idcoat');
+
+        return view('admin.lihatdataA', [
+            'formula' => $formula,
+            'detailFormula' => $detailFormula,
+            'produk' => $produk,
+            'coats' => $coats,
+        ]);
+    }
+
+    public function hapusData($id)
+    {
+    // Hapus data formula berdasarkan ID
+    $formula = Formula::find($id);
+    
+    if ($formula) {
+        // Hapus data detail formula yang terkait
+        DetailFormula::where('idformula', $id)->delete();
+        $formula->delete();
+    }
+    
+    // Redirect ke halaman sebelumnya dengan pesan sukses
+    return redirect()->back()->with('success', 'Data berhasil dihapus.');
+    }
+
+    public function hapusDetailFormula(Request $request)
+    {
+    $idformula = $request->input('idformula');
+    $kode_produk = $request->input('kode_produk');
+    $idcoat = $request->input('idcoat');
+
+    // Hapus data dari tabel detailformula berdasarkan idformula dan kode_produk
+    $query = DB::table('detailformula')
+        ->where('idformula', $idformula)
+        ->where('kode_produk', $kode_produk);
+
+    if ($idcoat !== null) {
+        $query->where('idcoat', $idcoat);
+    } else {
+        $query->whereNull('idcoat');
+    }
+
+    $query->delete();
+
+    return redirect()->back()->with('success', 'Data berhasil dihapus.');
+    }
+}

@@ -31,6 +31,12 @@
             </select>
         </div>
 
+        <div class="form-group">
+            <label for="tahunformula">Tahun Formula:</label>
+            <input type="text" name="tahunformula" id="tahunformula" class="form-control" placeholder="Masukkan tahun formula dibuat" required>
+            <small id="tahunError" class="text-danger" style="display: none;">Tolong masukkan tahun pembuatan formula dengan benar.</small>
+        </div>
+
         <button type="submit" class="btn btn-primary">Submit</button>
     </form>
 
@@ -64,6 +70,19 @@
             allowClear: true,
             dropdownAutoWidth: true,
             width: '100%'
+        });
+
+        // Validasi tahun formula
+        $('form').on('submit', function(event) {
+            var tahunformula = $('#tahunformula').val();
+            var tahunError = $('#tahunError');
+
+            if (tahunformula && (tahunformula < 1901 || tahunformula > 2155)) {
+                event.preventDefault();
+                tahunError.show();
+            } else {
+                tahunError.hide();
+            }
         });
     });
 </script>

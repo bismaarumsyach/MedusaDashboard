@@ -23,14 +23,25 @@ class TambahFormulaController extends Controller
     $request->validate([
         'idwarna' => 'required|exists:warna,id',
         'idmobil' => 'required|exists:mobil,id',
+        'tahunformula' => 'nullable|digits:4|integer|between:1901,2155',
     ]);
 
     $idusers = Auth::id();
+    $userRole = Auth::user()->role;
 
     $formula = new Formula();
     $formula->idusers = $idusers;
     $formula->idwarna = $request->idwarna;
     $formula->idmobil = $request->idmobil;
+    $formula->tahunformula = $request->tahunformula;
+
+    // Jika user adalah super_admin, status otomatis Disetujui
+    if ($userRole === 'super_admin') {
+        $formula->status = 'Disetujui';
+    } else {
+        $formula->status = 'Menunggu validasi';
+    }
+
     $formula->save();
 
     // Arahkan pengguna ke halaman detail formula berdasarkan id

@@ -1,7 +1,14 @@
+
 @extends('layouts.appSA')
 
 @section('title')
+<style>
+  .shift-right {
+  position: relative; /* Atau bisa menggunakan position: absolute; tergantung kebutuhan */
+  left: 10px; /* Menggeser elemen ke kanan sebanyak 20px */
+}
 
+</style>
 @section('content')
   <section id="hero" class="hero section">
     <picture>
@@ -17,4 +24,36 @@
       </div>
     </div>
   </section>
+
+  @php
+    $recentFormulas = \App\Models\RecentFormula::where('user_id', auth()->id())
+                        ->with('formula.warna', 'formula.mobil')
+                        ->orderBy('created_at', 'desc')
+                        ->take(3)
+                        ->get();
+  @endphp
+
+  <main class="main">
+    <section id="about" class="about section">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-12">
+            <div class="row gy-3 shift-right" id="search-results">
+              @if($recentFormulas->isNotEmpty())
+              <h4>Recent Formulas</h4>
+              @foreach($recentFormulas as $recent)
+                  <a class="search-item" href="{{ route('formula.open', ['id' => $recent->formula->id]) }}">
+                      <p>{{ $recent->formula->warna->kode_warna }} / {{ $recent->formula->warna->nama_warna }} / {{ $recent->formula->varian }}</p>
+                      <p>{{ $recent->formula->mobil->merek }} {{ $recent->formula->mobil->model }}</p>
+                  </a>
+              @endforeach
+              @endif
+
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
 @endsection

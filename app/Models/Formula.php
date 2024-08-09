@@ -16,24 +16,41 @@ class Formula extends Model
 
     // Event untuk mengatur nilai varian
     protected static function boot()
-{
-    parent::boot();
+    {
+        parent::boot();
 
-    static::creating(function ($formula) {
-        // Asumsikan tabel 'formula' memiliki foreign key 'warna_id' yang mereferensi ke 'warna.id'
-        if (isset($formula->kode_warna) && !empty($formula->kode_warna)) {
-            $warna = Warna::where('kode_warna', $formula->kode_warna)->first();
-            if ($warna) {
-                $formula->idwarna = $warna->id;
-            } 
-        } 
+        static::creating(function ($formula) {
+            // Mengisi 'idwarna' berdasarkan 'kode_warna' jika tersedia
+            if (isset($formula->kode_warna) && !empty($formula->kode_warna)) {
+                $warna = Warna::where('kode_warna', $formula->kode_warna)->first();
+                if ($warna) {
+                    $formula->idwarna = $warna->id;
+                }
+            }
 
-        $latestVarian = Formula::whereHas('warna', function ($query) use ($formula) {
-            $query->where('kode_warna', $formula->warna->kode_warna);
-        })->max('varian');
-        $formula->varian = $latestVarian ? $latestVarian + 1 : 1;
-    });
-}
+            // Mengisi 'varian' hanya jika status "Disetujui"
+            if ($formula->status === 'Disetujui') {
+                $latestVarian = Formula::whereHas('warna', function ($query) use ($formula) {
+                    $query->where('kode_warna', $formula->warna->kode_warna);
+                })->where('status', 'Disetujui')
+                  ->max('varian');
+
+                $formula->varian = $latestVarian !== null ? $latestVarian + 1 : 0;
+            }
+        });
+
+        static::updating(function ($formula) {
+            // Mengisi 'varian' hanya jika status berubah menjadi "Disetujui"
+            if ($formula->isDirty('status') && $formula->status === 'Disetujui') {
+                $latestVarian = Formula::whereHas('warna', function ($query) use ($formula) {
+                    $query->where('kode_warna', $formula->warna->kode_warna);
+                })->where('status', 'Disetujui')
+                  ->max('varian');
+
+                $formula->varian = $latestVarian !== null ? $latestVarian + 1 : 0;
+            }
+        });
+    }
 
     public function user()
     {

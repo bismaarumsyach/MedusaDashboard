@@ -42,6 +42,9 @@ class JenisProdukSeeder extends Seeder
             [
                 'jenis_produk' => 'Clearcoat'
             ],
+            [
+                'jenis_produk' => 'Hardener'
+            ],
         ];
 
         foreach ($jenisproduk as $jp) {

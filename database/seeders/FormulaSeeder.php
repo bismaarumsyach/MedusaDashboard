@@ -20,6 +20,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '1',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -27,6 +28,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '2',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -34,6 +36,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '3',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -41,6 +44,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -48,6 +52,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -55,6 +60,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -62,6 +68,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -69,6 +76,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -76,6 +84,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '5',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -83,6 +92,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
         /**
@@ -94,6 +104,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -101,6 +112,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '5',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -108,6 +120,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -115,6 +128,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '2',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -122,6 +136,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -129,6 +144,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '6',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -136,6 +152,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -143,6 +160,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -150,6 +168,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -157,6 +176,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
         /**
@@ -168,6 +188,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '2',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -175,6 +196,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '5',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -182,6 +204,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '5',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -189,6 +212,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '5',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -196,6 +220,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '5',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -203,6 +228,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '5',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -210,6 +236,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '5',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -217,6 +244,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '5',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -224,6 +252,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -231,6 +260,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
         /**
@@ -242,6 +272,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -249,6 +280,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '7',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -256,6 +288,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '3',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -263,6 +296,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -270,6 +304,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '3',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -277,6 +312,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -284,6 +320,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '3',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -291,6 +328,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -298,6 +336,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '8',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -305,6 +344,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '6',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
         /**
@@ -316,6 +356,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '3',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -323,6 +364,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -330,6 +372,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '3',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -337,6 +380,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -344,6 +388,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -351,6 +396,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -358,6 +404,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '6',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -365,6 +412,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '3',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -372,6 +420,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '7',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -379,6 +428,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '2',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
         /**
@@ -390,6 +440,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -397,6 +448,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -404,6 +456,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -411,6 +464,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -418,6 +472,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -425,6 +480,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '9',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -432,6 +488,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -439,6 +496,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -446,6 +504,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -453,6 +512,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
 
@@ -465,6 +525,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '4',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -472,6 +533,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '10',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -479,6 +541,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '11',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -486,6 +549,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '12',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -493,6 +557,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '13',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -500,6 +565,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '15',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -507,6 +573,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '15',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -514,6 +581,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '16',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -521,6 +589,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '13',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -528,6 +597,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '15',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
         /**
@@ -539,6 +609,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '17',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -546,6 +617,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '12',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -553,6 +625,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '13',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -560,6 +633,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '14',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -567,6 +641,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '13',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -574,6 +649,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '18',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -581,6 +657,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '19',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -588,6 +665,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '20',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -595,6 +673,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '21',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -602,6 +681,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '22',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
 
@@ -614,6 +694,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '22',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -621,6 +702,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '20',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -628,6 +710,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '20',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -635,6 +718,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '23',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -642,6 +726,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '24',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -649,6 +734,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '22',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -656,6 +742,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '25',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -663,6 +750,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '26',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -670,6 +758,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '27',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -677,6 +766,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '28',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
 
@@ -689,6 +779,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '29',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -696,6 +787,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '28',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -703,6 +795,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '30',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -710,6 +803,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '31',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -717,6 +811,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '32',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -724,6 +819,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '33',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -731,6 +827,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '32',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -738,6 +835,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '34',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -745,6 +843,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '35',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -752,6 +851,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '35',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
         /**
@@ -763,6 +863,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '36',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -770,6 +871,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '35',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -777,6 +879,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '35',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -784,6 +887,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '37',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -791,6 +895,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '37',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -798,6 +903,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '37',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -805,6 +911,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '38',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -812,6 +919,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '39',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -819,6 +927,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '37',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -826,6 +935,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '37',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
 
@@ -838,6 +948,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '37',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -845,6 +956,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '37',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -852,6 +964,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '37',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -859,6 +972,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -866,6 +980,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -873,6 +988,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -880,6 +996,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -887,6 +1004,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -894,6 +1012,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -901,6 +1020,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '41',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
             /**
@@ -912,6 +1032,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -919,6 +1040,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -926,6 +1048,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '42',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -933,6 +1056,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -940,6 +1064,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '42',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -947,6 +1072,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '43',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -954,6 +1080,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '42',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -961,6 +1088,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '41',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -968,6 +1096,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -975,6 +1104,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
         /**
@@ -986,6 +1116,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -993,6 +1124,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '44',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1000,6 +1132,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1007,6 +1140,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1014,6 +1148,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1021,6 +1156,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1028,6 +1164,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '44',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1035,6 +1172,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1042,6 +1180,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1049,6 +1188,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '45',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
 
@@ -1061,6 +1201,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1068,6 +1209,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '46',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1075,6 +1217,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1082,6 +1225,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '47',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1089,6 +1233,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '48',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1096,6 +1241,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1103,6 +1249,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '46',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1110,6 +1257,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '46',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1117,6 +1265,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '46',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1124,6 +1273,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
 
 
@@ -1136,6 +1286,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1143,6 +1294,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '37',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1150,6 +1302,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '37',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1157,6 +1310,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1164,6 +1318,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1171,6 +1326,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '49',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1178,6 +1334,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '44',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1185,6 +1342,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '40',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',
@@ -1192,6 +1350,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '50',
                 'tahunformula' => 2020,
                 'hex' => null,
+                'status' => 'Disetujui'
             ],
         ];
 

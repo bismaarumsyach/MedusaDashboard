@@ -388,6 +388,106 @@ class ProdukSeeder extends Seeder
                 'jenis_produk' => 8,
             ],
 
+             /**produk auxiliary*/
+             /**epoxy primer E58*/
+            [
+                'kode_produk' => 'E58',
+                'massa_jenis' => 1.652,
+                'jenis_produk' => 3,
+            ],
+            [
+                'kode_produk' => 'Hardener E58',
+                'massa_jenis' => 0.880,
+                'jenis_produk' => 10,
+            ],
+            [
+                'kode_produk' => 'Thinner E58',
+                'massa_jenis' => 0.866,
+                'jenis_produk' => 7,
+            ],
+
+            /**Surfacer6116 dll*/
+            [
+                'kode_produk' => 'Surfacer6116 Cs1',
+                'massa_jenis' => 1.620,
+                'jenis_produk' => 5,
+            ],
+            [
+                'kode_produk' => 'Surfacer6116 Cs2',
+                'massa_jenis' => 1.562,
+                'jenis_produk' => 5,
+            ],
+            [
+                'kode_produk' => 'Surfacer6116 Cs3',
+                'massa_jenis' => 1.482,
+                'jenis_produk' => 5,
+            ],
+            [
+                'kode_produk' => 'Hardener 6116',
+                'massa_jenis' => 0.830,
+                'jenis_produk' => 10,
+            ],
+            [
+                'kode_produk' => 'Thinner 6116',
+                'massa_jenis' => 0.815,
+                'jenis_produk' => 7,
+            ],
+            [
+                'kode_produk' => 'NS Reducer',
+                'massa_jenis' => 0.815,
+                'jenis_produk' => 7,
+            ],
+
+            /**clearcoat 1200*/
+            [
+                'kode_produk' => 'Clear 1200',
+                'massa_jenis' => 0.870,
+                'jenis_produk' => 9,
+            ],
+            [
+                'kode_produk' => 'Hardener 1200',
+                'massa_jenis' => 0.846,
+                'jenis_produk' => 10,
+            ],
+            [
+                'kode_produk' => 'Thinner 1200',
+                'massa_jenis' => 0.866,
+                'jenis_produk' => 7,
+            ],
+
+            /**clearcoat 2850*/
+            [
+                'kode_produk' => 'Clear 2850',
+                'massa_jenis' => 0.980,
+                'jenis_produk' => 9,
+            ],
+            [
+                'kode_produk' => 'Hardener 2850',
+                'massa_jenis' => 1,
+                'jenis_produk' => 10,
+            ],
+            [
+                'kode_produk' => 'Thinner 2850',
+                'massa_jenis' => 0.867,
+                'jenis_produk' => 7,
+            ],
+
+            /**clearcoat 3888*/
+            [
+                'kode_produk' => 'Clear 3888',
+                'massa_jenis' => 0.978,
+                'jenis_produk' => 9,
+            ],
+            [
+                'kode_produk' => 'Hardener 3888',
+                'massa_jenis' => 1.058,
+                'jenis_produk' => 10,
+            ],
+            [
+                'kode_produk' => 'Thinner 3888',
+                'massa_jenis' => 0.816,
+                'jenis_produk' => 7,
+            ],
         ];
 
         foreach ($produk as $p) {

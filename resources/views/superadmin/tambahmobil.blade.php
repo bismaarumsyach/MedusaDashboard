@@ -17,7 +17,8 @@
 
         <div class="form-group">
             <label for="nama_model_baru">Model</label>
-            <input type="text" id="nama_model_baru" name="nama_model_baru" class="form-control" placeholder="Masukkan nama model" required>
+            <input type="text" id="nama_model_baru" name="nama_model_baru" class="form-control" placeholder="Masukkan nama model" required
+            pattern="[A-Z][a-zA-Z0-9\s.,-_]*" title="Huruf pertama harus kapital">
         </div>
         <input type="hidden" name="redirect" value="{{ $redirectTo }}">
         <button type="submit" class="btn btn-primary">Submit</button>

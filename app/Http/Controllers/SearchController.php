@@ -8,13 +8,14 @@ use App\Models\Merek;
 use App\Models\Mobil;
 use App\Models\ModelMobil;
 use App\Models\Produk;
+use App\Models\RecentFormula;
 use App\Models\Warna;
 use Illuminate\Http\Request;
 
 class SearchController extends Controller
 {
     public function showSearchForm(Request $request)
-{
+    {
     $query = $request->session()->get('search_query', '');
 
     $mereks = Merek::all();
@@ -22,10 +23,10 @@ class SearchController extends Controller
     $tahunformulas = Formula::select('tahunformula')->whereNotNull('tahunformula')->distinct()->get();
 
     return view('superadmin.search', compact('query', 'mereks', 'kelompokwarnas', 'tahunformulas'));
-}
+    }
 
-public function search(Request $request)
-{
+    public function search(Request $request)
+    {
     $query = $request->input('query');
     $merek = $request->input('merek');
     $model = $request->input('model');
@@ -35,6 +36,7 @@ public function search(Request $request)
     $request->session()->put('search_query', $query);
 
     $formulas = Formula::with(['warna', 'mobil'])
+                    ->where('status', 'Disetujui')
                     ->when($query, function($queryBuilder) use ($query) {
                         $keywords = explode(' ', $query);
                         $queryBuilder->where(function($query) use ($keywords) {
@@ -82,7 +84,7 @@ public function search(Request $request)
     $tahunformulas = Formula::select('tahunformula')->whereNotNull('tahunformula')->distinct()->get();
 
     return view('superadmin.search', compact('formulas', 'query', 'mereks', 'kelompokwarnas', 'tahunformulas', 'merek', 'model', 'kelompokwarna', 'tahun'));
-}
+    }
 
 public function getModels(Request $request)
 {
@@ -144,9 +146,38 @@ public function getModels(Request $request)
 
     // Ambil query pencarian dari session
     $query = session('search_query');
-    
+
     // Ambil data formula berdasarkan idFormula
     $formula = Formula::where('id', $id)->first();
+
+    // Simpan ID formula ke tabel recent_formulas
+    $userId = auth()->id();
+
+    // Hapus record lama jika ada lebih dari 3
+    $recentFormulas = RecentFormula::where('user_id', $userId)
+                                   ->orderBy('created_at', 'desc')
+                                   ->take(3)
+                                   ->pluck('formula_id')->toArray();
+
+    // Cek apakah ID sudah ada di array, jika ya hapus dulu
+    if (in_array($id, $recentFormulas)) {
+        RecentFormula::where('user_id', $userId)
+                     ->where('formula_id', $id)
+                     ->delete();
+    }
+
+    // Tambahkan ID terbaru
+    RecentFormula::create([
+        'user_id' => $userId,
+        'formula_id' => $id,
+    ]);
+
+    // Hapus formula lama jika lebih dari 3
+    if (count($recentFormulas) >= 3) {
+        RecentFormula::where('user_id', $userId)
+                     ->where('formula_id', $recentFormulas[2])
+                     ->delete();
+    }
 
     return view('superadmin.formulaSA', compact('groupedDetails', 'id', 'formula'));
     }

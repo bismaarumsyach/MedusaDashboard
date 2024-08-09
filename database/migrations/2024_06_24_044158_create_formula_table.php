@@ -13,17 +13,20 @@ return new class extends Migration
     {
         Schema::create('formula', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('idusers'); // Definisikan kolom terlebih dahulu
+            $table->unsignedBigInteger('idusers');
             $table->foreign('idusers')->references('id')->on('users');
-            $table->unsignedBigInteger('idwarna'); // Definisikan kolom terlebih dahulu
+            $table->unsignedBigInteger('idwarna');
             $table->foreign('idwarna')->references('id')->on('warna');
-            $table->unsignedBigInteger('idmobil')->nullable(); // Definisikan kolom terlebih dahulu
+            $table->unsignedBigInteger('idmobil')->nullable();
             $table->foreign('idmobil')->references('id')->on('mobil');
-            $table->integer('varian');
+            $table->integer('varian')->nullable();
             $table->year('tahunformula')->nullable();
             $table->string('hex')->nullable();
+            $table->enum('status', ['Menunggu validasi', 'Disetujui', 'Ditolak'])->default('Menunggu validasi');
+            $table->string('keterangan')->nullable(); // Hapus 'after'
             $table->timestamps();
         });
+        
     }
 
     /**

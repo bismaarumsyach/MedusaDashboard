@@ -65,10 +65,10 @@
               <li><a href="/dataakun">Data Akun</a></li>
             </ul>
           </li>
-          <li><a href="#">Validation</a></li>
+          <li><a href="/validasi">Validation</a></li>
           <li><a href="/produk">Product</a></li>
-          <li><a href="trainers.html">Anciliary Material</a></li>
-          <li><a href="events.html">My Own Formula</a></li>
+          <li><a href="/auxiliary">Auxiliary Material</a></li>
+          <li><a href="/myownformula">My Own Formula</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>

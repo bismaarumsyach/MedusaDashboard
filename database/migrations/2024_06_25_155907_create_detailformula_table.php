@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('detailformula', function (Blueprint $table) {
             $table->unsignedBigInteger('idformula'); // Definisikan kolom terlebih dahulu
             $table->foreign('idformula')->references('id')->on('formula');
-            $table->string('kode_produk',10); // Definisikan kolom jenis_produk terlebih dahulu
+            $table->string('kode_produk',20); // Definisikan kolom jenis_produk terlebih dahulu
             $table->foreign('kode_produk')->references('kode_produk')->on('produk');
             $table->unsignedBigInteger('idcoat')->nullable(); // Definisikan kolom terlebih dahulu
             $table->foreign('idcoat')->references('id')->on('coat');

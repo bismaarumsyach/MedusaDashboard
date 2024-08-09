@@ -1,9 +1,16 @@
 @extends('layouts.appSA')
 
 @section('title')
+<style>
+    h3 {
+    color: var(--heading-color);
+    font-family: var(--heading-font);
+    font-size: 18px;
+    font-weight: 700;
+    }
+</style>
 
 @section('content')
-<section id="about" class="about section">
     <div class="containertable">
         <h1>Data Detail Formula</h1>
         <table>
@@ -40,7 +47,7 @@
 
         <!-- Tampilkan tabel berdasarkan idcoat -->
         @foreach($detailFormula as $idcoat => $details)
-            <h2>{{ optional($details->first()->coat)->jeniscoat }}</h2>
+            <h3>{{ optional($details->first()->coat)->jeniscoat }}</h3>
             <table class="styled-table">
                 <thead>
                     <tr>
@@ -88,7 +95,7 @@
                         <div class="mb-3">
                             <label for="idcoat" class="form-label">ID Coat</label>
                             <select class="form-select" id="idcoat" name="idcoat">
-                                <option selected disabled>Pilih ID Coat (Opsional)</option>
+                                <option value="" >Pilih ID Coat (Opsional)</option>
                                 @foreach ($coats as $coat)
                                     <option value="{{ $coat->id }}">{{ $coat->jeniscoat }}</option>
                                 @endforeach
@@ -153,5 +160,4 @@
             }
         }
     </script>
-</section>
 @endsection

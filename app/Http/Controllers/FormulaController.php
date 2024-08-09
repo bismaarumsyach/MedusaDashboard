@@ -29,7 +29,7 @@ class FormulaController extends Controller
         $formula = Formula::findOrFail($id);
 
         // Ambil semua produk dan coat
-        $produk = Produk::all();
+        $produk = Produk::where('jenis_produk', 8)->get();
         $coats = Coat::all();
 
         // Ambil semua detail formula yang terkait dengan ID formula

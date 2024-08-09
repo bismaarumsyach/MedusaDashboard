@@ -96,7 +96,7 @@
                     <th>No</th>
                     <th>Kode Produk</th>
                     <th>Jenis Produk</th>
-                    <th>Massa Jenis</th>
+                    <th>Density</th>
                     <th>Aksi</th>
                 </tr>
             </thead>

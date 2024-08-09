@@ -26,8 +26,8 @@
 	<div class="limiter">
 		<div class="container-login100">
 			<div class="wrap-login100">
-				<div class="login100-pic js-tilt" data-tilt>
-					<img src="{{ asset('import/assets/img/mdsnobg.png') }}" alt="IMG">
+				<div class="login100-pic js-tilt mt-3" data-tilt>
+					<img src="{{ asset('import/assets/img/mds1nobg.png') }}" alt="IMG">
 				</div>
 
 				<form class="login100-form validate-form" action="/" method="POST">

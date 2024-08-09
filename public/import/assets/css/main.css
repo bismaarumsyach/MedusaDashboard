@@ -1683,7 +1683,8 @@ section,
 
 .search-item:hover {
   background-color: #add8e6; /* Warna latar hover */
-  border-color: #87ceeb; /* Warna outline hover */
+  border-color: #1fc0ff; /* Warna outline hover */
+  color: #00008b; /* Warna teks hover */
 }
 
 /* Media Queries for Responsive Design */
@@ -1744,10 +1745,6 @@ h1table {
   border: 1px solid #dddddd;
 }
 
-.styled-table tbody td:nth-child(2) {
-  text-align: center;
-  padding-right: 20px;
-}
 
 .styled-table tbody tr {
   border-bottom: 1px solid #dddddd;

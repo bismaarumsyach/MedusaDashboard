@@ -26,6 +26,7 @@ class DatabaseSeeder extends Seeder
             CoatSeeder::class,
             FormulaSeeder::class,
             DetailFormulaSeeder::class,
+            RasioSeeder::class,
             
             // Tambahkan seeder lainnya di sini
         ]);
