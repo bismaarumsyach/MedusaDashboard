@@ -110,8 +110,10 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/validasi/{id}', [ValidationController::class, 'validateFormula'])->name('formula.validate');
 
         Route::get('/auxiliary', [AuxiliaryController::class, 'index'])->name('auxiliary.index');
-        Route::get('/get-keterangan/{kode_produk_utama}', [AuxiliaryController::class, 'getKeterangan']);
+        
         Route::post('/auxiliary/calculate', [AuxiliaryController::class, 'calculate'])->name('auxiliary.calculate');
+
+       
         
     });
     
@@ -144,13 +146,16 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('/myownformulaA', [MyOwnFormulaAController::class, 'index'])->name('myownformulaA.index');
 
+        Route::get('/auxiliaryA', [AuxiliaryController::class, 'indexa'])->name('auxiliary.indexa');
+        Route::post('/auxiliaryA/calculate', [AuxiliaryController::class, 'calculatea'])->name('auxiliary.calculatea');
+
     });
     
     // Logout Route
     Route::get('logout', [SesiController::class, 'logout']);
     
-
-    
+    //auxiliary keterangan
+    Route::get('/get-keterangan/{kode_produk_utama}', [AuxiliaryController::class, 'getKeterangan']);
     
 
     

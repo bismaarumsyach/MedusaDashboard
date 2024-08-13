@@ -56,7 +56,7 @@
           <li><a href="/admin" class="active">Home<br></a></li>
           <li><a href="/formulaA">Search</a></li>
           <li><a href="/produkA">Product</a></li>
-          <li><a href="trainers.html">Auxiliary Material</a></li>
+          <li><a href="/auxiliaryA">Auxiliary Material</a></li>
           <li><a href="/myownformulaA">My Own Formula</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>

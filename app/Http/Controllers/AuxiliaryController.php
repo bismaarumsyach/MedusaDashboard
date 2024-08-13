@@ -9,26 +9,33 @@ use Illuminate\Http\Request;
 class AuxiliaryController extends Controller
 {
     public function index()
-    {
-        // Ambil produk yang hanya ada di kode_produk_utama dan jenis_produk-nya bukan 8
-        $produkUtama = RasioAux::distinct()->pluck('kode_produk_utama');
-        $produks = Produk::whereIn('kode_produk', $produkUtama)->where('jenis_produk', '!=', 8)->get();
+{
+    // Ambil produk utama yang unik dari tabel RasioAux
+    $produkUtama = RasioAux::distinct()->pluck('kode_produk_utama');
+    
+    // Ambil keterangan1 yang unik untuk setiap kode_produk_utama
+    $uniqueProduk = Produk::whereIn('kode_produk', $produkUtama)
+                           ->get()
+                           ->mapWithKeys(function ($produk) {
+                               // Ambil keterangan1 dari rasio yang pertama ditemukan untuk kode_produk_utama
+                               $keterangan1 = $produk->rasios->first()->keterangan1 ?? $produk->kode_produk;
+                               return [$produk->kode_produk => $keterangan1];
+                           });
 
-        return view('superadmin.auxiliary', compact('produks'));
-    }
+    return view('superadmin.auxiliary', [
+        'uniqueProduk' => $uniqueProduk
+    ]);
+}
 
-    // AuxiliaryController.php
     public function calculate(Request $request)
     {
     $kodeProdukUtama = $request->input('kode_produk');
     $volume = $request->input('volume');
     $keterangan = $request->input('keterangan'); // Optional
 
-    // Ambil produk yang hanya ada di kode_produk_utama dan jenis_produk-nya bukan 8
     $produkUtama = RasioAux::distinct()->pluck('kode_produk_utama');
     $produks = Produk::whereIn('kode_produk', $produkUtama)->where('jenis_produk', '!=', 8)->get();
 
-    // Ambil data rasio dari database berdasarkan produk utama
     $rasioProduk = RasioAux::where('kode_produk_utama', $kodeProdukUtama)
                 ->when($keterangan, function ($query, $keterangan) {
                     return $query->where('keterangan', $keterangan);
@@ -39,36 +46,35 @@ class AuxiliaryController extends Controller
     $totalCc = 0;
     $totalGram = 0;
 
-    // Kalkulasi cc dan gram untuk setiap produk pendukung
     foreach ($rasioProduk as $rasio) {
         $produk = Produk::where('kode_produk', $rasio->kode_produk_pendukung)->first();
         $cc = $volume * ($rasio->rasio / array_sum($rasioProduk->pluck('rasio')->toArray()));
         $gram = $cc * $produk->massa_jenis;
 
-        // Batasi cc dan gram menjadi 2 angka di belakang koma
-        $cc = number_format($cc, 2);
-        $gram = number_format($gram, 2);
+        $totalCc += $cc;
+        $totalGram += $gram;
 
         $hasil[] = [
             'produk' => $rasio->kode_produk_pendukung,
             'keterangan1' => $rasio->keterangan1,
-            'cc' => $cc,
-            'gram' => $gram,
+            'cc' => $cc, // Biarkan tetap float
+            'gram' => $gram, // Biarkan tetap float
         ];
-
-        $totalCc += $cc;
-        $totalGram += $gram;
     }
 
-    // Ambil semua keterangan yang tersedia untuk produk utama yang dipilih
+    // Format totalCc dan totalGram di controller sebelum dikirim ke Blade
+    $totalCcFormatted = number_format($totalCc, 2, ',', '.');
+    $totalGramFormatted = number_format($totalGram, 2, ',', '.');
+
     $availableKeterangan = RasioAux::where('kode_produk_utama', $kodeProdukUtama)
                             ->whereNotNull('keterangan')
                             ->distinct()
                             ->pluck('keterangan');
 
-    // Kirim total ke view
-    return view('superadmin.auxiliary', compact('hasil', 'kodeProdukUtama', 'volume', 'keterangan', 'produks', 'availableKeterangan', 'totalCc', 'totalGram'));
+    return view('superadmin.auxiliary', compact('hasil', 'kodeProdukUtama', 'volume', 'keterangan', 'produks', 'availableKeterangan', 'totalCcFormatted', 'totalGramFormatted'));
     }
+
+
 
 
     // AuxiliaryController.php
@@ -82,7 +88,83 @@ class AuxiliaryController extends Controller
                            ->toArray();
 
     return response()->json(['keterangan' => $keterangan]);
+    }
+
+    public function indexa()
+{
+    // Ambil produk utama yang unik dari tabel RasioAux
+    $produkUtama = RasioAux::distinct()->pluck('kode_produk_utama');
+    
+    // Ambil keterangan1 yang unik untuk setiap kode_produk_utama
+    $uniqueProduk = Produk::whereIn('kode_produk', $produkUtama)
+                           ->get()
+                           ->mapWithKeys(function ($produk) {
+                               // Ambil keterangan1 dari rasio yang pertama ditemukan untuk kode_produk_utama
+                               $keterangan1 = $produk->rasios->first()->keterangan1 ?? $produk->kode_produk;
+                               return [$produk->kode_produk => $keterangan1];
+                           });
+
+    return view('admin.auxiliaryA', [
+        'uniqueProduk' => $uniqueProduk
+    ]);
 }
 
+
+
+
+
+    public function calculatea(Request $request)
+    {
+    $kodeProdukUtama = $request->input('kode_produk');
+    $volume = $request->input('volume');
+    $keterangan = $request->input('keterangan'); // Optional
+
+    $produkUtama = RasioAux::distinct()->pluck('kode_produk_utama');
+     // Ambil keterangan1 yang unik untuk setiap kode_produk_utama
+    $uniqueProduk = Produk::whereIn('kode_produk', $produkUtama)
+     ->get()
+     ->mapWithKeys(function ($produk) {
+         // Ambil keterangan1 dari rasio yang pertama ditemukan untuk kode_produk_utama
+         $keterangan1 = $produk->rasios->first()->keterangan1 ?? $produk->kode_produk;
+         return [$produk->kode_produk => $keterangan1];
+     });
+
+    $rasioProduk = RasioAux::where('kode_produk_utama', $kodeProdukUtama)
+                ->when($keterangan, function ($query, $keterangan) {
+                    return $query->where('keterangan', $keterangan);
+                })
+                ->get();
+
+    $hasil = [];
+    $totalCc = 0;
+    $totalGram = 0;
+
+    foreach ($rasioProduk as $rasio) {
+        $produk = Produk::where('kode_produk', $rasio->kode_produk_pendukung)->first();
+        $cc = $volume * ($rasio->rasio / array_sum($rasioProduk->pluck('rasio')->toArray()));
+        $gram = $cc * $produk->massa_jenis;
+
+        $totalCc += $cc;
+        $totalGram += $gram;
+
+        $hasil[] = [
+            'produk' => $rasio->kode_produk_pendukung,
+            'keterangan1' => $rasio->keterangan1,
+            'cc' => $cc, // Biarkan tetap float
+            'gram' => $gram, // Biarkan tetap float
+        ];
+    }
+
+    // Format totalCc dan totalGram di controller sebelum dikirim ke Blade
+    $totalCcFormatted = number_format($totalCc, 2, ',', '.');
+    $totalGramFormatted = number_format($totalGram, 2, ',', '.');
+
+    $availableKeterangan = RasioAux::where('kode_produk_utama', $kodeProdukUtama)
+                            ->whereNotNull('keterangan')
+                            ->distinct()
+                            ->pluck('keterangan');
+
+    return view('admin.auxiliaryA', compact('hasil', 'kodeProdukUtama', 'volume', 'keterangan', 'uniqueProduk', 'availableKeterangan', 'totalCcFormatted', 'totalGramFormatted'));
+    }
 
 }

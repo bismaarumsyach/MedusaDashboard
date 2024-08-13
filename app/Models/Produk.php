@@ -25,4 +25,11 @@ class Produk extends Model
     {
         return $this->belongsTo(JProduk::class, 'jenis_produk', 'id');
     }
+
+    // Di model Produk
+    public function rasios()
+    {
+    return $this->hasMany(RasioAux::class, 'kode_produk_pendukung', 'kode_produk');
+    }
+
 }

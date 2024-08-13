@@ -53,7 +53,7 @@
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="/superadmin" class="active">Home<br></a></li>
+          <li><a href="/superadmin">Home<br></a></li>
           <li><a href="/formula">Search</a></li>
           <li class="dropdown">
             <a><span>Data</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
