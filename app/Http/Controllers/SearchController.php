@@ -95,13 +95,12 @@ public function getModels(Request $request)
 }
 
 
-    public function handleFormula(Request $request, $id = null)
-    {
+public function handleFormula(Request $request, $id = null)
+{
     if (!$id) {
         return redirect()->route('formula.open')->with('error', 'ID formula tidak valid');
     }
 
-    // Ambil data detail formula berdasarkan idFormula
     $detailFormula = DetailFormula::where('idformula', $id)->get();
 
     if ($detailFormula->isEmpty()) {
@@ -113,7 +112,11 @@ public function getModels(Request $request)
 
     $groupedDetails = $detailFormula->groupBy('idcoat');
 
+    $totals = []; // Array untuk menyimpan total per idcoat
+
     foreach ($groupedDetails as $idcoat => $details) {
+        $totalJumlah = 0; // Inisialisasi total untuk idcoat saat ini
+        
         if ($amount && $unit) {
             if ($unit == 'gram') {
                 $totalJumlah = $details->sum('jumlahdlmgr');
@@ -142,10 +145,10 @@ public function getModels(Request $request)
                 }
             }
         }
-    }
 
-    // Ambil query pencarian dari session
-    $query = session('search_query');
+        // Hitung total setelah modifikasi (jika ada)
+        $totals[$idcoat] = $details->sum('jumlahdlmgr');
+    }
 
     // Ambil data formula berdasarkan idFormula
     $formula = Formula::where('id', $id)->first();
@@ -153,34 +156,31 @@ public function getModels(Request $request)
     // Simpan ID formula ke tabel recent_formulas
     $userId = auth()->id();
 
-    // Hapus record lama jika ada lebih dari 3
     $recentFormulas = RecentFormula::where('user_id', $userId)
                                    ->orderBy('created_at', 'desc')
                                    ->take(3)
                                    ->pluck('formula_id')->toArray();
 
-    // Cek apakah ID sudah ada di array, jika ya hapus dulu
     if (in_array($id, $recentFormulas)) {
         RecentFormula::where('user_id', $userId)
                      ->where('formula_id', $id)
                      ->delete();
     }
 
-    // Tambahkan ID terbaru
     RecentFormula::create([
         'user_id' => $userId,
         'formula_id' => $id,
     ]);
 
-    // Hapus formula lama jika lebih dari 3
     if (count($recentFormulas) >= 3) {
         RecentFormula::where('user_id', $userId)
                      ->where('formula_id', $recentFormulas[2])
                      ->delete();
     }
 
-    return view('superadmin.formulaSA', compact('groupedDetails', 'id', 'formula'));
-    }
+    return view('superadmin.formulaSA', compact('groupedDetails', 'id', 'formula', 'totals'));
+}
+
 
     
 }

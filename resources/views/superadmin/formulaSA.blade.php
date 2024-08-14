@@ -57,6 +57,10 @@
                                 <td>{{ number_format($detail->jumlahdlmgr, 2, ',', '.') }} gr</td>
                             </tr>
                         @endforeach
+                        <tr>
+                            <td class="text-center"><strong>Total</strong></td>
+                            <td class="text-center"><strong>{{ number_format($totals[$idcoat], 2, ',', '.') }} gr</strong></td>
+                        </tr>
                     </tbody>
                 </table>
             </div>
