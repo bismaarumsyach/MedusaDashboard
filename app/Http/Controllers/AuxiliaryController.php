@@ -27,15 +27,24 @@ class AuxiliaryController extends Controller
     ]);
 }
 
-    public function calculate(Request $request)
-    {
+public function calculate(Request $request)
+{
     $kodeProdukUtama = $request->input('kode_produk');
     $volume = $request->input('volume');
     $keterangan = $request->input('keterangan'); // Optional
 
+    // Ambil produk utama yang unik dari tabel RasioAux
     $produkUtama = RasioAux::distinct()->pluck('kode_produk_utama');
-    $produks = Produk::whereIn('kode_produk', $produkUtama)->where('jenis_produk', '!=', 8)->get();
 
+    // Ambil keterangan1 yang unik untuk setiap kode_produk_utama
+    $uniqueProduk = Produk::whereIn('kode_produk', $produkUtama)
+                           ->get()
+                           ->mapWithKeys(function ($produk) {
+                               $keterangan1 = $produk->rasios->first()->keterangan1 ?? $produk->kode_produk;
+                               return [$produk->kode_produk => $keterangan1];
+                           });
+
+    // Lanjutkan dengan logika perhitungan
     $rasioProduk = RasioAux::where('kode_produk_utama', $kodeProdukUtama)
                 ->when($keterangan, function ($query, $keterangan) {
                     return $query->where('keterangan', $keterangan);
@@ -57,12 +66,11 @@ class AuxiliaryController extends Controller
         $hasil[] = [
             'produk' => $rasio->kode_produk_pendukung,
             'keterangan1' => $rasio->keterangan1,
-            'cc' => $cc, // Biarkan tetap float
-            'gram' => $gram, // Biarkan tetap float
+            'cc' => $cc,
+            'gram' => $gram,
         ];
     }
 
-    // Format totalCc dan totalGram di controller sebelum dikirim ke Blade
     $totalCcFormatted = number_format($totalCc, 2, ',', '.');
     $totalGramFormatted = number_format($totalGram, 2, ',', '.');
 
@@ -71,8 +79,9 @@ class AuxiliaryController extends Controller
                             ->distinct()
                             ->pluck('keterangan');
 
-    return view('superadmin.auxiliary', compact('hasil', 'kodeProdukUtama', 'volume', 'keterangan', 'produks', 'availableKeterangan', 'totalCcFormatted', 'totalGramFormatted'));
-    }
+    return view('superadmin.auxiliary', compact('hasil', 'kodeProdukUtama', 'volume', 'keterangan', 'availableKeterangan', 'totalCcFormatted', 'totalGramFormatted', 'uniqueProduk'));
+}
+
 
 
 

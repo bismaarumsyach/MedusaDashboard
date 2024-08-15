@@ -110,7 +110,6 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/validasi/{id}', [ValidationController::class, 'validateFormula'])->name('formula.validate');
 
         Route::get('/auxiliary', [AuxiliaryController::class, 'index'])->name('auxiliary.index');
-        
         Route::post('/auxiliary/calculate', [AuxiliaryController::class, 'calculate'])->name('auxiliary.calculate');
 
        

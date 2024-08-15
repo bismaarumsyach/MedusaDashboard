@@ -1669,17 +1669,30 @@ section,
 }
 
 .search-item {
-  background-color: #f0f8ff; /* Warna biru muda */
+  display: flex; /* Agar anak-anaknya berbaris secara horizontal */
+  align-items: center; /* Vertically center the items */
+  background-color: #f0f8ff; /* Warna latar belakang default */
   padding: 2px;
   border: 2px solid #add8e6; /* Outline berwarna biru muda */
   border-radius: 8px;
-  width: calc(33.33% - 20px); /* Lebar item, bisa disesuaikan */
+  width: calc(33.33% - 20px); /* Lebar item */
   text-decoration: none; /* Hapus underline pada link */
   color: #000; /* Warna teks */
   transition: all 0.3s ease; /* Transisi efek hover */
   font-size: 14px; 
-  margin-bottom: 0px
+  margin-bottom: 0px;
 }
+
+.info {
+  flex: 1; /* Mengisi sisa ruang yang tersedia (75%) */
+  padding-right: 10px; /* Ruang antara teks dan blok warna */
+}
+
+.color-block {
+  width: 25%; /* Lebar 25% dari search-item untuk warna RGBA */
+  height: 100%; /* Tinggi 100% dari parent */
+}
+
 
 .search-item:hover {
   background-color: #add8e6; /* Warna latar hover */

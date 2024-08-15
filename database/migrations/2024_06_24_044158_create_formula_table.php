@@ -21,7 +21,7 @@ return new class extends Migration
             $table->foreign('idmobil')->references('id')->on('mobil');
             $table->integer('varian')->nullable();
             $table->year('tahunformula')->nullable();
-            $table->string('hex')->nullable();
+            $table->string('RGBA')->nullable();
             $table->enum('status', ['Menunggu validasi', 'Disetujui', 'Ditolak'])->default('Menunggu validasi');
             $table->string('keterangan')->nullable(); // Hapus 'after'
             $table->timestamps();

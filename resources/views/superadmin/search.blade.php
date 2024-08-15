@@ -65,10 +65,13 @@
             @else
                 <div class="row gy-3 shift-right" id="search-results">
                     @foreach($formulas as $formula)
-                        <a class="search-item" href="{{ route('formula.open', ['id' => $formula->id, 'query' => request()->input('query')]) }}">
-                            <p>{{ $formula->warna->kode_warna }} / {{ $formula->warna->nama_warna }} / {{ $formula->varian }}</p>
+                    <a class="search-item" href="{{ route('formula.open', ['id' => $formula->id, 'query' => request()->input('query')]) }}">
+                        <div class="info">
+                            <p>{{ $formula->warna->kode_warna }} / {{ $formula->warna->nama_warna }} / {{ $formula->varian }} / {{ $formula->tahunformula }}</p>
                             <p>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</p>
-                        </a>
+                        </div>
+                        <div class="color-block" style="background-color: {{ $formula->RGBA }};"></div>
+                    </a>
                     @endforeach
                 </div>
             @endif

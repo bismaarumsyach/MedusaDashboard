@@ -1,7 +1,21 @@
 @extends('layouts.appSA')
 
 @section('title')
+<style>
+    .download-link {
+    color: #000000; /* Black color */
+    text-decoration: none; /* Removes the underline */
+    font-weight: bold; /* Makes the link text bold */
+    transition: color 0.3s ease; /* Smooth transition for hover effect */
+    }
 
+    .download-link:hover {
+    color: #333333; /* Dark gray on hover for a subtle effect */
+    text-decoration: underline; /* Adds underline on hover */
+    }
+
+
+</style>
 @section('content')
 <main class="main">
 
@@ -29,6 +43,7 @@
                     <div class="course-content">
                         <h3><a href="{{ url('/produk', ['param' => 2]) }}">1K Plastic Primer</a></h3>
                         <p class="description">Plastic primer adalah jenis cat dasar atau lapisan dasar yang dirancang khusus untuk digunakan pada permukaan plastik.</p>
+                        <a href="{{ url('pdfs/TDS 6666 PP PRIMER Medusa.pdf') }}" target="_blank" class="download-link">Lihat TDS</a>
                     </div>
                 </div>
             </div><!-- End Course Item-->
@@ -39,6 +54,7 @@
                     <div class="course-content">
                         <h3><a href="{{ url('/produk', ['param' => 3]) }}">Epoxy Primer Filler Grey E58</a></h3>
                         <p class="description">Epoxy primer adalah lapisan dasar yang menggunakan bahan dasar epoxy untuk memberikan adhesi kuat, perlindungan terhadap korosi, dan kekuatan mekanis pada berbagai substrat sebelum pengaplikasian lapisan cat.</p>
+                        <a href="{{ url('pdfs/TDS E58  00096 Epoxy Primer Filler Medusa.pdf') }}" target="_blank" class="download-link">Lihat TDS</a>
                     </div>
                 </div>
             </div><!-- End Course Item-->
@@ -59,6 +75,7 @@
                     <div class="course-content">
                         <h3><a href="{{ url('/produk', ['param' => 5]) }}">2K Productive Primer 6116</a></h3>
                         <p class="description">Surfacer adalah jenis cat dasar yang digunakan untuk mengisi dan meratakan permukaan dengan mengisi kecacatan kecil dan menghilangkan cacat permukaan seperti goresan atau bercak, memberikan lapisan yang halus dan siap cat untuk hasil pengecatan yang lebih baik dan tahan lama.</p>
+                        <a href="{{ url('pdfs/TDS 6116 - 2K productive Primer Medusa.pdf') }}" target="_blank" class="download-link">Lihat TDS</a>
                     </div>
                 </div>
             </div><!-- End Course Item-->
@@ -89,6 +106,7 @@
                     <div class="course-content">
                         <h3><a href="{{ url('/produk', ['param' => 8]) }}">Basecoat</a></h3>
                         <p class="description">Basecoat adalah lapisan cat pertama dalam sistem cat dua-lapis (basecoat/clearcoat) yang memberikan warna dan efek estetika pada kendaraan.</p>
+                        <a href="{{ url('pdfs/MD 1K - BASECOAT.pdf') }}" target="_blank" class="download-link">Lihat TDS</a>
                     </div>
                 </div>
             </div><!-- End Course Item-->
@@ -99,6 +117,7 @@
                     <div class="course-content">
                         <h3><a href="{{ url('/produk', ['param' => 9]) }}">Clearcoat MS 1200s</a></h3>
                         <p class="description">Clearcoat bertujuan untuk memberikan kilap yang tinggi, melindungi warna dasar dari faktor lingkungan seperti sinar UV, dan meningkatkan ketahanan terhadap goresan dan kerusakan mekanis lainnya.</p>
+                        <a href="{{ url('pdfs/1200S - Clearcoat 2-1.pdf') }}" target="_blank" class="download-link">Lihat TDS</a>
                     </div>
                 </div>
             </div><!-- End Course Item-->
@@ -109,6 +128,7 @@
                     <div class="course-content">
                         <h3><a href="{{ url('/produk', ['param' => 10]) }}">Clearcoat HS 2850</a></h3>
                         <p class="description">Clearcoat bertujuan untuk memberikan kilap yang tinggi, melindungi warna dasar dari faktor lingkungan seperti sinar UV, dan meningkatkan ketahanan terhadap goresan dan kerusakan mekanis lainnya.</p>
+                        <a href="{{ url('pdfs/2850 S - Super High Gloss Clear.pdf') }}" target="_blank" class="download-link">Lihat TDS</a>
                     </div>
                 </div>
             </div><!-- End Course Item-->
