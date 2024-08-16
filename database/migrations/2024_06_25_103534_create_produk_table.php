@@ -11,6 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Testing
         Schema::create('produk', function (Blueprint $table) {
             $table->string('kode_produk',20)->primary();
             $table->unsignedBigInteger('jenis_produk'); // Definisikan kolom jenis_produk terlebih dahulu
