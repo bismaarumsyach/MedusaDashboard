@@ -59,7 +59,7 @@
                         @endforeach
                         <tr>
                             <td class="text-center"><strong>Total</strong></td>
-                            <td class="text-center"><strong>{{ number_format($totals[$idcoat], 2, ',', '.') }} gr</strong></td>
+                            <td><strong>{{ number_format($totals[$idcoat], 2, ',', '.') }} gr</strong></td>
                         </tr>
                     </tbody>
                 </table>

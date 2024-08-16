@@ -111,6 +111,8 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('/auxiliary', [AuxiliaryController::class, 'index'])->name('auxiliary.index');
         Route::post('/auxiliary/calculate', [AuxiliaryController::class, 'calculate'])->name('auxiliary.calculate');
+        Route::get('/tambahauxiliary', [AuxiliaryController::class, 'create'])->name('auxiliary.create');
+        Route::post('/auxiliary/store', [AuxiliaryController::class, 'store'])->name('auxiliary.store');
 
        
         

@@ -69,7 +69,6 @@
           <li><a href="/produk">Product</a></li>
           <li><a href="/auxiliary">Auxiliary Material</a></li>
           <li><a href="/myownformula">My Own Formula</a></li>
-          <li><a href="contact.html">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
       </nav>

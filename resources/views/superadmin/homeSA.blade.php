@@ -43,8 +43,11 @@
               <h4>Recent Formulas</h4>
               @foreach($recentFormulas as $recent)
                   <a class="search-item" href="{{ route('formula.open', ['id' => $recent->formula->id]) }}">
-                      <p>{{ $recent->formula->warna->kode_warna }} / {{ $recent->formula->warna->nama_warna }} / {{ $recent->formula->varian }}</p>
+                    <div class="info">
+                      <p>{{ $recent->formula->warna->kode_warna }} / {{ $recent->formula->warna->nama_warna }} / {{ $recent->formula->varian }} / {{ $recent->formula->tahunformula }}</p>
                       <p>{{ $recent->formula->mobil->merek }} {{ $recent->formula->mobil->model }}</p>
+                    </div>
+                    <div class="color-block" style="background-color: {{ $recent->formula->RGBA }};"></div>
                   </a>
               @endforeach
               @endif

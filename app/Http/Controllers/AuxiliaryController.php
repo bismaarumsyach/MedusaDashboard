@@ -81,6 +81,39 @@ public function calculate(Request $request)
 
     return view('superadmin.auxiliary', compact('hasil', 'kodeProdukUtama', 'volume', 'keterangan', 'availableKeterangan', 'totalCcFormatted', 'totalGramFormatted', 'uniqueProduk'));
 }
+    public function create()
+    {
+        // Hanya ambil kode_produk di mana jenis_produk bukan "8"
+        $produk = Produk::where('jenis_produk', '<>', 8)->pluck('kode_produk', 'kode_produk');
+        return view('superadmin.tambahauxiliary', compact('produk'));
+    }
+
+    public function store(Request $request)
+    {
+    // Validasi data jika diperlukan
+    $validated = $request->validate([
+        'kode_produk_utama' => 'required|string|max:20',
+        'keterangan' => 'nullable|string',
+        'kode_produk_pendukung' => 'required|string|max:20',
+        'keterangan1' => 'nullable|string',
+        'rasio' => 'required|numeric|between:0,999.999'
+    ]);
+
+    // Simpan data ke tabel rasio
+    $rasio = new RasioAux;
+    $rasio->kode_produk_utama = $validated['kode_produk_utama'];
+    $rasio->keterangan = $validated['keterangan'];
+    $rasio->kode_produk_pendukung = $validated['kode_produk_pendukung'];
+    $rasio->keterangan1 = $validated['keterangan1'];
+    $rasio->rasio = $validated['rasio'];
+    $rasio->save();
+
+    // Return response untuk AJAX
+    return response()->json(['success' => true]);
+    }
+
+
+
 
 
 

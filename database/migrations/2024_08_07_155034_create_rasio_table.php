@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('kode_produk_utama', 20);
             $table->foreign('kode_produk_utama')->references('kode_produk')->on('produk');
-            $table->enum('keterangan', ['Sanding', 'Non Sanding'])->nullable();
+            $table->string('keterangan')->nullable();
             $table->string('kode_produk_pendukung', 20);
             $table->foreign('kode_produk_pendukung')->references('kode_produk')->on('produk');
             $table->string('keterangan1')->nullable();

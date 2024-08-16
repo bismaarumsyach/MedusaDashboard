@@ -99,7 +99,11 @@
 @section('content')
 <div class="containertable">
     <h1>Hitung Auxiliary</h1>
-
+    <div>
+        <a method="GET" href="{{ route('auxiliary.create') }}" class="btn btn-success mb-0 btn-small mt-3">
+            <i class="fas fa-plus"></i> Tambah Rasio Auxiliary
+        </a>
+    </div>
     <!-- Form untuk memilih produk dan input volume -->
     <form action="{{ route('auxiliary.calculate') }}" method="POST">
         @csrf
