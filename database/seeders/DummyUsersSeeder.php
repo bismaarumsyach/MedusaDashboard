@@ -19,7 +19,7 @@ class DummyUsersSeeder extends Seeder
             [
                 'name' => 'Bisma Arumsyach',
                 'username' => 'Bisma',
-                'email' => 'superadmin@gmail.com',
+                'email' => 'bismaghizalio@gmail.com',
                 'role' => 'super_admin',
                 'password' => bcrypt('superadmin')
             ],

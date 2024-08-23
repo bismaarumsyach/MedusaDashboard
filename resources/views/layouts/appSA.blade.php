@@ -48,7 +48,7 @@
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
       <a href="/superadmin" class="logo d-flex align-items-center me-auto">
-        <img src="{{ asset('import/assets/img/mds1nobg.png') }}" alt="" style="width: 100px; height: auto;">
+        <img src="{{ asset('import/assets/img/mds1nobg.png') }}" alt="">
       </a>
 
       <nav id="navmenu" class="navmenu">
@@ -63,6 +63,7 @@
               <li><a href="/datamobil">Data Mobil</a></li>
               <li><a href="/dataproduk">Data Produk</a></li>
               <li><a href="/dataakun">Data Akun</a></li>
+              <li><a href="/datarasioauxiliary">Data Rasio</a></li>
             </ul>
           </li>
           <li><a href="/validasi">Validation</a></li>

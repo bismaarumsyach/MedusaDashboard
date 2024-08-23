@@ -19,11 +19,12 @@ class TambahFormulaController extends Controller
     }
 
     public function store(Request $request)
-    {
+{
     $request->validate([
         'idwarna' => 'required|exists:warna,id',
         'idmobil' => 'required|exists:mobil,id',
         'tahunformula' => 'nullable|digits:4|integer|between:1901,2155',
+        'rgba' => 'required|string',
     ]);
 
     $idusers = Auth::id();
@@ -34,17 +35,15 @@ class TambahFormulaController extends Controller
     $formula->idwarna = $request->idwarna;
     $formula->idmobil = $request->idmobil;
     $formula->tahunformula = $request->tahunformula;
+    $formula->RGBA = $request->rgba; // Simpan nilai RGBA
 
-    // Jika user adalah super_admin, status otomatis Disetujui
-    if ($userRole === 'super_admin') {
-        $formula->status = 'Disetujui';
-    } else {
-        $formula->status = 'Menunggu validasi';
-    }
+    // Status set
+    $formula->status = ($userRole === 'super_admin') ? 'Disetujui' : 'Menunggu validasi';
 
     $formula->save();
 
-    // Arahkan pengguna ke halaman detail formula berdasarkan id
     return redirect()->route('lihatdata', ['id' => $formula->id])->with('success', 'Formula berhasil ditambahkan');
     }
+
+
 }

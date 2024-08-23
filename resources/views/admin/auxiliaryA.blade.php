@@ -1,6 +1,6 @@
 @extends('layouts.appA')
 
-@section('title', 'Hitung Auxiliary')
+@section('title')
 <style>
     /* CSS untuk form auxiliary */
     form {
@@ -98,7 +98,7 @@
 </style>
 @section('content')
 <div class="containertable">
-    <h1>Hitung Auxiliary</h1>
+    <h1>Masukkan Kebutuhanmu</h1>
 
     <!-- Form untuk memilih produk dan input volume -->
     <form action="{{ route('auxiliary.calculatea') }}" method="POST">

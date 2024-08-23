@@ -115,6 +115,9 @@
                 <td>{{ $user->tempat_kerja }}</td>
                 <td>{{ $user->role }}</td>
                 <td>
+                    <button class="btn {{ $user->status === 'aktif' ? 'btn-warning' : 'btn-success' }} btn-small toggle-status" data-id="{{ $user->id }}" data-status="{{ $user->status }}">
+                        {{ $user->status === 'aktif' ? 'Nonaktifkan' : 'Aktifkan' }}
+                    </button>
                     <button class="btn btn-danger btn-small" data-id="{{ $user->id }}" data-page="{{ $akun->currentPage() }}">Hapus</button>    
                 </td>
             </tr>
@@ -240,6 +243,30 @@ $(document).ready(function() {
         });
     });
 </script>
+<script>
+    $(document).ready(function() {
+        $('.toggle-status').on('click', function() {
+            var userId = $(this).data('id');
+            var currentStatus = $(this).data('status');
+
+            $.ajax({
+                url: '{{ url('/dataakun/toggle-status') }}/' + userId,
+                type: 'PATCH',
+                data: {
+                    _token: '{{ csrf_token() }}'
+                },
+                success: function(response) {
+                    alert(response.message);
+                    location.reload(); // Reload halaman untuk memperbarui tabel
+                },
+                error: function(response) {
+                    alert('Super admin tidak bisa di nonaktifkan.');
+                }
+            });
+        });
+    });
+</script>
+
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
 

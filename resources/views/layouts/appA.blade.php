@@ -48,7 +48,7 @@
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
       <a href="/admin" class="logo d-flex align-items-center me-auto">
-        <img src="{{ asset('import/assets/img/mds1nobg.png') }}" alt="" style="width: 100px; height: auto;">
+        <img src="{{ asset('import/assets/img/mds1nobg.png') }}" alt="">
       </a>
 
       <nav id="navmenu" class="navmenu">

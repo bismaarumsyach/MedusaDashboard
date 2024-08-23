@@ -8,7 +8,7 @@
     <form id="rasioForm" method="POST" action="{{ route('auxiliary.store') }}">
         @csrf
         <div class="mb-3">
-            <label for="kode_produk_utama" class="form-label">Kode Produk Utama</label>
+            <label for="kode_produk_utama" class="form-label">pilih produk yang ingin dibuatkan rasio</label>
             <select name="kode_produk_utama" id="kode_produk_utama" class="form-select" required>
                 @foreach($produk as $kode_produk)
                     <option value="{{ $kode_produk }}">{{ $kode_produk }}</option>
@@ -18,7 +18,7 @@
 
         <div class="mb-3">
             <label for="keterangan" class="form-label">Keterangan</label>
-            <input type="text" name="keterangan" id="keterangan" class="form-control" placeholder="Opsional">
+            <input type="text" name="keterangan" id="keterangan" class="form-control" placeholder="Opsional" autocomplete="off">
         </div>
 
         <!-- Tombol untuk membuka modal tambah kode produk pendukung -->
@@ -27,11 +27,11 @@
         </button>
 
         <!-- Tabel untuk menampilkan kode produk pendukung yang baru saja ditambahkan -->
-        <table class="table mt-3">
+        <table class="styled-table mt-3">
             <thead>
                 <tr>
-                    <th>Kode Produk Pendukung</th>
-                    <th>Keterangan 1</th>
+                    <th>Kode Produk</th>
+                    <th>Nama Produk</th>
                     <th>Rasio</th>
                 </tr>
             </thead>
@@ -51,12 +51,12 @@
         <div class="modal-content">
             <form id="addPendukungForm">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="addPendukungModalLabel">Tambah Kode Produk Pendukung</h5>
+                    <h5 class="modal-title" id="addPendukungModalLabel">Masukkan produk dan rasionya</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
                     <div class="mb-3">
-                        <label for="kode_produk_pendukung" class="form-label">Kode Produk Pendukung</label>
+                        <label for="kode_produk_pendukung" class="form-label">Kode Produk</label>
                         <select name="kode_produk_pendukung" id="kode_produk_pendukung" class="form-select" required>
                             @foreach($produk as $kode_produk)
                                 <option value="{{ $kode_produk }}">{{ $kode_produk }}</option>
@@ -65,8 +65,8 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="keterangan1" class="form-label">Keterangan 1</label>
-                        <input type="text" name="keterangan1" id="keterangan1" class="form-control" placeholder="Opsional">
+                        <label for="keterangan1" class="form-label">Nama Produk</label>
+                        <input type="text" name="keterangan1" id="keterangan1" class="form-control" required>
                     </div>
 
                     <div class="mb-3">

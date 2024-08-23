@@ -1,6 +1,6 @@
 @extends('layouts.appSA')
 
-@section('title', 'Hitung Auxiliary')
+@section('title')
 <style>
     /* CSS untuk form auxiliary */
     form {
@@ -98,7 +98,7 @@
 </style>
 @section('content')
 <div class="containertable">
-    <h1>Hitung Auxiliary</h1>
+    <h1>Masukkan Kebutuhanmu</h1>
     <div>
         <a method="GET" href="{{ route('auxiliary.create') }}" class="btn btn-success mb-0 btn-small mt-3">
             <i class="fas fa-plus"></i> Tambah Rasio Auxiliary

@@ -69,6 +69,10 @@
                 </tbody>
             </table>
         @endforeach
+
+        <div class="mt-3">
+            <a href="{{ route('myownformula.index') }}" class="btn btn-primary">Selesai</a>
+        </div>
     </div>
 
     <!-- Modal -->

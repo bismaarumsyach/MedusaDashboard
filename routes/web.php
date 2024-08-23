@@ -1,11 +1,14 @@
 <?php
 
 use App\Http\Controllers\AktorController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\AuxiliaryController;
 use App\Http\Controllers\DataAkunController;
 use App\Http\Controllers\DataFormulaController;
 use App\Http\Controllers\DataMobilController;
 use App\Http\Controllers\DataProdukController;
+use App\Http\Controllers\DataRasioAuxiliaryController;
 use App\Http\Controllers\DataWarnaController;
 use App\Http\Controllers\FormulaAController;
 use App\Http\Controllers\FormulaController;
@@ -30,6 +33,7 @@ use App\Http\Controllers\WarnaController;
 use App\Models\Mobil;
 use App\Models\ModelMobil;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -43,10 +47,21 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-// Route untuk guest (belum login)
+// Rute untuk halaman login
+Route::get('/', [SesiController::class, 'index'])->name('login.page'); // Memberikan nama 'login' pada rute GET /
+Route::post('/', [SesiController::class, 'login']); // Rute POST untuk proses login
 
-    Route::get('/', [SesiController::class, 'index'])->name('login'); // Memberikan nama 'login' pada rute GET /
-    Route::post('/', [SesiController::class, 'login']); // Rute POST untuk proses login
+// Rute untuk permintaan reset password
+Route::get('password/reset', [ForgotPasswordController::class, 'showLinkRequestForm'])->name('password.request');
+Route::post('password/email', [ForgotPasswordController::class, 'sendResetLinkEmail'])->name('password.email');
+
+// Rute untuk menampilkan halaman reset password
+Route::get('password/reset/{token}', [ResetPasswordController::class, 'showResetForm'])->name('password.reset');
+
+// Rute untuk memproses reset password
+Route::post('password/reset', [ResetPasswordController::class, 'reset'])->name('password.update');
+
+
 
 
 //middleware redirect
@@ -101,6 +116,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/dataakun', [DataAkunController::class, 'index'])->name('akun.index');
         Route::delete('/dataakun/{id}', [DataakunController::class, 'destroy'])->name('akun.destroy');
         Route::post('/akuns', [DataAkunController::class, 'store'])->name('akun.store');
+        Route::patch('/dataakun/toggle-status/{id}', [DataAkunController::class, 'toggleStatus'])->name('akun.toggleStatus');
+
 
         Route::get('/produk', [ProdukController::class, 'create'])->name('produk.create');
         Route::get('/produk/{param}', [ProdukController::class, 'createdetail'])->name('produk.detail');
@@ -113,6 +130,9 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/auxiliary/calculate', [AuxiliaryController::class, 'calculate'])->name('auxiliary.calculate');
         Route::get('/tambahauxiliary', [AuxiliaryController::class, 'create'])->name('auxiliary.create');
         Route::post('/auxiliary/store', [AuxiliaryController::class, 'store'])->name('auxiliary.store');
+
+        Route::get('/datarasioauxiliary', [DataRasioAuxiliaryController::class, 'index'])->name('aux.index');
+        Route::delete('/datarasioauxiliary/{id}', [DataRasioAuxiliaryController::class, 'destroy'])->name('aux.destroy');
 
        
         
@@ -159,37 +179,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/get-keterangan/{kode_produk_utama}', [AuxiliaryController::class, 'getKeterangan']);
     
 
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-
-    
-    
-
-
-    
-
-    
-
-    
-
-
-
-
 });
+
 
 

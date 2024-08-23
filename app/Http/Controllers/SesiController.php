@@ -11,6 +11,7 @@ class SesiController extends Controller
     {
         return view('login');
     }
+
     function login(Request $request){
         $request->validate([
             'username' => 'required',
@@ -19,23 +20,29 @@ class SesiController extends Controller
             'username.required' => 'username wajib di isi',
             'password.required' => 'password wajib diisi'
         ]);
-
-        // Mengubah $infologin untuk mencocokkan nama kolom di database
+    
         $infologin = [
-            'username' => $request->username, // Di sini gunakan 'name' dari form login
+            'username' => $request->username,
             'password' => $request->password
         ];
-
+    
         if (Auth::attempt($infologin)) {
             if (Auth::check()) {
-                if (Auth::user()->role == 'super_admin') {
-                    return redirect('superadmin'); // Ubah ke path yang sesuai
-                } elseif (Auth::user()->role == 'admin') {
-                    return redirect('admin'); // Ubah ke path yang sesuai
+                // Tambahkan pengecekan null untuk Auth::user()
+                $user = Auth::user();
+                if ($user && $user->status == "nonaktif") {
+                    Auth::logout();
+                    return redirect()->route('login.page')->withErrors('Akun anda nonaktif, silakan hubungi admin')->withInput();
+                }
+    
+                if ($user->role == 'super_admin') {
+                    return redirect('superadmin');
+                } elseif ($user->role == 'admin') {
+                    return redirect('admin');
                 }
             }
         } else {
-            return redirect()->route('login')->withErrors('Username atau password anda salah')->withInput();
+            return redirect()->route('login.page')->withErrors('Username atau password anda salah')->withInput();
         }
     }
 
@@ -45,4 +52,5 @@ class SesiController extends Controller
         return redirect('');
     }
 }
+
 

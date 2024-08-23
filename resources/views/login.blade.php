@@ -11,11 +11,7 @@
 	<!--===============================================================================================-->
 		<link rel="stylesheet" type="text/css" href="{{ asset('import/assets/fonts/font-awesome-4.7.0/css/font-awesome.min.css') }}">
 	<!--===============================================================================================-->
-		<link rel="stylesheet" type="text/css" href="{{ asset('import/assets/vendor/animate/animate.css') }}">
-	<!--===============================================================================================-->	
-		<link rel="stylesheet" type="text/css" href="{{ asset('import/assets/vendor/css-hamburgers/hamburgers.min.css') }}">
-	<!--===============================================================================================-->
-		<link rel="stylesheet" type="text/css" href="{{ asset('import/assets/vendor/select2/select2.min.css') }}">
+
 	<!--===============================================================================================-->
 		<link rel="stylesheet" type="text/css" href="{{ asset('import/assets/css/util.css') }}">
 		<link rel="stylesheet" type="text/css" href="{{ asset('import/assets/css/mainlogin.css') }}">
@@ -80,15 +76,8 @@
 						<span class="txt1">
 							Forgot
 						</span>
-						<a class="txt2" href="#">
+						<a class="txt2" href="{{ route('password.request') }}">
 							Username / Password?
-						</a>
-					</div>
-				
-					<div class="text-center p-t-136">
-						<a class="txt2" href="#">
-							Create your Account
-							<i class="fa fa-long-arrow-right m-l-5" aria-hidden="true"></i>
 						</a>
 					</div>
 				</form>
@@ -99,22 +88,22 @@
 	
 
 	
-<!--===============================================================================================-->	
-	<script src="{{ asset('import/assets/vendor/login/jquery/jquery-3.2.1.min.js') }}"></script>
-<!--===============================================================================================-->
-	<script src="{{ asset('import/assets/vendor/login/bootstrap/js/popper.js') }}"></script>
-	<script src="{{ asset('import/assets/vendor/login/bootstrap/js/bootstrap.min.js') }}"></script>
-<!--===============================================================================================-->
-	<script src="{{ asset('import/assets/vendor/login/select2/select2.min.js') }}"></script>
-<!--===============================================================================================-->
-	<script src="{{ asset('import/assets/vendor/login/tilt/tilt.jquery.min.js') }}"></script>
-	<script >
-		$('.js-tilt').tilt({
-			scale: 1.1
-		})
-	</script>
-<!--===============================================================================================-->
-	<script src="js/mainlogin.js"></script>
+	<!--===============================================================================================-->	
+		<script src="{{ asset('import/assets/vendor/login/jquery/jquery-3.2.1.min.js') }}"></script>
+	<!--===============================================================================================-->
+		<script src="{{ asset('import/assets/vendor/login/bootstrap/js/popper.js') }}"></script>
+		<script src="{{ asset('import/assets/vendor/login/bootstrap/js/bootstrap.min.js') }}"></script>
+	<!--===============================================================================================-->
+		<script src="{{ asset('import/assets/vendor/login/select2/select2.min.js') }}"></script>
+	<!--===============================================================================================-->
+		<script src="{{ asset('import/assets/vendor/login/tilt/tilt.jquery.min.js') }}"></script>
+		<script >
+			$('.js-tilt').tilt({
+				scale: 1.1
+			})
+		</script>
+	<!--===============================================================================================-->
+		<script src="import/assets/js/mainlogin.js"></script>
 
 </body>
 </html>

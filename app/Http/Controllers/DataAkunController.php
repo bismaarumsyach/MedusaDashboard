@@ -29,6 +29,7 @@ class DataAkunController extends Controller
         'tempat_kerja' => $request->tempat_kerja,
         'role' => $request->role,
         'password' => bcrypt($request->password), // Enkripsi password
+        'status' => 'aktif', // Default statusnya aktif
     ]);
 
     // Redirect kembali ke halaman index dengan pesan sukses
@@ -74,5 +75,19 @@ class DataAkunController extends Controller
     
     // Mengembalikan respons JSON untuk AJAX
     return response()->json(['success' => true, 'message' => 'Akun berhasil dihapus']);
+}
+
+public function toggleStatus($id)
+{
+    $akun = User::find($id);
+    
+    if ($akun->role === 'super_admin') {
+        return response()->json(['success' => false, 'message' => 'Status super_admin tidak dapat diubah'], 403);
+    }
+    
+    $akun->status = $akun->status === 'aktif' ? 'nonaktif' : 'aktif';
+    $akun->save();
+    
+    return response()->json(['success' => true, 'message' => 'Status akun berhasil diubah']);
 }
 }

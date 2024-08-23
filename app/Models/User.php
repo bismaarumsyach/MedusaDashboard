@@ -22,7 +22,8 @@ class User extends Authenticatable
         'email',
         'tempat_kerja',
         'password',
-        'role'
+        'role',
+        'status'
     ];
 
     /**
