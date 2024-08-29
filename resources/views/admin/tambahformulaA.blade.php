@@ -60,6 +60,8 @@
             <input type="file" name="image" id="image" class="form-control" accept="image/*" required>
         </div>
     
+        <button type="button" id="captureButton" class="btn btn-secondary mt-2">Ambil dari Kamera</button>
+        <video id="camera" style="display: none; max-width: 100%; height: auto;" autoplay></video>
         <div>
             <img id="preview" src="#" alt="Preview" style="display: none; max-width: 100%; height: auto; cursor: crosshair;" />
         </div>
@@ -124,39 +126,77 @@
             reader.onload = function(e) {
                 const img = document.getElementById('preview');
                 img.src = e.target.result;
-                img.style.display = 'block'; // Tampilkan gambar
+                img.style.display = 'block';
             };
             reader.readAsDataURL(file);
         }
     });
-    
+
     document.getElementById('preview').addEventListener('click', function(event) {
         const canvas = document.createElement('canvas');
         const context = canvas.getContext('2d');
-    
-        const img = this; 
+
+        const img = this;
         const imgRect = img.getBoundingClientRect();
-    
-        // Mengatur ukuran canvas sama dengan ukuran gambar asli
+
         canvas.width = img.naturalWidth;
         canvas.height = img.naturalHeight;
         context.drawImage(img, 0, 0);
-    
-        // Hitung posisi klik berdasarkan ukuran gambar
+
         const x = (event.clientX - imgRect.left) / (imgRect.width / img.naturalWidth);
         const y = (event.clientY - imgRect.top) / (imgRect.height / img.naturalHeight);
-    
-        // Validasi klik
+
         if (x < 0 || x >= img.naturalWidth || y < 0 || y >= img.naturalHeight) {
             return;
         }
-    
+
         const pixel = context.getImageData(Math.floor(x), Math.floor(y), 1, 1).data;
         const rgba = `rgba(${pixel[0]}, ${pixel[1]}, ${pixel[2]}, ${pixel[3] / 255})`;
         
-        // Tampilkan warna preview
-        document.getElementById('rgbaColor').style.backgroundColor = rgba; 
-        document.getElementById('rgbaValue').value = rgba; 
+        document.getElementById('rgbaColor').style.backgroundColor = rgba;
+        document.getElementById('rgbaValue').value = rgba;
     });
-    </script>
+
+    document.getElementById('captureButton').addEventListener('click', async function() {
+        const videoElement = document.getElementById('camera');
+        const captureButton = document.getElementById('captureButton');
+
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            videoElement.srcObject = stream;
+            videoElement.style.display = 'block';
+
+            videoElement.addEventListener('click', function() {
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+
+                canvas.width = videoElement.videoWidth;
+                canvas.height = videoElement.videoHeight;
+                context.drawImage(videoElement, 0, 0);
+
+                // Stop the video stream
+                stream.getTracks().forEach(track => track.stop());
+                videoElement.style.display = 'none';
+
+                // Convert the drawn image to data URL and set it as preview
+                const imgElement = document.getElementById('preview');
+                imgElement.src = canvas.toDataURL('image/jpeg');
+                imgElement.style.display = 'block';
+
+                // Create a new file from the data URL
+                fetch(canvas.toDataURL('image/jpeg'))
+                    .then(res => res.blob())
+                    .then(blob => {
+                        const file = new File([blob], "photo.jpg", { type: 'image/jpeg' });
+                        const dataTransfer = new DataTransfer();
+                        dataTransfer.items.add(file);
+                        document.getElementById('image').files = dataTransfer.files;
+                    });
+            });
+        } catch (error) {
+            console.error('Could not access the camera:', error);
+            alert('Tidak dapat mengakses kamera.');
+        }
+    });
+</script>
 @endsection
