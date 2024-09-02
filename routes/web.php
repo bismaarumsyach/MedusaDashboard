@@ -81,6 +81,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/formula/search', [SearchController::class, 'search'])->name('formula.search.results');
         Route::get('/formula/{id}', [SearchController::class, 'handleFormula'])->name('formula.open');
         Route::get('/get-models', [SearchController::class, 'getModels'])->name('get.models');
+        Route::post('/formula/bycolor', [SearchController::class, 'searchByColor'])->name('formula.search.byColor');
+
         
         Route::get('/data', [FormulaController::class, 'index'])->name('data'); 
         Route::get('/dataformula', [DataFormulaController::class, 'index'])->name('dataformula.index');
@@ -145,6 +147,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/formulaA/search', [SearchAController::class, 'search'])->name('formulaA.search.results');
         Route::get('/formulaA/{id}', [SearchAController::class, 'handleFormula'])->name('formulaA.open');
         Route::get('/get-modelsA', [SearchAController::class, 'getModels'])->name('getA.models');
+        Route::post('/formula/bycolor', [SearchAController::class, 'searchByColor'])->name('formulaA.search.byColor');
 
         Route::get('/tambahformulaA', [TambahFormulaAController::class, 'create'])->name('formulaA.create');
         Route::post('/formulaA/store', [TambahFormulaAController::class, 'store'])->name('formulaA.store');

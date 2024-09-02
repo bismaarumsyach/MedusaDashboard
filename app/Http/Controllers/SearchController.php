@@ -94,6 +94,35 @@ public function getModels(Request $request)
     return response()->json($models);
 }
 
+public function searchByColor(Request $request)
+{
+    $data = $request->validate([
+        'rgba' => 'required|string',
+    ]);
+
+    list($r1, $g1, $b1, $a1) = sscanf($data['rgba'], 'rgba(%d, %d, %d, %f)');
+
+    $formulas = Formula::with(['warna', 'mobil'])->get();
+    $closestFormula = null;
+    $minDistance = PHP_INT_MAX;
+
+    foreach ($formulas as $formula) {
+        list($r2, $g2, $b2, $a2) = sscanf($formula->RGBA, 'rgba(%d, %d, %d, %f)');
+        $distance = sqrt(
+            pow($r1 - $r2, 2) +
+            pow($g1 - $g2, 2) +
+            pow($b1 - $b2, 2) +
+            pow(($a1 * 255) - ($a2 * 255), 2)
+        );
+        if ($distance < $minDistance) {
+            $minDistance = $distance;
+            $closestFormula = $formula;
+        }
+    }
+
+    return response()->json($closestFormula ? [$closestFormula] : []);
+}
+
 
 public function handleFormula(Request $request, $id = null)
 {
