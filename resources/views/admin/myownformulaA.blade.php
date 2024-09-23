@@ -101,6 +101,7 @@
                     <th>Warna</th>
                     <th>Mobil</th>
                     <th>Var</th>
+                    <th>Pratinjau</th>
                     <th>Aksi</th>
                     <th>Status</th>
                     <th>Keterangan</th>
@@ -115,6 +116,9 @@
                     <td>{{ $formula->warna->nama_warna }}</td> <!-- Menampilkan nama warna -->
                     <td>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</td> <!-- Menampilkan nama dan varian mobil -->
                     <td>{{ $formula->varian }}</td> <!-- Menampilkan varian -->
+                    <td style="display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 70px; height: 40px; background-color: {{ $formula->RGBA }}; border: 1px solid #000;"></div>
+                    </td>
                     <td>
                         <a href="{{ route('formulaA.open', ['id' => $formula->id]) }}" class="btn btn-primary btn-small">Lihat</a>
                     </td>

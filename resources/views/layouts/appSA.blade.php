@@ -57,7 +57,7 @@
           <li><a href="/superadmin">Home<br></a></li>
           <li><a href="/formula">Search</a></li>
           <li class="dropdown">
-            <a><span>Data</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <a><span>Data</span><i class="bi bi-chevron-down toggle-dropdown"></i> </a>
             <ul>
               <li><a href="/dataformula">Data Formula</a></li>
               <li><a href="/datawarna">Data Warna</a></li>
@@ -102,5 +102,11 @@
   <script src="{{ asset('import/assets/js/main.js') }}"></script>
   @yield('scripts')
 </body>
+
+<footer>
+<div class="container copyright text-center mt-4">
+  <p>©<strong class="px-1 sitename">PT Padma Indah Prima Perkasa</strong> </p>
+</div>
+</footer>
 
 </html>

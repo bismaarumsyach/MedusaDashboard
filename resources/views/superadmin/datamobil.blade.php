@@ -184,7 +184,7 @@
 <script>
 $(document).ready(function() {
     $('.btn-danger').on('click', function() {
-        if (confirm('Apakah Anda yakin ingin menghapus warna ini?')) {
+        if (confirm('Apakah Anda yakin ingin menghapus mobil ini?')) {
             var mobilId = $(this).data('id');
             var currentPage = $(this).data('page');
             

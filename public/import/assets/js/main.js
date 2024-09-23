@@ -23,40 +23,48 @@
   window.addEventListener('load', toggleScrolled);
 
   /**
-   * Mobile nav toggle
-   */
-  const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
+ * Mobile nav toggle
+ */
+const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
 
-  function mobileNavToogle() {
-    document.querySelector('body').classList.toggle('mobile-nav-active');
-    mobileNavToggleBtn.classList.toggle('bi-list');
-    mobileNavToggleBtn.classList.toggle('bi-x');
-  }
-  mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
+function mobileNavToogle() {
+  document.querySelector('body').classList.toggle('mobile-nav-active');
+  mobileNavToggleBtn.classList.toggle('bi-list');
+  mobileNavToggleBtn.classList.toggle('bi-x');
+}
 
-  /**
-   * Hide mobile nav on same-page/hash links
-   */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.mobile-nav-active')) {
-        mobileNavToogle();
-      }
-    });
+mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
 
+/**
+ * Hide mobile nav on same-page/hash links
+ */
+document.querySelectorAll('#navmenu a').forEach(navmenuLink => {
+  navmenuLink.addEventListener('click', (e) => {
+    // Cek apakah link adalah "Data"
+    if (navmenuLink.innerText === 'Data' || navmenuLink.querySelector('span')?.innerText === 'Data') {
+      e.preventDefault(); // Cegah behavior default
+      // Tidak menutup mobile nav ketika "Data" diklik
+      return;
+    }
+    
+    // Tutup mobile nav jika link lain diklik
+    if (document.body.classList.contains('mobile-nav-active')) {
+      mobileNavToogle();
+    }
   });
+});
 
-  /**
-   * Toggle mobile nav dropdowns
-   */
-  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-    navmenu.addEventListener('click', function(e) {
-      e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-      e.stopImmediatePropagation();
-    });
+/**
+ * Toggle mobile nav dropdowns
+ */
+document.querySelectorAll('.navmenu .dropdown > a').forEach(navmenu => {
+  navmenu.addEventListener('click', function(e) {
+    e.preventDefault();
+    this.parentNode.classList.toggle('active');
+    this.nextElementSibling.classList.toggle('dropdown-active');
+    e.stopImmediatePropagation();
   });
+});
 
   /**
    * Preloader

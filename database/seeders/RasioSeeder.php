@@ -192,7 +192,7 @@ class RasioSeeder extends Seeder
                 'kode_produk_utama' => 'Clear 1200',
                 'keterangan' => null,
                 'kode_produk_pendukung' => 'Hardener 1200',
-                'keterangan1' => 'Hardener 1200 (khusus)',
+                'keterangan1' => 'Hardener',
                 'rasio' => 1.00,
             ],
             [
@@ -215,7 +215,7 @@ class RasioSeeder extends Seeder
                 'kode_produk_utama' => 'Clear 2850',
                 'keterangan' => null,
                 'kode_produk_pendukung' => 'Hardener 2850',
-                'keterangan1' => 'Hardener 2850 (khusus)',
+                'keterangan1' => 'Hardener',
                 'rasio' => 1.00,
             ],
             [
@@ -239,14 +239,14 @@ class RasioSeeder extends Seeder
                 'kode_produk_utama' => 'Clear 3888',
                 'keterangan' => null,
                 'kode_produk_pendukung' => 'Hardener 3888',
-                'keterangan1' => 'Hardener 3888 (khusus)',
+                'keterangan1' => 'Hardener 3880 (khusus)',
                 'rasio' => 1.00,
             ],
             [
                 'kode_produk_utama' => 'Clear 3888',
                 'keterangan' => null,
                 'kode_produk_pendukung' => 'Thinner 3888',
-                'keterangan1' => 'Medusa Thinner',
+                'keterangan1' => 'Thinner 333 (khusus)',
                 'rasio' => 1.00,
             ],
             

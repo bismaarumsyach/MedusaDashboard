@@ -147,7 +147,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/formulaA/search', [SearchAController::class, 'search'])->name('formulaA.search.results');
         Route::get('/formulaA/{id}', [SearchAController::class, 'handleFormula'])->name('formulaA.open');
         Route::get('/get-modelsA', [SearchAController::class, 'getModels'])->name('getA.models');
-        Route::post('/formula/bycolor', [SearchAController::class, 'searchByColor'])->name('formulaA.search.byColor');
+        Route::post('/formulaA/bycolor', [SearchAController::class, 'searchByColor'])->name('formulaA.search.byColor');
 
         Route::get('/tambahformulaA', [TambahFormulaAController::class, 'create'])->name('formulaA.create');
         Route::post('/formulaA/store', [TambahFormulaAController::class, 'store'])->name('formulaA.store');

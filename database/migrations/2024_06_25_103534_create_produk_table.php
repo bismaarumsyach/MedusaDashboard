@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('kode_produk',20)->primary();
             $table->unsignedBigInteger('jenis_produk'); // Definisikan kolom jenis_produk terlebih dahulu
             $table->foreign('jenis_produk')->references('id')->on('jenis_produk');
+            $table->string('warna_cat')->nullable();
             $table->decimal('massa_jenis', 4, 3);
             $table->timestamps();
         });

@@ -89,5 +89,10 @@
   <script src="{{ asset('import/assets/js/main.js') }}"></script>
   @yield('scripts')
 </body>
+<footer>
+  <div class="container copyright text-center mt-4">
+    <p>©<strong class="px-1 sitename">PT Padma Indah Prima Perkasa</strong> </p>
+  </div>
+</footer>
 
 </html>

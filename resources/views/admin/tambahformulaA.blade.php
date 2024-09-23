@@ -158,45 +158,74 @@
     });
 
     document.getElementById('captureButton').addEventListener('click', async function() {
-        const videoElement = document.getElementById('camera');
-        const captureButton = document.getElementById('captureButton');
+    const videoElement = document.getElementById('camera');
+    const captureButton = document.getElementById('captureButton');
 
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-            videoElement.srcObject = stream;
-            videoElement.style.display = 'block';
+    try {
+        // Menggunakan constraints untuk memilih kamera belakang
+        const constraints = {
+            video: {
+                facingMode: { ideal: "environment" }
+            }
+        };
 
-            videoElement.addEventListener('click', function() {
-                const canvas = document.createElement('canvas');
-                const context = canvas.getContext('2d');
+        const stream = await navigator.mediaDevices.getUserMedia(constraints);
+        videoElement.srcObject = stream;
+        videoElement.style.display = 'block';
 
-                canvas.width = videoElement.videoWidth;
-                canvas.height = videoElement.videoHeight;
-                context.drawImage(videoElement, 0, 0);
+        // Fungsi untuk mengambil gambar
+        function captureImage() {
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
 
-                // Stop the video stream
-                stream.getTracks().forEach(track => track.stop());
-                videoElement.style.display = 'none';
+            canvas.width = videoElement.videoWidth;
+            canvas.height = videoElement.videoHeight;
+            context.drawImage(videoElement, 0, 0);
 
-                // Convert the drawn image to data URL and set it as preview
-                const imgElement = document.getElementById('preview');
-                imgElement.src = canvas.toDataURL('image/jpeg');
-                imgElement.style.display = 'block';
+            // Stop the video stream
+            stream.getTracks().forEach(track => track.stop());
+            videoElement.style.display = 'none';
 
-                // Create a new file from the data URL
-                fetch(canvas.toDataURL('image/jpeg'))
-                    .then(res => res.blob())
-                    .then(blob => {
-                        const file = new File([blob], "photo.jpg", { type: 'image/jpeg' });
-                        const dataTransfer = new DataTransfer();
-                        dataTransfer.items.add(file);
-                        document.getElementById('image').files = dataTransfer.files;
-                    });
-            });
-        } catch (error) {
-            console.error('Could not access the camera:', error);
-            alert('Tidak dapat mengakses kamera.');
+            // Convert the drawn image to data URL and set it as preview
+            const imgElement = document.getElementById('preview');
+            imgElement.src = canvas.toDataURL('image/jpeg');
+            imgElement.style.display = 'block';
+
+            // Create a new file from the data URL
+            fetch(canvas.toDataURL('image/jpeg'))
+                .then(res => res.blob())
+                .then(blob => {
+                    const file = new File([blob], "photo.jpg", { type: 'image/jpeg' });
+                    const dataTransfer = new DataTransfer();
+                    dataTransfer.items.add(file);
+                    document.getElementById('image').files = dataTransfer.files;
+                });
+
+            // Hapus event listener setelah gambar diambil
+            videoElement.removeEventListener('click', captureImage);
         }
-    });
+
+        // Tambahkan event listener ke video element untuk mengambil gambar saat diklik
+        videoElement.addEventListener('click', captureImage);
+
+    } catch (error) {
+        console.error('Could not access the camera:', error);
+        alert('Tidak dapat mengakses kamera.');
+    }
+});
 </script>
+<script>
+    function isLaptop() {
+      // Simple user agent detection for non-laptop devices (mobile/tablet)
+      const ua = navigator.userAgent;
+      return !(/Mobi|Android|Tablet|iPad|iPhone/.test(ua));
+    }
+  
+    document.addEventListener('DOMContentLoaded', function () {
+      const captureButton = document.getElementById('captureButton');
+      if (!isLaptop()) {
+        captureButton.style.display = 'none';
+      }
+    });
+  </script>
 @endsection

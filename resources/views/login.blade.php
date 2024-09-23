@@ -28,6 +28,13 @@
 
 				<form class="login100-form validate-form" action="/" method="POST">
 					@csrf
+					<span class="login100-form-titlept">
+						PT Padma Prima Indah Perkasa
+					</span>
+					<div class="d-block d-md-none text-center mb-3">
+						<img src="{{ asset('import/assets/img/mds1nobg.png') }}" alt="IMG" class="img-fluid" style="max-width: 60%;">
+					</div>
+					
 					<span class="login100-form-title">
 						Login
 					</span>
@@ -55,14 +62,19 @@
 						</span>
 					</div>
 				
-					<div class="wrap-input100 validate-input" data-validate="Password is required">
-						<input class="input100" type="password" name="password" placeholder="Password">
-						{{--@error('password')
-							<div style="color: red;">{{ $message }}</div>
-						@enderror--}}
+					<div class="wrap-input100 validate-input" data-validate="Password is required" style="position: relative;">
+						<!-- Input Password -->
+						<input class="input100" type="password" name="password" id="password" placeholder="Password">
 						<span class="focus-input100"></span>
+					
+						<!-- Ikon Kunci di Kiri -->
 						<span class="symbol-input100">
 							<i class="fa fa-lock" aria-hidden="true"></i>
+						</span>
+					
+						<!-- Tombol Mata di Kanan -->
+						<span class="btn-show-pass" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); cursor: pointer;">
+							<i class="fa fa-eye" id="togglePassword"></i>
 						</span>
 					</div>
 					
@@ -104,6 +116,18 @@
 		</script>
 	<!--===============================================================================================-->
 		<script src="import/assets/js/mainlogin.js"></script>
+		<script>
+			document.getElementById('togglePassword').addEventListener('click', function (e) {
+				// Toggle jenis input dari password ke text dan sebaliknya
+				const passwordInput = document.getElementById('password');
+				const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+				passwordInput.setAttribute('type', type);
+		
+				// Toggle icon mata
+				this.classList.toggle('fa-eye');
+				this.classList.toggle('fa-eye-slash');
+			});
+		</script>
 
 </body>
 </html>

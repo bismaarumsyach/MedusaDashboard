@@ -785,6 +785,7 @@ class FormulaSeeder extends Seeder
                 'idmobil' => '29',
                 'tahunformula' => 2020,
                 'RGBA' => 'rgba(33, 38, 50, 1)',
+                'status' => 'Disetujui'
             ],
             [
                 'idusers' => '1',

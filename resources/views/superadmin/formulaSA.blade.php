@@ -33,7 +33,7 @@
         @foreach($groupedDetails as $idcoat => $details)
             <li class="nav-item" role="presentation">
                 <a class="nav-link {{ $loop->first ? 'active' : '' }}" id="tab-{{ $idcoat ?? 'null' }}" data-bs-toggle="tab" href="#content-{{ $idcoat ?? 'null' }}" role="tab" aria-controls="content-{{ $idcoat ?? 'null' }}" aria-selected="true">
-                    @if(is_null($idcoat)) No Coat @elseif($idcoat == 1) Lapisan 1 @elseif($idcoat == 2) Lapisan 2 @endif
+                    @if(is_null($idcoat)) No Coat @elseif($idcoat == 1) Undercoat @elseif($idcoat == 2) Topcoat @endif
                 </a>
             </li>
         @endforeach
@@ -53,7 +53,7 @@
                     <tbody>
                         @foreach($details as $detail)
                             <tr>
-                                <td>{{ $detail->produk->kode_produk }} ({{ optional($detail->coat)->jeniscoat }})</td>
+                                <td>{{ $detail->produk->kode_produk }} ({{ optional($detail->produk)->warna_cat }})</td>
                                 <td>{{ number_format($detail->jumlahdlmgr, 2, ',', '.') }} gr</td>
                             </tr>
                         @endforeach

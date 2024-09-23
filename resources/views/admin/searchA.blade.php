@@ -8,6 +8,13 @@
   position: relative; /* Atau bisa menggunakan position: absolute; tergantung kebutuhan */
   left: 10px; /* Menggeser elemen ke kanan sebanyak 20px */
 }
+#video {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: none; /* Tetap sembunyikan video sampai diperlukan */
+    position: relative;
+}
 </style>
 
 <main class="main">
@@ -58,26 +65,23 @@
           </form>
 
           <!-- Tombol untuk memunculkan form pencarian -->
-        <button class="searchButton03" onclick="showSearchForm()">Cari formula melalui gambar</button>
+          <button class="searchButton03 mb-3" onclick="toggleSearchForm()">Cari formula melalui gambar</button>
 
-<div id="searchForm" style="display: none;">
-    <!-- Input untuk memilih gambar dari file atau mengambil dari kamera -->
-    <input type="file" id="imageInput" accept="image/*" capture="environment" onchange="loadImage(event)">
-
-    <!-- Elemen video untuk menangkap gambar -->
-    <video id="video" style="display:none; position: relative;" autoplay></video>
-    <button id="start-camera" style="margin-top: 10px;" onclick="openCamera()">Buka Kamera</button>
-    <button id="capture" style="margin-top: 10px; display:none; background-color: #4CAF50; color: white; border: none; padding: 15px 32px; text-align: center; text-decoration: none; font-size: 16px; border-radius: 8px; cursor: pointer;" onclick="captureImage()">
-        <i class="fa fa-camera"></i> Ambil Gambar
-    </button>
-
-
-    <img id="imagePreview" style="max-width: 100%; display: none;" onclick="pickColor(event)">
-    <div id="colorPreview" style="width: 80px; height: 80px; margin-top: 10px;"></div>
-    <button onclick="searchFormula()" style="margin-top: 10px; margin-bottom: 10px;">Cari Formula dengan Gambar</button>
-
-    <div class="row gy-3 shift-right mt-3" id="search-results"></div>
-</div>
+        <div id="searchForm" style="display: none;">
+            <!-- Input untuk memilih gambar dari file atau mengambil dari kamera -->
+            <input type="file" id="imageInput" accept="image/*" style="display: none;">
+            
+            <button id="fileButton">Pilih Foto</button>
+            <button id="cameraButton">Ambil Foto dengan Kamera</button>
+        
+            <video id="videoPreview" style="max-width: 100%; display: none; margin-top: 10px;"></video>
+            <img id="imagePreview" style="max-width: 100%; display: none; margin-top: 10px;" onclick="pickColor(event)">
+            <button id="captureButton" style="display: none;">Ambil Foto</button>
+            <div id="colorPreview" style="width: 80px; height: 80px; margin-top: 10px;"></div>
+            <button onclick="searchFormula()" style="margin-top: 10px; margin-bottom: 10px;">Cari melalui warna yang dipilih</button>
+        
+            <div class="row gy-3 shift-right mt-3" id="search-results"></div>
+        </div>
 
           <!-- Tampilkan hasil pencarian jika ada -->
           @if(request()->has('query') && !empty(request()->input('query')) || request()->has('merek') || request()->has('model') || request()->has('kelompokwarna') || request()->has('tahun'))
@@ -88,7 +92,7 @@
             @else
                 <div class="row gy-3 shift-right" id="search-results">
                     @foreach($formulas as $formula)
-                    <a class="search-item" href="{{ route('formula.open', ['id' => $formula->id, 'query' => request()->input('query')]) }}">
+                    <a class="search-item" href="{{ route('formulaA.open', ['id' => $formula->id, 'query' => request()->input('query')]) }}">
                         <div class="info">
                             <p>{{ $formula->warna->kode_warna }} / {{ $formula->warna->nama_warna }} / {{ $formula->varian }} / {{ $formula->tahunformula }}</p>
                             <p>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</p>
@@ -150,51 +154,6 @@
 <script>
     let selectedColor;
 
-    function loadImage(event) {
-        const image = document.getElementById('imagePreview');
-        const file = event.target.files[0];
-        if (file) {
-            image.src = URL.createObjectURL(file);
-            image.style.display = 'block';
-            document.getElementById('video').style.display = 'none'; // Sembunyikan video
-            document.getElementById('start-camera').style.display = 'block'; // Tampilkan tombol
-            document.getElementById('capture').style.display = 'none'; // Sembunyikan tombol ambil gambar
-        } else {
-            document.getElementById('start-camera').style.display = 'block'; // Tampilkan tombol kamera jika tidak ada gambar
-        }
-    }
-
-    function openCamera() {
-        const video = document.getElementById('video');
-        navigator.mediaDevices.getUserMedia({ video: true })
-            .then((stream) => {
-                video.srcObject = stream;
-                video.style.display = 'block'; // Tampilkan video
-                document.getElementById('start-camera').style.display = 'none'; // Sembunyikan tombol aç
-                document.getElementById('capture').style.display = 'block'; // Tampilkan tombol ambil gambar
-            })
-            .catch((error) => {
-                console.error('Kamera tidak dapat diakses:', error);
-            });
-    }
-
-    function captureImage() {
-        const video = document.getElementById('video');
-        const canvas = document.createElement('canvas');
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-        const ctx = canvas.getContext('2d');
-
-        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-        document.getElementById('imagePreview').src = canvas.toDataURL('image/png');
-        document.getElementById('imagePreview').style.display = 'block';
-
-        // Menyembunyikan elemen video dan tombol capture
-        video.style.display = 'none'; // Sembunyikan video setelah menangkap gambar
-        document.getElementById('capture').style.display = 'none'; // Sembunyikan tombol capture
-        document.getElementById('start-camera').style.display = 'block'; // Tampilkan kembali tombol
-    }
-
     function pickColor(event) {
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
@@ -250,10 +209,123 @@
             resultsContainer.appendChild(formulaElement);
         });
     }
+
+    // Tambahkan fungsi-fungsi baru berikut:
+    const imageInput = document.getElementById('imageInput');
+    const fileButton = document.getElementById('fileButton');
+    const cameraButton = document.getElementById('cameraButton');
+    const captureButton = document.getElementById('captureButton');
+    const imagePreview = document.getElementById('imagePreview');
+
+    fileButton.addEventListener('click', function() {
+        imageInput.removeAttribute('capture');
+        imageInput.click();
+    });
+
+    function hasBackCamera() {
+        return navigator.mediaDevices && navigator.mediaDevices.getUserMedia;
+    }
+
+    cameraButton.addEventListener('click', function() {
+        // Reset the image preview and clear the image source
+        const imagePreview = document.getElementById('imagePreview');
+        imagePreview.style.display = 'none';
+        imagePreview.src = '';
+
+        // Reset the color preview
+        const colorPreview = document.getElementById('colorPreview');
+        colorPreview.style.backgroundColor = '';
+
+        // Check if the device has a back camera
+        if (hasBackCamera()) {
+            // Access the webcam stream
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(function(stream) {
+                    const videoPreview = document.getElementById('videoPreview');
+                    videoPreview.srcObject = stream;
+                    videoPreview.onloadedmetadata = function(e) {
+                        videoPreview.play();
+                        videoPreview.style.display = 'block';
+                        captureButton.style.display = 'block';
+
+                        // Save the video stream for later use
+                        imageInput.dataset.videoStream = stream;
+                    };
+                })
+                .catch(function(err) {
+                    console.log('Terjadi kesalahan saat mengakses kamera: ', err);
+                });
+        } else {
+            // If there is no back camera, use the front camera
+            imageInput.setAttribute('capture', 'user');
+            imageInput.click();
+        }
+    });
+
+
+
+    captureButton.addEventListener('click', function() {
+    const videoStream = imageInput.dataset.videoStream;
+    const videoPreview = document.getElementById('videoPreview');
+
+    // Ambil gambar dari video preview
+    const canvas = document.createElement('canvas');
+    canvas.width = videoPreview.videoWidth;
+    canvas.height = videoPreview.videoHeight;
+    const context = canvas.getContext('2d');
+    context.drawImage(videoPreview, 0, 0, canvas.width, canvas.height);
+    const imageData = canvas.toDataURL();
+
+    // Tampilkan gambar di elemen #imagePreview
+    const imagePreview = document.getElementById('imagePreview');
+    imagePreview.src = imageData;
+    imagePreview.style.display = 'block';
+
+    // Sembunyikan video preview
+    videoPreview.style.display = 'none';
+    captureButton.style.display = 'none';
+
+    // Di sini Anda bisa melakukan apa saja dengan imageData, seperti mengirimkannya ke server
+    console.log('Image data:', imageData);
+    console.log('Video stream:', videoStream);
+    });
+
+    imageInput.addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                imagePreview.src = e.target.result;
+                imagePreview.style.display = 'block';
+            }
+            reader.readAsDataURL(file);
+        }
+    });
+
+    function toggleSearchForm() {
+        var searchForm = document.getElementById('searchForm');
+        if (searchForm.style.display === 'block' || searchForm.style.display === '') {
+            searchForm.style.display = 'none';
+        } else {
+            searchForm.style.display = 'block';
+        }
+    }
+
 </script>
 <script>
-    function showSearchForm() {
-        document.getElementById('searchForm').style.display = 'block';
+    function isLaptop() {
+        // Gunakan user agent untuk mendeteksi perangkat
+        const userAgent = navigator.userAgent.toLowerCase();
+        
+        // Periksa jika perangkat adalah mobile atau tablet
+        const isMobile = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/.test(userAgent);
+
+        return !isMobile; // Kembalikan true jika bukan perangkat mobile
+    }
+
+    if (!isLaptop()) {
+        // Sembunyikan tombol jika bukan laptop
+        document.getElementById("cameraButton").style.display = "none";
     }
 </script>
 @endsection
