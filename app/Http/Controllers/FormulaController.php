@@ -47,42 +47,69 @@ class FormulaController extends Controller
         ]);
     }
 
-public function hapusData($id)
+    public function hapusData($id)
     {
-    // Hapus data formula berdasarkan ID
-    $formula = Formula::find($id);
-    
-    if ($formula) {
-        // Hapus data detail formula yang terkait
-        DetailFormula::where('idformula', $id)->delete();
-        $formula->delete();
-    }
-    
-    // Redirect ke halaman sebelumnya dengan pesan sukses
-    return redirect()->back()->with('success', 'Data berhasil dihapus.');
+        // Hapus data formula berdasarkan ID
+        $formula = Formula::find($id);
+        
+        if ($formula) {
+            // Hapus data detail formula yang terkait
+            DetailFormula::where('idformula', $id)->delete();
+            $formula->delete();
+        }
+        
+        // Redirect ke halaman sebelumnya dengan pesan sukses
+        return redirect()->back()->with('success', 'Data berhasil dihapus.');
     }
 
-public function hapusDetailFormula(Request $request)
+    public function hapusDetailFormula(Request $request)
     {
-    $idformula = $request->input('idformula');
-    $kode_produk = $request->input('kode_produk');
-    $idcoat = $request->input('idcoat');
+        $idformula = $request->input('idformula');
+        $kode_produk = $request->input('kode_produk');
+        $idcoat = $request->input('idcoat');
 
-    // Hapus data dari tabel detailformula berdasarkan idformula dan kode_produk
-    $query = DB::table('detailformula')
-        ->where('idformula', $idformula)
-        ->where('kode_produk', $kode_produk);
+        // Hapus data dari tabel detailformula berdasarkan idformula dan kode_produk
+        $query = DB::table('detailformula')
+            ->where('idformula', $idformula)
+            ->where('kode_produk', $kode_produk);
 
-    if ($idcoat !== null) {
-        $query->where('idcoat', $idcoat);
-    } else {
-        $query->whereNull('idcoat');
+        if ($idcoat !== null) {
+            $query->where('idcoat', $idcoat);
+        } else {
+            $query->whereNull('idcoat');
+        }
+
+        $query->delete();
+
+        return redirect()->back()->with('success', 'Data berhasil dihapus.');
     }
 
-    $query->delete();
+    public function updateRgba(Request $request, $id)
+    {
+        // Validasi input
+        $request->validate([
+            'new_rgba' => 'required|string'
+        ]);
 
-    return redirect()->back()->with('success', 'Data berhasil dihapus.');
+        // Cari record formula berdasarkan ID
+        $formula = Formula::findOrFail($id);
+
+        // Update RGBA baru
+        $formula->RGBA = $request->input('new_rgba');
+        $formula->save();
+
+        // Redirect ke halaman yang diinginkan
+        return redirect()->route('lihatdata', ['id' => $id])->with('success', 'RGBA berhasil diperbarui!');
     }
+
+
+
+    public function edit($id)
+    {
+        $formula = Formula::findOrFail($id);
+        return view('superadmin.ubahpratinjau', compact('formula'));
+    }
+
 
     
 }

@@ -102,6 +102,7 @@
                     <th>Mobil</th>
                     <th>Var</</th>
                     <th>Updated</th>
+                    <th>Pratinjau</th>
                     <th>Aksi</th>
                 </tr>
             </thead>
@@ -115,6 +116,9 @@
                     <td>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</td>
                     <td>{{ $formula->varian }}</td>
                     <td>{{ $formula->updated_at }}</td>
+                    <td style="display: flex; align-items: center; justify-content: center;">
+                        <div style="width: 50px; height: 30px; background-color: {{ $formula->RGBA }}; border: 1px solid #000;"></div>
+                    </td>
                     <td>
                         <a href="{{ route('lihatdata', ['id' => $formula->id]) }}" class="btn btn-primary btn-small">Lihat</a>
                         <button class="btn btn-danger btn-small" onclick="confirmDelete({{ $formula->id }})">Hapus</button>

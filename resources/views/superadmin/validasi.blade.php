@@ -158,9 +158,9 @@
                         </td>
                         <td>
                             @if ($formula->status === 'Menunggu validasi')
-                                <form action="{{ route('formula.validate', $formula->id) }}" method="POST">
+                                <form action="{{ route('formula.validate', $formula->id) }}" method="POST" onsubmit="return validateForm({{ $formula->id }})">
                                     @csrf
-                                    <select name="status" onchange="toggleKeterangan({{ $formula->id }}, this.value)">
+                                    <select name="status" id="status-{{ $formula->id }}" onchange="toggleKeterangan({{ $formula->id }}, this.value)">
                                         <option value="" disabled selected>Pilih status</option>
                                         <option value="Disetujui">Setujui</option>
                                         <option value="Ditolak">Tolak</option>
@@ -196,6 +196,16 @@
             keterangan.style.display = 'none';
         }
     }
+
+    function validateForm(id) {
+        const status = document.getElementById('status-' + id).value;
+        if (!status) {
+            alert('Silahkan pilih status validasi dahulu');
+            return false; // Mencegah pengiriman form
+        }
+        return true; // Lanjutkan pengiriman form jika valid
+    }
 </script>
+
 
 @endsection

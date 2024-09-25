@@ -36,6 +36,21 @@
                     <td>{{ $formula->tahunformula }}</td>
                 </tr>
                 <tr>
+                    <td>Pratinjau</td>
+                    <td>:</td>
+                    <td style="display: flex; align-items: center; justify-content: left;">
+                        <div style="margin-top: 10px; width: 70px; height: 70px; background-color: {{ $formula->RGBA }}; border: 1px solid #000;"></div> 
+                </tr>
+                <tr>
+                    <td>
+                        <a href="{{ route('formula.ubahpratinjau', $formula->id) }}" class="btn btn-primary">
+                            <img src="{{ asset('import/assets/img/wheel.png') }}" style="width: 20px; height: 20px;">
+                            Pratinjau
+                        </a>
+                        
+                    </td>
+                </tr>
+                <tr>
                     <td>
                         <button type="button" class="btn btn-success mt-2 btn-small" data-toggle="modal" data-target="#addDetailModal" data-idformula="{{ $formula->id }}">
                             <i class="fas fa-plus"></i> Tambah Komponen

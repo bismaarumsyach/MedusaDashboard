@@ -88,6 +88,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/dataformula', [DataFormulaController::class, 'index'])->name('dataformula.index');
         // Route untuk menampilkan data berdasarkan ID formula
         Route::get('/lihatdata/{id}', [FormulaController::class, 'lihatData'])->name('lihatdata');
+        Route::get('/formula/ubahpratinjau/{id}', [FormulaController::class, 'edit'])->name('formula.ubahpratinjau');
+        Route::post('/formula/update-rgba/{id}', [FormulaController::class, 'updateRgba'])->name('formula.update-rgba');
         // Route untuk menghapus data berdasarkan ID formula
         Route::get('/hapusdata/{id}', [FormulaController::class, 'hapusData'])->name('hapusdata');
 
