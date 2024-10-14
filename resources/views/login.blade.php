@@ -89,7 +89,7 @@
 							Forgot
 						</span>
 						<a class="txt2" href="{{ route('password.request') }}">
-							Username / Password?
+							Password?
 						</a>
 					</div>
 				</form>

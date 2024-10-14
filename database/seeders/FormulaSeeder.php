@@ -433,7 +433,7 @@ class FormulaSeeder extends Seeder
                 'idwarna' => '17',
                 'idmobil' => '2',
                 'tahunformula' => 2020,
-                'RGBA' => 'rgba(24, 24, 24, 1)',
+                'RGBA' => 'rgba(220, 220, 210, 1)',
                 'status' => 'Disetujui'
             ],
 

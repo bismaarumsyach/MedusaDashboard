@@ -47,6 +47,6 @@ class TambahMobilAController extends Controller
         return redirect()->route('formulaA.create')->with('success', 'Data mobil berhasil ditambahkan');
     }
 
-    return redirect()->route('mobilA.index')->with('success', 'Data mobil berhasil ditambahkan');
+    return redirect()->route('formulaA.create')->with('success', 'Data mobil berhasil ditambahkan');
 }
 }

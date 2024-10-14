@@ -76,12 +76,12 @@
         <h6>Warna atau mobil belum ada pada opsi pilihan?</h6>
     </div>
     <div style="margin-top: 10px;">
-        <a href="{{ route('warnaA.create', ['redirect' => 'tambahformula']) }}" class="btn btn-success mb-0 btn-small">
+        <a href="{{ route('warnaA.create') }}" class="btn btn-success mb-0 btn-small">
             <i class="fas fa-plus"></i> Tambah Warna
         </a>
     </div>
     <div style="margin-top: 10px;">
-        <a href="{{ route('mobilA.create', ['redirect' => 'tambahformula']) }}" class="btn btn-success mb-0 btn-small">
+        <a href="{{ route('mobilA.create') }}" class="btn btn-success mb-0 btn-small">
             <i class="fas fa-plus"></i> Tambah Mobil
         </a>
     </div>

@@ -7,7 +7,8 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Medusa Dashboard') }}</title>
+    <title>@yield('title', 'Colour Guidance')</title>
+    <link href="{{ asset('import/assets/img/mds1nobg.png') }}" rel="icon">
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">

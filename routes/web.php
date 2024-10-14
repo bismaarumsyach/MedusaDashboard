@@ -26,7 +26,9 @@ use App\Http\Controllers\TambahFormulaAController;
 use App\Http\Controllers\TambahFormulaController;
 use App\Http\Controllers\TambahKomponenAController;
 use App\Http\Controllers\TambahKomponenController;
+use App\Http\Controllers\TambahMobilAController;
 use App\Http\Controllers\TambahMobilController;
+use App\Http\Controllers\TambahWarnaAController;
 use App\Http\Controllers\TambahWarnaController;
 use App\Http\Controllers\ValidationController;
 use App\Http\Controllers\WarnaController;
@@ -161,11 +163,11 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/tambahkomponenA', [TambahKomponenAController::class, 'store'])->name('tambahkomponenA');
         Route::post('/hapusdetailformulaA', [FormulaAController::class, 'hapusDetailFormula'])->name('hapusdetailformulaA');
 
-        Route::get('/tambahwarnaA', [TambahWarnaController::class, 'create'])->name('warnaA.create');
-        Route::post('/warnaA', [TambahWarnaController::class, 'store'])->name('warnaA.store');
+        Route::get('/tambahwarnaA', [TambahWarnaAController::class, 'create'])->name('warnaA.create');
+        Route::post('/warnaA', [TambahWarnaAController::class, 'store'])->name('warnaA.store');
 
-        Route::get('/tambahmobilA', [TambahMobilController::class, 'create'])->name('mobilA.create');
-        Route::post('/mobilA', [TambahMobilController::class, 'store'])->name('mobilA.store');
+        Route::get('/tambahmobilA', [TambahMobilAController::class, 'create'])->name('mobilA.create');
+        Route::post('/mobilA', [TambahMobilAController::class, 'store'])->name('mobilA.store');
 
         Route::get('/produkA', [ProdukAController::class, 'create'])->name('produkA.create');
         Route::get('/produkA/{param}', [ProdukAController::class, 'createdetail'])->name('produkA.detail');

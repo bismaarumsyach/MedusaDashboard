@@ -53,7 +53,7 @@
 
       <nav id="navmenu" class="navmenu">
         <ul>
-          <li><a href="/admin" class="active">Home<br></a></li>
+          <li><a href="/admin">Home<br></a></li>
           <li><a href="/formulaA">Search</a></li>
           <li><a href="/produkA">Product</a></li>
           <li><a href="/auxiliaryA">Auxiliary Material</a></li>

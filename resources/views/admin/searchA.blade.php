@@ -4,17 +4,17 @@
 
 @section('content')
 <style>
-.shift-right {
-  position: relative; /* Atau bisa menggunakan position: absolute; tergantung kebutuhan */
-  left: 10px; /* Menggeser elemen ke kanan sebanyak 20px */
-}
-#video {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    display: none; /* Tetap sembunyikan video sampai diperlukan */
-    position: relative;
-}
+    .shift-right {
+    position: relative; /* Atau bisa menggunakan position: absolute; tergantung kebutuhan */
+    left: 10px; /* Menggeser elemen ke kanan sebanyak 20px */
+    }
+    #video {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        display: none; /* Tetap sembunyikan video sampai diperlukan */
+        position: relative;
+    }
 </style>
 
 <main class="main">

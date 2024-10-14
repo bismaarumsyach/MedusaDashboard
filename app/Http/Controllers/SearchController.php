@@ -103,8 +103,7 @@ public function searchByColor(Request $request)
     list($r1, $g1, $b1, $a1) = sscanf($data['rgba'], 'rgba(%d, %d, %d, %f)');
 
     $formulas = Formula::with(['warna', 'mobil'])->get();
-    $closestFormula = null;
-    $minDistance = PHP_INT_MAX;
+    $closestFormulas = [];
 
     foreach ($formulas as $formula) {
         list($r2, $g2, $b2, $a2) = sscanf($formula->RGBA, 'rgba(%d, %d, %d, %f)');
@@ -114,13 +113,28 @@ public function searchByColor(Request $request)
             pow($b1 - $b2, 2) +
             pow(($a1 * 255) - ($a2 * 255), 2)
         );
-        if ($distance < $minDistance) {
-            $minDistance = $distance;
-            $closestFormula = $formula;
-        }
+
+        // Tambahkan formula beserta jaraknya ke dalam array
+        $closestFormulas[] = [
+            'formula' => $formula,
+            'distance' => $distance,
+        ];
     }
 
-    return response()->json($closestFormula ? [$closestFormula] : []);
+    // Urutkan berdasarkan jarak dan ambil yang terdekat (5 teratas)
+    usort($closestFormulas, function ($a, $b) {
+        return $a['distance'] <=> $b['distance'];
+    });
+
+    // Ambil hanya 5 formula terdekat
+    $closestFormulas = array_slice($closestFormulas, 0, 5);
+
+    // Format hasil untuk feedback pola yang diinginkan
+    $result = array_map(function($item) {
+        return $item['formula'];
+    }, $closestFormulas);
+
+    return response()->json($result);
 }
 
 

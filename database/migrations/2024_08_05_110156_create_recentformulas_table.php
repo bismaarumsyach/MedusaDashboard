@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('recentformulas', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->unsignedBigInteger('user_id');
+            $table->unsignedBigInteger('user_id')->nullable();
             $table->unsignedBigInteger('formula_id');
             $table->timestamps();
             

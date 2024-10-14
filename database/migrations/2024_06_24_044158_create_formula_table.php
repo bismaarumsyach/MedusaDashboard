@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('formula', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('idusers');
+            $table->unsignedBigInteger('idusers')->nullable();
             $table->foreign('idusers')->references('id')->on('users');
             $table->unsignedBigInteger('idwarna');
             $table->foreign('idwarna')->references('id')->on('warna');

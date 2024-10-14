@@ -148,7 +148,7 @@
                 @foreach ($formulas as $formula)
                     <tr>
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $formula->user->username }}</td>
+                        <td>{{ optional($formula->user)->username }}</td>
                         <td>{{ $formula->warna->nama_warna }} ({{ $formula->warna->kode_warna }})</td>
                         <td>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</td>
                         <td>{{ $formula->varian }}</td>
@@ -167,7 +167,7 @@
                                     </select>
                         </td>
                         <td style="display: flex; align-items: center; justify-content: center;">
-                            <div style="width: 30px; height: 30px; background-color: {{ $formula->RGBA }}; border: 1px solid #000;"></div>
+                            <div style="width: 50px; height: 30px; background-color: {{ $formula->RGBA }}; border: 1px solid #000;"></div>
                         </td>
                         <td>
                                     <textarea name="keterangan" id="keterangan-{{ $formula->id }}" class="form-control" style="display: none;" placeholder="Masukkan keterangan..."></textarea>

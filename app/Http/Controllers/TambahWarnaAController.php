@@ -43,7 +43,7 @@ class TambahWarnaAController extends Controller
         return redirect()->route('formulaA.create')->with('success', 'Warna berhasil ditambahkan');
     }
 
-    return redirect()->route('warnaA.index')->with('success', 'Warna berhasil ditambahkan');
+    return redirect()->route('formulaA.create')->with('success', 'Warna berhasil ditambahkan');
 }
 
 }

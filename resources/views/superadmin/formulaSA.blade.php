@@ -25,6 +25,12 @@
                 <td>:</td>
                 <td>{{ $formula->tahunformula }}</td>
             </tr>
+            <tr>
+                <td>Pratinjau</td>
+                <td>:</td>
+                <td style="display: flex; align-items: center; justify-content: left;">
+                    <div style="margin-top: 10px; width: 70px; height: 70px; background-color: {{ $formula->RGBA }}; border: 1px solid #000;"></div> 
+            </tr>
         </tbody>
     </table>
 

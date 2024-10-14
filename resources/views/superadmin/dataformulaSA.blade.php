@@ -110,7 +110,7 @@
                 @foreach($formulas as $index => $formula)
                 <tr>
                     <td>{{ $formulas->firstItem() + $index }}</td>
-                    <td>{{ $formula->user->username }}</td>
+                    <td>{{ optional($formula->user)->username }}</td>
                     <td>{{ $formula->warna->kode_warna }}</td>
                     <td>{{ $formula->warna->nama_warna }}</td>
                     <td>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</td>
