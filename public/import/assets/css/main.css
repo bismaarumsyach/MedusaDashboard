@@ -1649,6 +1649,7 @@ section,
 .search01 {
   width: 100%;
   display: flex;
+  margin-bottom: 20px;
 }
 
 .searchTerm01 {
@@ -1911,11 +1912,6 @@ h1table {
   border-color: #007bff; /* Warna border aktif */
 }
 
-/* Hover effect untuk tab-link */
-.nav-tabs .nav-item .nav-link:hover {
-  background-color: #f0f0f0; /* Warna latar saat hover */
-}
-
 /* Ubah font dan ukuran teks */
 .nav-tabs .nav-item .nav-link {
   font-size: 14px; /* Ukuran teks */
@@ -1996,7 +1992,7 @@ h1table {
 }
 
 .search02 button {
-  background-color: #007BFF;
+  background-color: #28A745;
   color: white;
   cursor: pointer;
   transition: background-color 0.3s ease;
@@ -2060,7 +2056,9 @@ h1table {
 }
 
 .searchButton03 {
-  display: inline-block;
+  width: 80%;
+  display: block;
+  margin: auto;
   padding: 10px 20px;
   font-size: 16px;
   color: #fff;
@@ -2086,6 +2084,7 @@ h1table {
 /* Responsive adjustments */
 @media (max-width: 768px) {
   .searchButton03 {
+      width: 100%;
       font-size: 14px;
       padding: 8px 16px;
   }
@@ -2096,4 +2095,21 @@ h1table {
       font-size: 12px;
       padding: 6px 12px;
   }
+}
+
+.spk {
+  background-color: #28A745; /* Warna latar belakang hijau */
+  color: #ffffff; /* Warna teks putih */
+  padding: 10px 20px; /* Padding atas/bawah 10px dan kiri/kanan 20px */
+  border: none; /* Tanpa border */
+  border-radius: 5px; /* Sudut membulat */
+  font-size: 16px; /* Ukuran font */
+  font-weight: bold; /* Menebalkan teks */
+  cursor: pointer; /* Kursor berubah saat hover */
+  transition: background-color 0.3s ease, transform 0.3s ease; /* Transisi halus */
+}
+
+.spk:focus {
+  outline: none; /* Menghilangkan outline saat fokus */
+  box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.5); /* Menambahkan efek bayangan saat fokus */
 }

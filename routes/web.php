@@ -120,7 +120,7 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/produks', [DataProdukController::class, 'store'])->name('produks.store');
 
         Route::get('/dataakun', [DataAkunController::class, 'index'])->name('akun.index');
-        Route::delete('/dataakun/{id}', [DataakunController::class, 'destroy'])->name('akun.destroy');
+        Route::delete('/dataakun/{id}', [DataAkunController::class, 'destroy'])->name('akun.destroy');
         Route::post('/akuns', [DataAkunController::class, 'store'])->name('akun.store');
         Route::patch('/dataakun/toggle-status/{id}', [DataAkunController::class, 'toggleStatus'])->name('akun.toggleStatus');
 

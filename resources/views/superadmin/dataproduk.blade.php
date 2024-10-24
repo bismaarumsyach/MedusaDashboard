@@ -130,7 +130,7 @@
                 
                 $.ajax({
                     url: '{{ url('/dataproduk') }}/' + produkId + (currentPage ? '?page=' + currentPage : ''),
-                    type: 'DELETE',
+                    type: 'POST',
                     data: {
                         _token: '{{ csrf_token() }}'
                     },

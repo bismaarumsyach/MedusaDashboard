@@ -190,7 +190,7 @@ $(document).ready(function() {
             
             $.ajax({
                 url: '{{ url('/datamobil') }}/' + mobilId + '?page=' + currentPage,
-                type: 'DELETE',
+                type: 'POST',
                 data: {
                     _token: '{{ csrf_token() }}'
                 },
@@ -221,7 +221,7 @@ $(document).ready(function() {
 
             $.ajax({
                 url: '/hapus-merek/' + merek,
-                type: 'DELETE',
+                type: 'POST',
                 data: {
                     _token: $('input[name="_token"]').val()
                 },
@@ -250,7 +250,7 @@ $(document).ready(function() {
 
             $.ajax({
                 url: '/hapus-model/' + model,
-                type: 'DELETE',
+                type: 'POST',
                 data: {
                     _token: $('input[name="_token"]').val()
                 },

@@ -25,16 +25,20 @@
         <div class="col-lg-12">
           <h2>Search Formulas</h2>
 
+          <button class="searchButton03 mb-3" onclick="toggleSearchForm('ketikan')">Cari formula melalui ketikan</button>
+
           <!-- Form pencarian menggunakan input teks -->
-          <form action="{{ route('formula.search.results') }}" method="GET" class="search01" autocomplete="off">
+          <form action="{{ route('formula.search.results') }}" method="GET" class="search01" autocomplete="off" style="display: none;">
             <input type="text" name="query" id="searchTerm" class="searchTerm01" placeholder="Masukkan yang anda cari" value="{{ request('query') }}">
             <button type="submit" class="searchButton01">
                 <img src="{{ asset('import/assets/img/searchicon.png') }}" alt="Search Icon" class="icon">
             </button>
           </form>
 
+          <button class="searchButton03 mb-3" onclick="toggleSearchForm('dropdown')">Cari formula melalui dropdown</button>
+
           <!-- Form pencarian menggunakan dropdown -->
-          <form action="{{ route('formula.search.results') }}" method="GET" class="search02 mt-3" autocomplete="off">
+          <form action="{{ route('formula.search.results') }}" method="GET" class="search02 mt-3" autocomplete="off" style="display: none;">
             <select name="merek" id="merek">
                 <option value="">Pilih Merek</option>
                 @foreach($mereks as $merek)
@@ -65,9 +69,9 @@
           </form>
 
           <!-- Tombol untuk memunculkan form pencarian -->
-          <button class="searchButton03 mb-3" onclick="toggleSearchForm()">Cari formula melalui gambar</button>
+          <button class="searchButton03 mb-3" onclick="toggleSearchForm('image')">Cari formula melalui gambar</button>
 
-<div id="searchForm" style="display: none;">
+<div id="searchFormImage" style="display: none;">
     <!-- Input untuk memilih gambar dari file atau mengambil dari kamera -->
     <input type="file" id="imageInput" accept="image/*" style="display: none;">
     
@@ -78,7 +82,7 @@
     <img id="imagePreview" style="max-width: 100%; display: none; margin-top: 10px;" onclick="pickColor(event)">
     <button id="captureButton" style="display: none;">Ambil Foto</button>
     <div id="colorPreview" style="width: 80px; height: 80px; margin-top: 10px;"></div>
-    <button onclick="searchFormula()" style="margin-top: 10px; margin-bottom: 10px;">Cari melalui warna yang dipilih</button>
+    <button class="spk" onclick="searchFormula()" style="margin-top: 10px; margin-bottom: 10px;">Cari melalui warna yang dipilih</button>
 
     <div class="row gy-3 shift-right mt-3" id="search-results"></div>
 </div>
@@ -302,16 +306,29 @@
         }
     });
 
-    function toggleSearchForm() {
-        var searchForm = document.getElementById('searchForm');
-        if (searchForm.style.display === 'block' || searchForm.style.display === '') {
-            searchForm.style.display = 'none';
-        } else {
-            searchForm.style.display = 'block';
-        }
-    }
-
 </script>
+<script>
+    function toggleSearchForm(type) {
+    var searchForm01 = document.querySelector('.search01');
+    var searchForm02 = document.querySelector('.search02');
+    var searchFormImage = document.getElementById('searchFormImage');
+
+    if (type === 'ketikan') {
+        searchForm01.style.display = (searchForm01.style.display === 'none') ? 'flex' : 'none';
+        searchForm02.style.display = 'none';
+        searchFormImage.style.display = 'none';
+    } else if (type === 'dropdown') {
+        searchForm01.style.display = 'none';
+        searchForm02.style.display = (searchForm02.style.display === 'none') ? 'flex' : 'none';
+        searchFormImage.style.display = 'none';
+    } else if (type === 'image') {
+        searchForm01.style.display = 'none';
+        searchForm02.style.display = 'none';
+        searchFormImage.style.display = (searchFormImage.style.display === 'none') ? 'block' : 'none';
+    }
+    }
+</script>
+    
 <script>
     function isLaptop() {
         // Gunakan user agent untuk mendeteksi perangkat

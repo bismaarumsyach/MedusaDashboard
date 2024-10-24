@@ -132,7 +132,7 @@ $(document).ready(function() {
             
             $.ajax({
                 url: '{{ url('/datawarna') }}/' + warnaId + '?page=' + currentPage,
-                type: 'DELETE',
+                type: 'POST',
                 data: {
                     _token: '{{ csrf_token() }}'
                 },

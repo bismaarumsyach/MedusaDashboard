@@ -134,7 +134,7 @@ $(document).ready(function() {
             
             $.ajax({
                 url: '{{ url('/datarasioauxiliary') }}/' + rasioId + '?page=' + currentPage,
-                type: 'DELETE',
+                type: 'POST',
                 data: {
                     _token: '{{ csrf_token() }}'
                 },

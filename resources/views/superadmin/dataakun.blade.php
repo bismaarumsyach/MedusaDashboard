@@ -61,10 +61,22 @@
         cursor: pointer;
     }
     .pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 1rem 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 1rem 0;
+    }
+    @media (max-width: 768px) {
+    .input-group {
+        flex-direction: row !important; 
+        gap: 10px;
+        padding: 8px;
+    }
+    .input-group input,
+    .input-group button {
+        width: auto !important;
+    }
+
     }
 </style>
 
@@ -194,9 +206,12 @@
         {{ $akun->appends(['search' => $search])->links('vendor.custom') }}
     </div>
 </div>
-<script <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+
 <script>
 $(document).ready(function() {
+    // Menghapus akun
     $('.btn-danger').on('click', function() {
         if (confirm('Apakah Anda yakin ingin menghapus akun ini?')) {
             var userId = $(this).data('id');
@@ -204,70 +219,67 @@ $(document).ready(function() {
             
             $.ajax({
                 url: '{{ url('/dataakun') }}/' + userId + '?page=' + currentPage,
-                type: 'DELETE',
-                data: {
-                    _token: '{{ csrf_token() }}'
-                },
+                type: 'POST', // Use POST instead of DELETE
+                contentType: 'application/json', // Send data as JSON
+                dataType: 'json', // Expect JSON response
+                data: JSON.stringify({ _token: '{{ csrf_token() }}', _method: 'DELETE' }), // Add _method to fake DELETE
                 success: function(response) {
                     alert('Akun berhasil dihapus');
-                    location.reload(); // Reload page to reflect changes
+                    location.reload();
                 },
                 error: function(response) {
-                    alert('role super_admin tidak dapat dihapus')
+                    alert('role super_admin tidak dapat dihapus');
                 }
             });
         }
     });
+
+
+
+    // Menambah akun
+    $('#form-tambah-akun').on('submit', function(e) {
+        e.preventDefault();
+
+        var form = $(this);
+        $.ajax({
+            type: 'POST',
+            url: form.attr('action'),
+            data: form.serialize(),
+            success: function(response) {
+                alert('Akun berhasil ditambahkan');
+                $('#tambahAkunModal').modal('hide');
+                location.reload();
+            },
+            error: function(response) {
+                alert('Terjadi kesalahan, silakan coba lagi.');
+            }
+        });
+    });
+
+    // Toggle status akun
+    $('.toggle-status').on('click', function() {
+        var userId = $(this).data('id');
+        
+        $.ajax({
+            url: '{{ url('/dataakun/toggle-status') }}/' + userId,
+            type: 'POST', // Use POST instead of PATCH
+            contentType: 'application/json', // Ensure content is sent as JSON
+            dataType: 'json', // Expected data format from server
+            data: JSON.stringify({ _token: '{{ csrf_token() }}', _method: 'PATCH' }), // Add _method to fake PATCH
+            success: function(response) {
+                alert(response.message);
+                location.reload();
+            },
+            error: function(response) {
+                alert('Super admin tidak bisa di nonaktifkan.');
+            }
+        });
+    });
+
 });
 </script>
-<script>
-    $(document).ready(function() {
-        $('#form-tambah-akun').on('submit', function(e) {
-            e.preventDefault();
-
-            var form = $(this);
-            $.ajax({
-                type: 'POST',
-                url: form.attr('action'),
-                data: form.serialize(),
-                success: function(response) {
-                    // Tampilkan pesan sukses dan tutup modal
-                    alert('Akun berhasil ditambahkan');
-                    $('#tambahAkunModal').modal('hide');
-                    location.reload(); // Reload halaman untuk memperbarui tabel
-                },
-                error: function(response) {
-                    alert('Terjadi kesalahan, silakan coba lagi.');
-                }
-            });
-        });
-    });
-</script>
-<script>
-    $(document).ready(function() {
-        $('.toggle-status').on('click', function() {
-            var userId = $(this).data('id');
-            var currentStatus = $(this).data('status');
-
-            $.ajax({
-                url: '{{ url('/dataakun/toggle-status') }}/' + userId,
-                type: 'PATCH',
-                data: {
-                    _token: '{{ csrf_token() }}'
-                },
-                success: function(response) {
-                    alert(response.message);
-                    location.reload(); // Reload halaman untuk memperbarui tabel
-                },
-                error: function(response) {
-                    alert('Super admin tidak bisa di nonaktifkan.');
-                }
-            });
-        });
-    });
-</script>
-
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+
 
 @endsection
