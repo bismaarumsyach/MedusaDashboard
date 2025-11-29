@@ -55,8 +55,8 @@
         <ul>
           <li><a href="/admin">Home<br></a></li>
           <li><a href="/formulaA">Search</a></li>
-          <li><a href="/produkA">Product</a></li>
-          <li><a href="/auxiliaryA">Auxiliary Material</a></li>
+          <li><a href="/katalog">Article</a></li>
+          <li><a href="/auxiliaryA">Ready Mix</a></li>
           <li><a href="/myownformulaA">My Own Formula</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>

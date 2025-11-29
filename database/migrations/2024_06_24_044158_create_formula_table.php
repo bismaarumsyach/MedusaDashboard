@@ -22,6 +22,7 @@ return new class extends Migration
             $table->integer('varian')->nullable();
             $table->year('tahunformula')->nullable();
             $table->string('RGBA')->nullable();
+            $table->string('HEX')->nullable();
             $table->enum('status', ['Menunggu validasi', 'Disetujui', 'Ditolak'])->default('Menunggu validasi');
             $table->string('keterangan')->nullable(); // Hapus 'after'
             $table->timestamps();

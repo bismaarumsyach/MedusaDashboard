@@ -48,37 +48,45 @@
   <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="container-fluid container-xl position-relative d-flex align-items-center">
 
-      <a href="/superadmin" class="logo d-flex align-items-center me-auto">
-        <img src="{{ asset('import/assets/img/mds1nobg.png') }}" alt="">
-      </a>
+        <a href="{{ Auth::user()->isSuperAdmin() ? '/superadmin' : '/admin' }}" class="logo d-flex align-items-center me-auto">
+            <img src="{{ asset('import/assets/img/mds1nobg.png') }}" alt="">
+        </a>
 
-      <nav id="navmenu" class="navmenu">
-        <ul>
-          <li><a href="/superadmin">Home<br></a></li>
-          <li><a href="/formula">Search</a></li>
-          <li class="dropdown">
-            <a><span>Data</span><i class="bi bi-chevron-down toggle-dropdown"></i> </a>
+        <nav id="navmenu" class="navmenu">
             <ul>
-              <li><a href="/dataformula">Data Formula</a></li>
-              <li><a href="/datawarna">Data Warna</a></li>
-              <li><a href="/datamobil">Data Mobil</a></li>
-              <li><a href="/dataproduk">Data Produk</a></li>
-              <li><a href="/dataakun">Data Akun</a></li>
-              <li><a href="/datarasioauxiliary">Data Rasio</a></li>
+                <li><a href="{{ Auth::user()->isSuperAdmin() ? '/superadmin' : '/admin' }}">Home<br></a></li>
+                <li><a href="/formula{{ Auth::user()->isSuperAdmin() ? '' : 'A' }}">Search</a></li>
+                
+                @if(Auth::user()->isSuperAdmin())
+                    <li class="dropdown">
+                        <a><span>Data</span><i class="bi bi-chevron-down toggle-dropdown"></i></a>
+                        <ul>
+                            <li><a href="/dataformula">Data Formula</a></li>
+                            <li><a href="/datawarna">Data Warna</a></li>
+                            <li><a href="/datamobil">Data Mobil</a></li>
+                            <li><a href="/dataproduk">Data Produk</a></li>
+                            <li><a href="/dataakun">Data Akun</a></li>
+                            <li><a href="/datarasioauxiliary">Data Rasio</a></li>
+                            <li><a href="/dataartikel">Data Artikel</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="/validasi">Validation</a></li>
+                    <li><a href="/katalog">Article</a></li>
+                    <li><a href="/auxiliary">Ready Mix</a></li>
+                @else
+                    <li><a href="/katalog">Article</a></li>
+                    <li><a href="/auxiliaryA">Auxiliary Material</a></li>
+                @endif
+                
+                <li><a href="/myownformula{{ Auth::user()->isSuperAdmin() ? '' : 'A' }}">My Own Formula</a></li>
             </ul>
-          </li>
-          <li><a href="/validasi">Validation</a></li>
-          <li><a href="/produk">Product</a></li>
-          <li><a href="/auxiliary">Auxiliary Material</a></li>
-          <li><a href="/myownformula">My Own Formula</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-      </nav>
+            <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
 
-      <a class="btn-getstarted" href="/logout">Logout</a>
+        <a class="btn-getstarted" href="/logout">Logout</a>
 
     </div>
-  </header>
+</header>
 
   <main class="main">
     @yield('content')

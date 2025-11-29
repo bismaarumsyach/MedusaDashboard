@@ -101,7 +101,9 @@
                             <p>{{ $formula->warna->kode_warna }} / {{ $formula->warna->nama_warna }} / {{ $formula->varian }} / {{ $formula->tahunformula }}</p>
                             <p>{{ $formula->mobil->merek }} {{ $formula->mobil->model }}</p>
                         </div>
+                        {{-- <div class="color-block" style="background-color: {{ $formula->RGBA }};"></div> --}}
                         <div class="color-block" style="background-color: {{ $formula->RGBA }};"></div>
+                        
                     </a>
                     @endforeach
                 </div>
@@ -207,7 +209,8 @@
                     <p>${formula.warna.kode_warna} / ${formula.warna.nama_warna} / ${formula.varian} / ${formula.tahunformula}</p>
                     <p>${formula.mobil.merek} ${formula.mobil.model ? formula.mobil.model : ''}</p>
                 </div>
-                <div class="color-block" style="background-color: ${formula.RGBA};"></div>
+                <div class="color-block" style="background-color: ${formula.RGBA};"></div>  
+                 <div class="color-block" style="background-color: ${selectedColor}; margin-left: 3px;"></div>
             `;
 
             resultsContainer.appendChild(formulaElement);

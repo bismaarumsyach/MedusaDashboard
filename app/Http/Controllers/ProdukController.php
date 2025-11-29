@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Detailinfoproduk;
+use App\Models\Infoproduk;
 use Illuminate\Http\Request;
+use Symfony\Polyfill\Intl\Idn\Info;
 
 class ProdukController extends Controller
 {
@@ -21,4 +24,21 @@ class ProdukController extends Controller
         // Kirim parameter ke view
         return view('superadmin.detailprodukSA', compact('param'));
     }
+
+    public function create2()
+    {
+        // Mengambil semua data produk dari database
+        $products = Infoproduk::all();
+        
+        // Mengembalikan view dengan data produk
+        return view('superadmin.produk', compact('products')); 
+    }
+
+    public function show($id)
+    {
+        $artikel = Infoproduk::findOrFail($id); // Mengambil artikel berdasarkan ID
+        $dproducts = Detailinfoproduk::where('idjudul', $id)->get(); // Ganti dengan hubungan yang sesuai jika ada
+        return view('superadmin.detailproduk', compact('artikel','dproducts')); // Pastikan untuk membuat view artikel/show.blade.php
+    }
+
 }

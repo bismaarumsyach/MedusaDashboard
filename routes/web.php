@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\AuxiliaryController;
 use App\Http\Controllers\DataAkunController;
+use App\Http\Controllers\DataArtikelController;
 use App\Http\Controllers\DataFormulaController;
 use App\Http\Controllers\DataMobilController;
 use App\Http\Controllers\DataProdukController;
@@ -32,6 +33,7 @@ use App\Http\Controllers\TambahWarnaAController;
 use App\Http\Controllers\TambahWarnaController;
 use App\Http\Controllers\ValidationController;
 use App\Http\Controllers\WarnaController;
+use App\Models\Infoproduk;
 use App\Models\Mobil;
 use App\Models\ModelMobil;
 use Illuminate\Http\Request;
@@ -140,8 +142,12 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/datarasioauxiliary', [DataRasioAuxiliaryController::class, 'index'])->name('aux.index');
         Route::delete('/datarasioauxiliary/{id}', [DataRasioAuxiliaryController::class, 'destroy'])->name('aux.destroy');
 
-       
-        
+        Route::get('/dataartikel', [DataArtikelController::class, 'index'])->name('artikel.index');
+        Route::delete('/dataartikel/{id}', [DataArtikelController::class, 'destroy'])->name('artikel.destroy');
+        Route::get('/detailinfoproduk/{id}', [DataArtikelController::class, 'detail'])->name('artikel.detail');
+        Route::put('/artikel/{id}', [DataArtikelController::class, 'update'])->name('artikel.update');
+        Route::get('/tambahartikel', [DataArtikelController::class, 'create'])->name('artikel.create');
+        Route::post('/artikel', [DataArtikelController::class, 'store'])->name('artikel.store');
     });
     
     // Routes for Admin
@@ -178,6 +184,9 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/auxiliaryA/calculate', [AuxiliaryController::class, 'calculatea'])->name('auxiliary.calculatea');
 
     });
+    // Katalog produk
+    Route::get('/katalog', [ProdukController::class, 'create2']);
+    Route::get('/artikel/{id}', [ProdukController::class, 'show'])->name('artikel.show');
     
     // Logout Route
     Route::get('logout', [SesiController::class, 'logout']);

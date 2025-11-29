@@ -33,7 +33,7 @@ class FormulaSeeder extends Seeder
                 'idwarna' => '2',
                 'idmobil' => '2',
                 'tahunformula' => 2020,
-                'RGBA' => 'rgba(30, 31, 35, 1.0)',
+                'RGBA' => 'rgba(30, 31, 35, 1)',
                 'status' => 'Disetujui'
             ],
             [
@@ -41,7 +41,7 @@ class FormulaSeeder extends Seeder
                 'idwarna' => '3',
                 'idmobil' => '3',
                 'tahunformula' => 2020,
-                'RGBA' => 'rgba(167, 159, 141, 1.0)',
+                'RGBA' => 'rgba(167, 159, 141, 1)',
                 'status' => 'Disetujui'
             ],
             [
@@ -49,7 +49,7 @@ class FormulaSeeder extends Seeder
                 'idwarna' => '4',
                 'idmobil' => '4',
                 'tahunformula' => 2020,
-                'RGBA' => 'rgba(130, 136, 139, 1.0)',
+                'RGBA' => 'rgba(130, 136, 139, 1)',
                 'status' => 'Disetujui'
             ],
             [
@@ -57,7 +57,7 @@ class FormulaSeeder extends Seeder
                 'idwarna' => '4',
                 'idmobil' => '4',
                 'tahunformula' => 2020,
-                'RGBA' => 'rgba(130, 144, 151, 1.0)',
+                'RGBA' => 'rgba(130, 144, 151, 1)',
                 'status' => 'Disetujui'
             ],
             [

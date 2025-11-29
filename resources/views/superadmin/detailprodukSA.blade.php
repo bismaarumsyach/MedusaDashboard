@@ -114,7 +114,7 @@
             </div>
     
             <div>
-                <h4>Tools</h4>
+                <h2>Tools</h2>
                 <ul>
                     <li>Spray gun ukuran nozle 1,4-1,6 (Gravity Spray gun)</li>
                     <li>Pressure gauge</li>
@@ -167,7 +167,7 @@
             </div>
     
             <div>
-                <h4>Tools</h4>
+                <h2>Tools</h2>
                 <ul>
                     <li>Kape dan fleksibel kape</li>
                     <li>Jidar (Spreader)</li>
@@ -228,7 +228,7 @@
             </div>
     
             <div>
-                <h4>Tools</h4>
+                <h2>Tools</h2>
                 <ul>
                     <li>Spray gun ukuran nozle 1,4-1,6 (Gravity Spray gun)</li>
                     <li>Pressure gauge</li>
@@ -304,7 +304,7 @@
             </div>
     
             <div>
-                <h4>Tools</h4>
+                <h2>Tools</h2>
                 <ul>
                     <li>Spray gun ukuran nozle 1,3-1,4 (Gravity Spray gun)</li>
                     <li>Pressure gauge</li>

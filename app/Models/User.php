@@ -50,4 +50,15 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function isSuperAdmin()
+    {
+        return $this->role === 'super_admin';
+    }
+
+    // Atau jika Anda memiliki beberapa role, Anda bisa menggunakan:
+    public function hasRole($role)
+    {
+        return $this->role === $role;
+    }
 }
